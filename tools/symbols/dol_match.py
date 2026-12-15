@@ -101,6 +101,18 @@ def branch_targets(address, words):
             yield index, (address + index * 4 + offset) & 0xFFFFFFFF
 
 
+def is_placeholder(name):
+    return name.startswith(("fn_", "func_", "lbl_", "sym_", "zz_"))
+
+
+def names_compatible(src, dst):
+    """Whether dst can be the same function as src: unnamed on either side, or one name inside the other."""
+    if is_placeholder(src) or is_placeholder(dst):
+        return True
+    a, b = src.lower().replace("_", ""), dst.lower().replace("_", "")
+    return a in b or b in a
+
+
 class Matcher:
     """Function and data correspondences from a DOL and function list on each side.
 
@@ -143,7 +155,7 @@ class Matcher:
             if not words:
                 continue
             key = (size, signature(words))
-            placeholder = name.startswith(("fn_", "func_", "lbl_", "sym_"))
+            placeholder = is_placeholder(name)
             named = [] if placeholder else dst_by_name.get(name, [])
             same_bytes = dst_by_signature.get(key, [])
             if len(named) == 1:
@@ -152,7 +164,11 @@ class Matcher:
                     "name+bytes" if named[0] in same_bytes else "name",
                 )
             elif len(same_bytes) == 1 and size >= 16:
-                self.functions[address] = (same_bytes[0], "bytes")
+                # Small functions repeat across an SDK (getters, empty debug prints): two real names that differ
+                # are two functions, however alike their bytes.
+                dst_name = self.dst_functions[same_bytes[0]][0]
+                if placeholder or is_placeholder(dst_name) or dst_name == name:
+                    self.functions[address] = (same_bytes[0], "bytes")
 
     def match_by_neighbours(self, address, threshold=0.6, max_gap=64):
         """Link order is kept per library: a src function between two matched ones can only be in the same gap of
@@ -173,6 +189,10 @@ class Matcher:
         gap = dst_starts[
             bisect.bisect_right(dst_starts, low) : bisect.bisect_left(dst_starts, high)
         ]
+        # A candidate Garigari already names is another function, unless one name contains the other (the decomps
+        # spell some differently: OS_Alarm_InsertAlarm and InsertAlarm).
+        src_name = self.src_functions[address][0]
+        gap = [candidate for candidate in gap if names_compatible(src_name, self.dst_functions[candidate][0])]
         if not gap:
             self.absent.add(address)
             return
@@ -268,9 +288,15 @@ class Matcher:
             return self.functions[address][0], self.functions[address][1]
         if address in self.absent:
             return None, "absent"
-        for start, _function in self._containing(self.src_functions, address):
+        for start, (_name, size) in self._containing(self.src_functions, address):
             if start in self.functions:
-                return self.functions[start][0] + (address - start), "inside-function"
+                dst_start = self.functions[start][0]
+                src_words = self._words("src", start, size)
+                dst_words = self._words("dst", dst_start, self.dst_functions[dst_start][1])
+                index = self._align(src_words, dst_words).get((address - start) // 4) if src_words and dst_words else None
+                if index is None or (address - start) % 4:
+                    return None, "none"
+                return dst_start + index * 4, "inside-function"
         if address in self.votes:
             best, count = self.votes[address].most_common(1)[0]
             return best, f"loaded({count})"
