@@ -1,0 +1,42 @@
+schema_version: 1
+workspace_root: ../../..
+
+# Super Mario Galaxy 2, USA revision 0 (SB4E01). The DOL is read from game/, the extracted disc
+# (dtk disc extract; the maintainers link it there). SDA bases from __init_registers (0x80004210).
+project:
+  id: smg2-sb4e01
+  display_name: Super Mario Galaxy 2 (USA)
+  game_id: SB4E01
+  region: E
+  base_manifest_format: smg2-recomp-base-manifest
+  base_manifest_stem: smg2_base
+
+memory:
+  base: 0x80000000
+  size: 0x01800000
+  sda_base: 0x807D7320
+  sda2_base: 0x807DECA0
+
+inputs:
+  dol:
+    path: game/sys/main.dol
+    sha256: abea6b0c498c4af90b17cfa08d54a01781186f097bee3e0761dbfb4838cbc281
+
+translation:
+  entry_points:
+    - 0x80004050   # __start
+  function_map:
+    path: recomp/games/smg2/MAP.txt
+  allow_unsupported_instructions: false
+
+runtime:
+  native_registration_root: runtime/src
+  native_abi_directories:
+    - runtime/src/hle/gx
+
+output:
+  root: build/smg2/generated
+  functions: functions
+  runtime_config: RuntimeConfig.h
+  data_initializer: data_sections_init.cpp
+  base_manifest: base/smg2_base_manifest.json
