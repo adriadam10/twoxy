@@ -125,7 +125,7 @@ extern "C" void OS__SetCurrentContext_801a1e70(uint32_t contextAddr);
 
 // ============================================================================
 // SelectThread HLE - Thread Scheduler (Fiber-Aware)
-// Address: 0x801A9C08. Picks the next runnable thread; switches via Windows
+// Address: 0x805BCB60. Picks the next runnable thread; switches via Windows
 // Fibers instead of blocking InvokeIndirectJump.
 // ============================================================================
 
@@ -202,7 +202,7 @@ extern "C" void SelectThread_801a9c08(CpuContext* ctx)
             const uint16_t modeFlags = ::Memory::Read16(runningContext + 0x1A2u);
             if ((modeFlags & 0x0002u) == 0) {
                 cpu->gpr[3] = runningContext;
-                MKW_GUEST_FUNC(801A1ED8)(cpu);
+                MKW_GUEST_FUNC(805B5AF0)(cpu);
                 if (cpu->gpr[3] != 0) {
                     cpu->gpr[3] = 0;
                     return;
@@ -376,11 +376,11 @@ extern "C" void SelectThread_801a9c08(CpuContext* ctx)
     OS__LoadContext_801a1f58(cpu);
 }
 
-PPC_NATIVE_OVERRIDE_VOID(801A9C08, SelectThread_801a9c08, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BCB60, SelectThread_801a9c08, (CpuContext* ctx), (ctx));
 
 // ============================================================================
 // OSWakeupThread HLE - drain a thread queue and mark threads runnable
-// Address: 0x801AAAA4
+// Address: 0x805BDA40
 // ============================================================================
 static void WakeupThreadQueue(CpuContext* ctx, bool allowImmediateReschedule)
 {
@@ -463,7 +463,7 @@ void OS_HLE_WakeupThreadNoReschedule(CpuContext* ctx, uint32_t waitQueue)
     cpu->gpr[3] = savedR3;
 }
 
-PPC_NATIVE_OVERRIDE_VOID(801AAAA4, OSWakeupThread_HLE_801aaaa4, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BDA40, OSWakeupThread_HLE_801aaaa4, (CpuContext* ctx), (ctx));
 
 extern "C" void OSSleepThread_HLE_801aa9b8(CpuContext* ctx);
 
@@ -515,7 +515,7 @@ extern "C" void OSLockMutex_HLE_801a7ee4(CpuContext* ctx)
 
     OS__RestoreInterrupts_801a65d4(irqState);
 }
-PPC_NATIVE_OVERRIDE_VOID(801A7EE4, OSLockMutex_HLE_801a7ee4, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BAD50, OSLockMutex_HLE_801a7ee4, (CpuContext* ctx), (ctx));
 
 extern "C" void OSUnlockMutex_HLE_801a7fc0(CpuContext* ctx)
 {
@@ -561,5 +561,5 @@ extern "C" void OSUnlockMutex_HLE_801a7fc0(CpuContext* ctx)
 
     OS__RestoreInterrupts_801a65d4(irqState);
 }
-PPC_NATIVE_OVERRIDE_VOID(801A7FC0, OSUnlockMutex_HLE_801a7fc0, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BAE30, OSUnlockMutex_HLE_801a7fc0, (CpuContext* ctx), (ctx));
 

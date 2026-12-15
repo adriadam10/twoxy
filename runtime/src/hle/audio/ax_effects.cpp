@@ -23,8 +23,8 @@ constexpr uint32_t kSamplesPerFrame = 96;
 constexpr uint32_t kChannels = 3;
 
 // .sdata2 constants the guest function loads through r2.
-const uint32_t kOneConstantAddr = MKW_GADDR(80388588);   // 1.0f
-const uint32_t kScaleConstantAddr = MKW_GADDR(8038858C); // 0.6f send pre-scale
+const uint32_t kOneConstantAddr = MKW_UNMAPPED(80388588);   // 1.0f
+const uint32_t kScaleConstantAddr = MKW_UNMAPPED(8038858C); // 0.6f send pre-scale
 
 // AXFX_REVERBSTD_EXP field offsets (byte offsets into the struct in r4).
 constexpr uint32_t kFieldPreDelayCoef = 0x18;
@@ -333,42 +333,3 @@ void Render(uint32_t stateAddr, Frame& frame) {
 } // namespace ReverbStd
 } // namespace
 
-extern "C" void AXFXReverbStdExpCallback_8012b830(CpuContext* ctx) {
-    if (!ctx) {
-        return;
-    }
-
-    const uint32_t buffersAddr = ctx->gpr[3];
-    const uint32_t stateAddr = ctx->gpr[4];
-
-    uint32_t flags = 0;
-    try {
-        flags = Memory::Read32(stateAddr + ReverbStd::kFieldFlags);
-    } catch (const Memory::AccessViolation&) {
-        MKW_GUEST_FUNC(8012B830)(ctx);
-        return;
-    }
-    if (flags != 0) {
-        // Reset request: the guest clears the "in progress" bit and skips the
-        // frame entirely.
-        Memory::Write32(stateAddr + ReverbStd::kFieldFlags, flags & ~2u);
-        return;
-    }
-
-    ReverbStd::Frame frame;
-    bool built = false;
-    try {
-        built = ReverbStd::BuildFrame(buffersAddr, stateAddr, frame);
-    } catch (const Memory::AccessViolation&) {
-        built = false;
-    }
-    if (!built) {
-        MKW_GUEST_FUNC(8012B830)(ctx);
-        return;
-    }
-
-    ReverbStd::Render(stateAddr, frame);
-}
-
-REGISTER_NATIVE_FUNCTION_AS(0x8012B830, AXFXReverbStdExpCallback_8012b830,
-                            "AXFXReverbStdExpCallback_8012b830");

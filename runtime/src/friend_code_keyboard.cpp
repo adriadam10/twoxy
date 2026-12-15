@@ -165,4 +165,3 @@ extern "C" void Page_CheckActions_80601c64(CpuContext* ctx) {
     }
 }
 
-REGISTER_NATIVE_FUNCTION_AS(0x80601C64, Page_CheckActions_80601c64, "Page_CheckActions_80601c64");

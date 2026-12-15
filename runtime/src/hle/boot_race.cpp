@@ -155,7 +155,6 @@ extern "C" void ArgumentParser_Parse_805b9344(CpuContext* ctx) {
     RT_LOGF("boot-race", "booting into 1P VS on course 0x%02X%s\n", *g_course, g_cpuDriven ? " (CPU driven)" : "");
     ctx->gpr[3] = kSectionP1Vs;
 }
-REGISTER_NATIVE_FUNCTION_AS(0x805B9344, ArgumentParser_Parse_805b9344, "ArgumentParser_Parse_805b9344");
 
 // --race-cpu hands the local racer to the CPU driver while it keeps its camera and HUD.
 
@@ -178,7 +177,6 @@ extern "C" void RacedataScenario_InitScreens_8052f4e8(CpuContext* ctx) {
         }
     }
 }
-REGISTER_NATIVE_WRAPPER_AS(0x8052F4E8, RacedataScenario_InitScreens_8052f4e8, "RacedataScenario_InitScreens_8052f4e8");
 
 // KartAIController::IsCPU
 extern "C" void KartAIController_IsCPU_8072624c(CpuContext* ctx) {
@@ -187,7 +185,6 @@ extern "C" void KartAIController_IsCPU_8072624c(CpuContext* ctx) {
         ctx->gpr[3] = 1;
     }
 }
-REGISTER_NATIVE_FUNCTION_AS(0x8072624C, KartAIController_IsCPU_8072624c, "KartAIController_IsCPU_8072624c");
 
 // Kart::Link::IsCPU; bit 0 marks a CPU racer, bit 1 the local one.
 extern "C" void KartLink_IsCPU_80590664(CpuContext* ctx) {
@@ -196,7 +193,6 @@ extern "C" void KartLink_IsCPU_80590664(CpuContext* ctx) {
         ctx->gpr[3] = ctx->gpr[0] & 3;
     }
 }
-REGISTER_NATIVE_FUNCTION_AS(0x80590664, KartLink_IsCPU_80590664, "KartLink_IsCPU_80590664");
 
 // RacedataScenario::InitRNG; fixed seeds keep --race-cpu runs repeatable for benchmarking.
 extern "C" void RacedataScenario_InitRng_8052f924(CpuContext* ctx) {
@@ -207,7 +203,6 @@ extern "C" void RacedataScenario_InitRng_8052f924(CpuContext* ctx) {
         Memory::Write32(scenario + kSettingsOffset + 0x30, 0x1234567u);
     }
 }
-REGISTER_NATIVE_FUNCTION_AS(0x8052F924, RacedataScenario_InitRng_8052f924, "RacedataScenario_InitRng_8052f924");
 
 // SectionPad::GetFirstDeactivatedPad; a CPU driven racer needs no controller.
 extern "C" void SectionPad_GetFirstDeactivatedPad_8061b9bc(CpuContext* ctx) {
@@ -216,5 +211,3 @@ extern "C" void SectionPad_GetFirstDeactivatedPad_8061b9bc(CpuContext* ctx) {
         ctx->gpr[3] = static_cast<uint32_t>(-1);
     }
 }
-REGISTER_NATIVE_FUNCTION_AS(0x8061B9BC, SectionPad_GetFirstDeactivatedPad_8061b9bc,
-                            "SectionPad_GetFirstDeactivatedPad_8061b9bc");

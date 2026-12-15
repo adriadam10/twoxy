@@ -36,7 +36,7 @@ static std::string ReadGuestStringSafe(uint32_t addr)
 
 } // namespace
 
-// 0x8012E5A4 -> PPCHalt
+// 0x805B2B10 -> PPCHalt
 extern "C" void PPCHalt_8012E5A4()
 {
     // A halt is never a clean shutdown: the guest reaches it after OSPanic or an
@@ -53,9 +53,9 @@ extern "C" void PPCHalt_8012E5A4()
     std::exit(EXIT_FAILURE);
 }
 
-PPC_NATIVE_OVERRIDE_VOID(8012E5A4, PPCHalt_8012E5A4, (), ());
+PPC_NATIVE_OVERRIDE_VOID(805B2B10, PPCHalt_8012E5A4, (), ());
 
-// 0x801A2660 -> OS::Panic
+// 0x805B62A0 -> OS::Panic
 extern "C" void OS__Panic_801A2660_Cpu(CpuContext* ctx)
 {
     const uint32_t file_ptr = ctx ? ctx->gpr[3] : 0;
@@ -116,9 +116,9 @@ extern "C" void OS__Panic_801A2660_Cpu(CpuContext* ctx)
     std::exit(EXIT_FAILURE);
 }
 
-PPC_NATIVE_OVERRIDE_VOID(801A2660, OS__Panic_801A2660_Cpu, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805B62A0, OS__Panic_801A2660_Cpu, (CpuContext* ctx), (ctx));
 
-// 0x801A8A80 -> OSResetSystem
+// 0x805BB9D0 -> OSResetSystem
 extern "C" uint32_t OSResetSystem()
 {
     RT_LOGF(RT_TAG_OS, "OSResetSystem: simulating console reset\n");
@@ -133,12 +133,12 @@ extern "C" uint32_t OSResetSystem()
     return 0; // unreachable, but keeps the signature consistent with callers
 }
 
-PPC_NATIVE_OVERRIDE(801A8A80, OSResetSystem, uint32_t, (), ());
+PPC_NATIVE_OVERRIDE(805BB9D0, OSResetSystem, uint32_t, (), ());
 
-// 0x801AE58C -> exit(int status)
+// 0x805C02F0 -> exit(int status)
 extern "C" uint32_t Exit_801AE58C(int status)
 {
-    RT_LOGF(RT_TAG_OS, "exit(status=%d) called via 0x801AE58C\n", status);
+    RT_LOGF(RT_TAG_OS, "exit(status=%d) called via 0x805C02F0\n", status);
     std::fflush(stderr);
     if (status != 0) {
         const std::string details =
@@ -153,4 +153,4 @@ extern "C" uint32_t Exit_801AE58C(int status)
     return static_cast<uint32_t>(status);
 }
 
-PPC_NATIVE_OVERRIDE(801AE58C, Exit_801AE58C, uint32_t, (int status), (status));
+PPC_NATIVE_OVERRIDE(805C02F0, Exit_801AE58C, uint32_t, (int status), (status));

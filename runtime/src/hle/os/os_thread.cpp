@@ -73,7 +73,7 @@ int32_t ComputeThreadEffectivePriority(uint32_t threadPtr)
 
 bool IsThpVideoDecoderEntry(uint32_t entryFunc)
 {
-    return entryFunc == MKW_GADDR(805529A8) || entryFunc == MKW_GADDR(80552A74);
+    return entryFunc == MKW_UNMAPPED(805529A8) || entryFunc == MKW_UNMAPPED(80552A74);
 }
 
 void InsertThreadIntoQueueByPriority(uint32_t queuePtr, uint32_t threadPtr, int32_t priority)
@@ -210,7 +210,7 @@ void UnlockAllThreadMutexes(CpuContext* cpu, uint32_t threadPtr)
     }
     CpuContextScope scope(cpu);
     cpu->gpr[3] = threadPtr;
-    InvokeIndirectCpu(MKW_GADDR(801A8088), cpu); // __OSUnlockAllMutex
+    InvokeIndirectCpu(MKW_GADDR(805BAF00), cpu); // __OSUnlockAllMutex
 }
 
 // Shared tail of OSExitThread/OSCancelThread: clears context, delists if detached, marks
@@ -241,7 +241,7 @@ void TerminateThreadCommon(CpuContext* cpu, uint32_t threadPtr, bool publishExit
 // Fiber-based threading HLE: each guest OSThread gets a host fiber for cooperative
 // context switching without blocking the main thread.
 
-// OSCreateThread (0x801a9e84)
+// OSCreateThread (0x805BCDF0)
 // Creates a new guest thread and associates a host fiber with it.
 extern "C" void OSCreateThread_HLE_801a9e84(CpuContext* ctx)
 {
@@ -305,7 +305,7 @@ extern "C" void OSCreateThread_HLE_801a9e84(CpuContext* ctx)
             cpu->gpr[3] = threadPtr;
             cpu->gpr[4] = entryFunc;
             cpu->gpr[5] = alignedStack - 8;
-            InvokeIndirectCpu(MKW_GADDR(801A20BC), cpu); // OSInitContext
+            InvokeIndirectCpu(MKW_GADDR(805B5CF0), cpu); // OSInitContext
         }
 
         if (IsThpVideoDecoderEntry(entryFunc)) {
@@ -319,7 +319,7 @@ extern "C" void OSCreateThread_HLE_801a9e84(CpuContext* ctx)
 
         }
 
-        ::Memory::Write32(threadPtr + 0x84u, MKW_GADDR(801AA0F0)); // LR = OSExitThread
+        ::Memory::Write32(threadPtr + 0x84u, MKW_GADDR(805BD060)); // LR = OSExitThread
         ::Memory::Write32(threadPtr + 0x0Cu, entryArg);    // r3 = argument
 
         // Stack info
@@ -335,8 +335,8 @@ extern "C" void OSCreateThread_HLE_801a9e84(CpuContext* ctx)
         // Match the original OSCreateThread slow-path initialization that runs
         // once scheduler globals are live. THP worker threads depend on these
         // queue/list blocks being fully zeroed.
-        const uint32_t kSchedulerInitFlagAddr = MKW_GADDR(80347130);
-        const uint32_t kThreadAttrSourceAddr = MKW_GADDR(80385AA8);
+        const uint32_t kSchedulerInitFlagAddr = MKW_GADDR(8077E570);
+        const uint32_t kThreadAttrSourceAddr = MKW_GADDR(807D0968);
         if (Memory::Contains(kSchedulerInitFlagAddr, 4) &&
             ::Memory::Read32(kSchedulerInitFlagAddr) != 0) {
             uint32_t srr1 = ::Memory::Read32(threadPtr + 0x19Cu);
@@ -392,7 +392,7 @@ extern "C" void OSCreateThread_HLE_801a9e84(CpuContext* ctx)
         cpu->gpr[3] = 0; // Return failure
     }
 }
-PPC_NATIVE_OVERRIDE_VOID(801A9E84, OSCreateThread_HLE_801a9e84, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BCDF0, OSCreateThread_HLE_801a9e84, (CpuContext* ctx), (ctx));
 
 extern "C" void OSExitThread_HLE_801aa0f0(CpuContext* ctx)
 {
@@ -418,7 +418,7 @@ extern "C" void OSExitThread_HLE_801aa0f0(CpuContext* ctx)
 
     OS__RestoreInterrupts_801a65d4(irqState);
 }
-PPC_NATIVE_OVERRIDE_VOID(801AA0F0, OSExitThread_HLE_801aa0f0, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BD060, OSExitThread_HLE_801aa0f0, (CpuContext* ctx), (ctx));
 
 extern "C" void OSCancelThread_HLE_801aa1d4(CpuContext* ctx)
 {
@@ -460,7 +460,7 @@ extern "C" void OSCancelThread_HLE_801aa1d4(CpuContext* ctx)
 
     OS__RestoreInterrupts_801a65d4(irqState);
 }
-PPC_NATIVE_OVERRIDE_VOID(801AA1D4, OSCancelThread_HLE_801aa1d4, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BD150, OSCancelThread_HLE_801aa1d4, (CpuContext* ctx), (ctx));
 
 extern "C" void OSJoinThread_HLE_801aa3ac(CpuContext* ctx)
 {
@@ -519,7 +519,7 @@ extern "C" void OSJoinThread_HLE_801aa3ac(CpuContext* ctx)
     OS__RestoreInterrupts_801a65d4(irqState);
     cpu->gpr[3] = result;
 }
-PPC_NATIVE_OVERRIDE_VOID(801AA3AC, OSJoinThread_HLE_801aa3ac, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BD330, OSJoinThread_HLE_801aa3ac, (CpuContext* ctx), (ctx));
 
 extern "C" void OSDetachThread_HLE_801aa4ec(CpuContext* ctx)
 {
@@ -549,7 +549,7 @@ extern "C" void OSDetachThread_HLE_801aa4ec(CpuContext* ctx)
 
     OS__RestoreInterrupts_801a65d4(irqState);
 }
-PPC_NATIVE_OVERRIDE_VOID(801AA4EC, OSDetachThread_HLE_801aa4ec, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BD480, OSDetachThread_HLE_801aa4ec, (CpuContext* ctx), (ctx));
 
 extern "C" void OSSuspendThread_HLE_801aa6a8(CpuContext* ctx)
 {
@@ -605,9 +605,9 @@ extern "C" void OSSuspendThread_HLE_801aa6a8(CpuContext* ctx)
 
     OS__RestoreInterrupts_801a65d4(irqState);
 }
-PPC_NATIVE_OVERRIDE_VOID(801AA6A8, OSSuspendThread_HLE_801aa6a8, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BD7C0, OSSuspendThread_HLE_801aa6a8, (CpuContext* ctx), (ctx));
 
-// OSResumeThread (0x801aa58c)
+// OSResumeThread (0x805BD520)
 // Resumes a suspended thread, making it eligible for scheduling.
 extern "C" void OSResumeThread_HLE_801aa58c(CpuContext* ctx)
 {
@@ -708,4 +708,4 @@ extern "C" void OSResumeThread_HLE_801aa58c(CpuContext* ctx)
     
     OS__RestoreInterrupts_801a65d4(irqState);
 }
-PPC_NATIVE_OVERRIDE_VOID(801AA58C, OSResumeThread_HLE_801aa58c, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805BD520, OSResumeThread_HLE_801aa58c, (CpuContext* ctx), (ctx));

@@ -38,7 +38,7 @@ const uint32_t kSystemManagerInstance = MKW_GADDR(80386000);
 
 // The draw list is an nw4r::ut::List: +0x00 head, +0x04 tail, +0x08 u16 count,
 // +0x0A u16 link offset, with next = *(node + linkOffset + 4) (List_GetNext,
-// 0x800AF180).
+// 0x8059D460).
 constexpr uint32_t kMkwGfxDrawListLinkOffset = 0x0Au;
 
 const uint32_t kMkwGfxOffscreenList = MKW_GADDR(809C183C);

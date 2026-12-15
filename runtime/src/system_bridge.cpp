@@ -522,8 +522,8 @@ void SystemBridge::Initialize() {
     // These set up vtables and other critical infrastructure
     RT_LOG(RT_TAG_RUNTIME) << "Running static constructors for main DOL..." << std::endl;
 
-    const uint32_t dolCtorStart = MKW_GADDR(80244DE0);
-    const uint32_t dolCtorEnd = MKW_GADDR(80244EA0);
+    const uint32_t dolCtorStart = MKW_GADDR(80643D20);
+    const uint32_t dolCtorEnd = MKW_GADDR(80644BA0);
 
     int dolCount = 0;
     for (uint32_t addr = dolCtorStart; addr < dolCtorEnd; addr += 4) {
@@ -562,52 +562,6 @@ void SystemBridge::Initialize() {
         }
     }
     RT_LOG(RT_TAG_RUNTIME) << "Executed " << dolCount << " main DOL static constructors." << std::endl;
-
-    // StaticR.rel ctors must be run manually since we aren't using OSLink
-    RT_LOG(RT_TAG_RUNTIME) << "Running static constructors for StaticR.rel..." << std::endl;
-
-    // Define range for StaticR.rel .ctors
-    const uint32_t ctorStart = MKW_GADDR(8088f400);
-    const uint32_t ctorEnd = MKW_GADDR(8088f704);
-
-    int count = 0;
-    for (uint32_t addr = ctorStart; addr < ctorEnd; addr += 4) {
-        uint32_t funcAddr = 0;
-        try {
-            funcAddr = Memory::Read32(addr);
-        } catch (...) {
-            continue;
-        }
-
-        if (funcAddr == 0 || funcAddr == 0xFFFFFFFF) continue;
-
-        if (TranslatedFunctionRegistry::FindByAddressPtr(funcAddr)) {
-            MkwJmpBuf jumpBuf;
-            g_sehJumpTarget = &jumpBuf;
-            if (MKW_SETJMP(jumpBuf) == 0) {
-                cpu.gpr[1] = 0x81700000u;
-                try {
-                    InvokeIndirectCpu(funcAddr, &cpu);
-                    count++;
-                } catch (...) {
-                    RT_LOG(RT_TAG_RUNTIME) << "C++ exception invoking ctor 0x" << std::hex << funcAddr
-                              << std::dec << " - skipping." << std::endl;
-                }
-            } else {
-                RT_LOG(RT_TAG_RUNTIME) << "SEH Exception caught invoking ctor 0x" << std::hex << funcAddr
-                          << " code=0x" << g_sehLastExceptionCode
-                          << " at=0x" << g_sehLastExceptionAddress;
-                if (g_sehLastExceptionCode == 0xC0000005u && g_sehLastAccessedAddress != 0) {
-                    std::cerr << " " << (g_sehLastAccessType ? "write" : "read")
-                              << "=0x" << g_sehLastAccessedAddress;
-                }
-                std::cerr << std::dec << " - skipping." << std::endl;
-            }
-            g_sehJumpTarget = nullptr;
-        }
-    }
-    g_suppressSehReporting = false;
-    RT_LOG(RT_TAG_RUNTIME) << "Executed " << count << " static constructors." << std::endl;
 }
 
 void SystemBridge::WriteGuestMemorySnapshot(std::ostream& os, const std::filesystem::path& mem1Path) {

@@ -73,10 +73,10 @@ std::atomic<uint32_t> g_viRetracePendingCount{0};
 namespace {
 constexpr uint32_t kOSCurrentContextAddr = 0x800000d4u;
 constexpr uint32_t kOSRunningContextAddr = 0x800000e4u;  // OSGetCurrentThread reads this
-const uint32_t kThreadQueueArrayAddr = MKW_GADDR(803477b0);
-const uint32_t kSchedulerPendingFlagAddr = MKW_GADDR(80386920);
-const uint32_t kSchedulerReschedCounterAddr = MKW_GADDR(8038691c);
-const uint32_t kSchedulerIdleFlagAddr = MKW_GADDR(80386918);
+const uint32_t kThreadQueueArrayAddr = MKW_GADDR(8077EBF0);
+const uint32_t kSchedulerPendingFlagAddr = MKW_GADDR(807D66F0);
+const uint32_t kSchedulerReschedCounterAddr = MKW_GADDR(807D66EC);
+const uint32_t kSchedulerIdleFlagAddr = MKW_GADDR(807D66E8);
 
 // OSThread structure offsets
 constexpr uint32_t kThreadStateOffset = 0x2C8u;
@@ -685,7 +685,7 @@ void GuestFiberManager::FiberProc(void* param)
     PurgePendingFibers();
     
     int startDeferAttempts = 0;
-    while (entryPoint == MKW_GADDR(8024373c)) { // EGG::Thread::start
+    while (entryPoint == MKW_UNMAPPED(8024373c)) { // EGG::Thread::start
         uint32_t vtable = 0;
         uint32_t startFn = 0;
         try {

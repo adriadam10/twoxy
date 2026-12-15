@@ -199,8 +199,8 @@ bool IsKnownBaseRelLoaderWrite(const ExecutableRange& range) {
 
     // The game copies and relocates REL sections before executing them. Those
     // writes are normal loading/linking, not runtime code patches.
-    return (cpu->lr >= MKW_GADDR(8000A000) && cpu->lr < MKW_GADDR(8000A400)) ||
-           (cpu->lr >= MKW_GADDR(801A6000) && cpu->lr < MKW_GADDR(801A7000));
+    return (cpu->lr >= MKW_UNMAPPED(8000A000) && cpu->lr < MKW_UNMAPPED(8000A400)) ||
+           (cpu->lr >= MKW_UNMAPPED(805B9620) && cpu->lr < MKW_UNMAPPED(801A7000));
 }
 
 } // namespace

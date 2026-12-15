@@ -335,7 +335,7 @@ private:
 // the full guest register file instead of returning like a normal ABI call. It
 // can never be guarded.
 inline bool ShouldPreserveNonvolatileGprsForRawCpuCall(const TranslatedFunctionInfo* info) noexcept {
-    return info->kind == FunctionKind::Native && info->address != MKW_GADDR(801A1F58);
+    return info->kind == FunctionKind::Native && info->address != MKW_GADDR(805B5B70);
 }
 
 inline uint32_t NonvolatileFprGuardMaskFor(const TranslatedFunctionInfo* info) noexcept {

@@ -207,7 +207,7 @@ bool ProcessAlarmQueue(CpuContext* cpu, int maxToProcess)
                     cpu->gpr[5] = 0;
                     cpu->gpr[6] = 0;
                     cpu->gpr[7] = handler;
-                    MKW_GUEST_FUNC(801A0620)(cpu);
+                    MKW_GUEST_FUNC(805B4200)(cpu);
                 }
 
                 if (handler != 0) {
@@ -348,7 +348,7 @@ extern "C" void OSSetAlarm_HLE_801a0870(CpuContext* ctx)
 
     OS__RestoreInterrupts_801a65d4(level);
 }
-PPC_NATIVE_OVERRIDE_VOID(801A0870, OSSetAlarm_HLE_801a0870, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805B4450, OSSetAlarm_HLE_801a0870, (CpuContext* ctx), (ctx));
 
 extern "C" void OS_HLE_ProcessAlarms(int maxToProcess)
 {
@@ -425,7 +425,7 @@ extern "C" void OS__SetPeriodicAlarm_801a08e0(CpuContext* ctx)
 
     cpu->gpr[3] = startHi;
     cpu->gpr[4] = startLo;
-    MKW_GUEST_FUNC(801AADE0)(cpu);
+    MKW_GUEST_FUNC(805BDE10)(cpu);
     Memory::Write32(alarm + 0x20u, cpu->gpr[3]);
     Memory::Write32(alarm + 0x24u, cpu->gpr[4]);
 
@@ -433,19 +433,19 @@ extern "C" void OS__SetPeriodicAlarm_801a08e0(CpuContext* ctx)
     cpu->gpr[5] = 0;
     cpu->gpr[6] = 0;
     cpu->gpr[7] = handler;
-    MKW_GUEST_FUNC(801A0620)(cpu);
+    MKW_GUEST_FUNC(805B4200)(cpu);
 
     cpu->gpr[3] = static_cast<uint32_t>(OS__RestoreInterrupts_801a65d4(level));
 }
 
 // Register the function
-PPC_NATIVE_OVERRIDE_VOID(801A08E0, OS__SetPeriodicAlarm_801a08e0, (CpuContext* ctx), (ctx));
+PPC_NATIVE_OVERRIDE_VOID(805B44C0, OS__SetPeriodicAlarm_801a08e0, (CpuContext* ctx), (ctx));
 
 // RFLiIsWorking (RFL, the Mii library) lives here because its whole job is to
 // pump this file's alarm queue: RFLInitRes spins on it waiting for async RFL
 // work that only completes when the interrupt-driven alarmCheckCb_ fires.
-// Original at 0x800BD860 reads the "working" flag at RFL manager + 0x1B34,
-// returning 0 when the manager pointer (0x80386298) is null.
+// Original at 0x80552D80 reads the "working" flag at RFL manager + 0x1B34,
+// returning 0 when the manager pointer (0x807D6388) is null.
 extern "C" uint32_t RFLiIsWorking_HLE_800bd860()
 {
     // Alarm callbacks interrupt the caller; keep their register writes private.
@@ -462,7 +462,7 @@ extern "C" uint32_t RFLiIsWorking_HLE_800bd860()
     DecrementSchedulerDisableCount();
 
     // Now return the actual "working" status
-    const uint32_t kRflManagerPtrAddr = MKW_GADDR(80386298);
+    const uint32_t kRflManagerPtrAddr = MKW_GADDR(807D6388);
     constexpr uint32_t kWorkingFlagOffset = 0x1b34u;
 
     try {
@@ -476,4 +476,4 @@ extern "C" uint32_t RFLiIsWorking_HLE_800bd860()
         return 0;
     }
 }
-PPC_NATIVE_OVERRIDE(800BD860, RFLiIsWorking_HLE_800bd860, uint32_t, (), ());
+PPC_NATIVE_OVERRIDE(80552D80, RFLiIsWorking_HLE_800bd860, uint32_t, (), ());

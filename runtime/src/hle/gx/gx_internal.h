@@ -56,13 +56,13 @@ bool is_offscreen() noexcept;
 }
 
 // --- Constants ---
-const uint32_t kGXDataPtrAddr = MKW_GADDR(803886C8);
-const uint32_t kDlFifoAddr = MKW_GADDR(80344090);
-const uint32_t kDlWritePtrAddr = MKW_GADDR(803440A4);
-const uint32_t kDlCountAddr = MKW_GADDR(803440AC);
+const uint32_t kGXDataPtrAddr = MKW_GADDR(807E27A0);
+const uint32_t kDlFifoAddr = MKW_GADDR(80780128);
+const uint32_t kDlWritePtrAddr = MKW_GADDR(8078013C);
+const uint32_t kDlCountAddr = MKW_GADDR(80780144);
 constexpr uint32_t kDlWrapFlagOffset = 0x20;
 constexpr uint32_t kMaxTluts = 20;
-const uint32_t kGxDrawDoneFlagAddr = MKW_GADDR(803867d8);
+const uint32_t kGxDrawDoneFlagAddr = MKW_GADDR(807D68B0);
 
 // --- External Declarations ---
 extern "C" void GXInitTexObjTlut(GXTexObj* obj, u32 tlut);

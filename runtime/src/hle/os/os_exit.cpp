@@ -105,27 +105,27 @@ void RememberLaunchArguments(int argc, char** argv) {
     g_launchArguments.assign(argv + 1, argv + argc);
 }
 
-// 0x801A8858 -> OSReturnToMenu (HOME Menu "Wii Menu" and the game's exit-to-menu sections)
+// 0x805BB810 -> OSReturnToMenu (HOME Menu "Wii Menu" and the game's exit-to-menu sections)
 extern "C" void OSReturnToMenu_HLE() {
     CloseGame("OSReturnToMenu");
 }
 
-PPC_NATIVE_OVERRIDE_VOID(801A8858, OSReturnToMenu_HLE, (), ());
+PPC_NATIVE_OVERRIDE_VOID(805BB810, OSReturnToMenu_HLE, (), ());
 
-// 0x801A856C -> OSShutdownSystem (the power button)
+// 0x805BB380 -> OSShutdownSystem (the power button)
 extern "C" void OSShutdownSystem_HLE() {
     CloseGame("OSShutdownSystem");
 }
 
-PPC_NATIVE_OVERRIDE_VOID(801A856C, OSShutdownSystem_HLE, (), ());
+PPC_NATIVE_OVERRIDE_VOID(805BB380, OSShutdownSystem_HLE, (), ());
 
-// 0x801A8688 -> OSRestart(resetCode) (HOME Menu "Reset")
+// 0x805BB4A0 -> OSRestart(resetCode) (HOME Menu "Reset")
 extern "C" void OSRestart_HLE(uint32_t resetCode) {
     RT_LOGF(RT_TAG_OS, "OSRestart(resetCode=0x%08X)\n", resetCode);
     RestartGame("OSRestart");
 }
 
-PPC_NATIVE_OVERRIDE_VOID(801A8688, OSRestart_HLE, (uint32_t resetCode), (resetCode));
+PPC_NATIVE_OVERRIDE_VOID(805BB4A0, OSRestart_HLE, (uint32_t resetCode), (resetCode));
 
 // 0x801ADF60 -> OSLaunchTitlel(titleIdHigh, titleIdLow, launchCode, ...) (the channel installer)
 extern "C" void OSLaunchTitlel_HLE(CpuContext* ctx) {
@@ -134,7 +134,6 @@ extern "C" void OSLaunchTitlel_HLE(CpuContext* ctx) {
     RestartGame("OSLaunchTitlel");
 }
 
-PPC_NATIVE_OVERRIDE_VOID(801ADF60, OSLaunchTitlel_HLE, (CpuContext* ctx), (ctx));
 
 // 0x801A3CEC -> OSLaunchDiskl(diskId, launchCode, ...) (the channel installer)
 extern "C" void OSLaunchDiskl_HLE(CpuContext* ctx) {
@@ -142,4 +141,3 @@ extern "C" void OSLaunchDiskl_HLE(CpuContext* ctx) {
     RestartGame("OSLaunchDiskl");
 }
 
-PPC_NATIVE_OVERRIDE_VOID(801A3CEC, OSLaunchDiskl_HLE, (CpuContext* ctx), (ctx));
