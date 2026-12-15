@@ -6,9 +6,15 @@ Why: graphics go through Aurora at the GX API. A GX function left to run transla
 the GPU FIFO, which nothing reads, and the frame would silently lose state. A stub makes the first such call stop
 with the function's name, so it gets an Aurora implementation instead. Wiicompiled kept the same file for Mario Kart
 Wii's GX; this regenerates it from Garigari's map.
+A GX function that cannot lose state runs translated instead: one that never builds a hardware address (lis 0xC8xx,
+the EFB; 0xCCxx and 0xCDxx, registers and the FIFO's 0xCC008000), never reaches __GXData or the GX units' writable data (.bss, .sbss,
+.sdata) and calls no GX function that does. Those only compute (GXGetTexBufferSize, GXProject) or fill a guest object
+in the SDK layout the natives read (GXInitLightColor, GXGetTexObjWidth). GXFifo.c keeps its stubs anyway: the
+runtime's FIFO objects are its own, not the hardware's, so their pointers mean nothing to the game.
 
-Usage: tools/symbols/gx_fatal_stubs.py --smg2 SMG2_SYMBOLS --splits SMG2_SPLITS [--runtime DIR] [--apply]
+Usage: tools/symbols/gx_fatal_stubs.py --smg2 SMG2_SYMBOLS --splits SMG2_SPLITS [--dol DOL] [--runtime DIR] [--apply]
   SMG2_SYMBOLS, SMG2_SPLITS: config/SB4E01/symbols.txt and splits.txt of Garigari (CC0).
+  DOL: the game's main.dol (default game/sys/main.dol), for the analysis above.
   The GX functions are those in the .text of the RVL_SDK/gx/ units of splits.txt. Without --apply it prints the
   counts only.
 """
@@ -17,9 +23,16 @@ import argparse
 import re
 from pathlib import Path
 
+from dol_match import Dol
+
 SYMBOL = re.compile(r"^(\S+) = \.text:0x([0-9A-Fa-f]{8}); // type:function")
 UNIT = re.compile(r"^(\S+):$")
 TEXT = re.compile(r"^\s+\.text\s+start:0x([0-9A-Fa-f]{8}) end:0x([0-9A-Fa-f]{8})")
+SECTION = re.compile(r"^\s+\.(\w+)\s+start:0x([0-9A-Fa-f]{8}) end:0x([0-9A-Fa-f]{8})")
+SIZED = re.compile(r"^(\S+) = \.\w+:0x([0-9A-Fa-f]{8}); // type:function size:0x([0-9A-Fa-f]+)")
+HARDWARE = {0xC8, 0xCC, 0xCD}  # high byte of a lis: EFB, registers and FIFO, Hollywood registers
+WRITABLE = {"bss", "sbss", "sdata"}
+ALWAYS_STUB = "RVL_SDK/gx/GXFifo.c"
 REGISTRATION = re.compile(
     r"\b(?:REGISTER_\w+\(\s*0x|PPC_NATIVE_OVERRIDE\w*\(\s*(?:0x)?)([0-9A-Fa-f]{8})\b"
 )
@@ -62,7 +75,7 @@ namespace {
 """
 
 
-def gx_ranges(splits):
+def gx_ranges(splits, prefix="RVL_SDK/gx/"):
     ranges, unit = [], None
     for line in Path(splits).read_text(encoding="utf-8").splitlines():
         match = UNIT.match(line)
@@ -70,9 +83,79 @@ def gx_ranges(splits):
             unit = match.group(1)
             continue
         match = TEXT.match(line)
-        if match and unit and unit.startswith("RVL_SDK/gx/"):
+        if match and unit and unit.startswith(prefix):
             ranges.append((int(match.group(1), 16), int(match.group(2), 16)))
     return ranges
+
+
+def gx_writable(splits, gx_data):
+    """Address ranges GX keeps state in: the writable sections of its units and the __GXData pointer."""
+    ranges, unit = [(gx_data, gx_data + 4)], None
+    for line in Path(splits).read_text(encoding="utf-8").splitlines():
+        if match := UNIT.match(line):
+            unit = match.group(1)
+        elif (match := SECTION.match(line)) and unit and unit.startswith("RVL_SDK/gx/") and match.group(1) in WRITABLE:
+            ranges.append((int(match.group(2), 16), int(match.group(3), 16)))
+    return ranges
+
+
+def small_data_bases(dol, init_registers):
+    """r2 and r13 as __init_registers loads them (lis rN,hi; ori/addi rN,rN,lo)."""
+    bases, high = {}, {}
+    for word in dol.words(init_registers, 0x90):
+        op, rd, ra, imm = word >> 26, (word >> 21) & 31, (word >> 16) & 31, word & 0xFFFF
+        if op == 15 and ra == 0 and rd in (2, 13):
+            high[rd] = imm << 16
+        elif op in (14, 24) and rd == ra and rd in high:
+            bases[rd] = (high[rd] + (imm - 0x10000 if op == 14 and imm & 0x8000 else imm)) & 0xFFFFFFFF
+    return bases
+
+
+def keeps_no_state(dol, address, size, writable, bases):
+    """(no hardware or GX state touched, bl targets) for one function body."""
+    high, calls = {}, set()
+    inside = lambda target: any(start <= target < end for start, end in writable)
+    for index, word in enumerate(dol.words(address, size)):
+        op, rd, ra, imm = word >> 26, (word >> 21) & 31, (word >> 16) & 31, word & 0xFFFF
+        signed = imm - 0x10000 if imm & 0x8000 else imm
+        if op == 15 and ra == 0:
+            if imm >> 8 in HARDWARE:
+                return False, calls
+            high[rd] = imm << 16
+            continue
+        if op == 18 and word & 1:  # bl
+            offset = word & 0x03FFFFFC
+            calls.add((address + 4 * index + (offset - 0x04000000 if offset & 0x02000000 else offset)) & 0xFFFFFFFF)
+        if op in (14, 24, *range(32, 56)):  # addi, ori, loads and stores: the low half of an address
+            base = bases.get(ra) if ra in (2, 13) else high.get(ra)
+            if base is not None and inside((base + (imm if op == 24 else signed)) & 0xFFFFFFFF):
+                return False, calls
+        if rd in high and op not in range(36, 56):  # a write to the register ends the lis pairing (stores do not)
+            high.pop(rd)
+    return True, calls
+
+
+def stateless(dol_path, smg2, splits, functions):
+    """The GX functions that may run translated (see the module docstring), as addresses."""
+    symbols = {m.group(1): (int(m.group(2), 16), int(m.group(3), 16))
+               for line in Path(smg2).read_text(encoding="utf-8").splitlines() if (m := SIZED.match(line))}
+    data = re.search(r"^__GXData = \.\w+:0x([0-9A-Fa-f]{8})", Path(smg2).read_text(encoding="utf-8"), re.MULTILINE)
+    dol = Dol(dol_path)
+    bases = small_data_bases(dol, symbols["__init_registers"][0])
+    writable = gx_writable(splits, int(data.group(1), 16))
+    sizes = {address: size for address, size in symbols.values()}
+    fifo = gx_ranges(splits, ALWAYS_STUB)
+    gx = {address for address, _ in functions}
+    local = {address: keeps_no_state(dol, address, sizes[address], writable, bases) for address in gx}
+    clean = {a for a, (ok, _) in local.items() if ok and not any(start <= a < end for start, end in fifo)}
+    changed = True
+    while changed:  # a GX callee that keeps state makes its caller keep state too
+        changed = False
+        for address in sorted(clean):
+            if any(callee in gx and callee not in clean for callee in local[address][1]):
+                clean.discard(address)
+                changed = True
+    return clean
 
 
 def implemented(runtime):
@@ -88,6 +171,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--smg2", required=True)
     parser.add_argument("--splits", required=True)
+    parser.add_argument("--dol", default=str(Path(__file__).resolve().parents[2] / "game/sys/main.dol"))
     parser.add_argument("--runtime", default=str(Path(__file__).resolve().parents[2] / "runtime"))
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
@@ -102,13 +186,17 @@ def main():
             address = int(match.group(2), 16)
             if any(start <= address < end for start, end in ranges):
                 functions.append((address, match.group(1)))
-    stubs = sorted((a, n) for a, n in functions if a not in natives)
+    translated = stateless(args.dol, args.smg2, args.splits, functions)
+    stubs = sorted((a, n) for a, n in functions if a not in natives and a not in translated)
+    left = sorted(n for a, n in functions if a not in natives and a in translated)
+    print(f"run translated (no hardware or GX state): {', '.join(left)}")
     body = "".join(
         f'GX_FATAL_STUB({a:08X}, "{n}") PPC_NATIVE_OVERRIDE_VOID({a:08X}, gx_stub_{a:08X}, '
         f"(CpuContext* ctx), (ctx));\n"
         for a, n in stubs
     )
-    print(f"{len(functions)} GX functions in SB4E01: {len(functions) - len(stubs)} implemented, {len(stubs)} stubs")
+    print(f"{len(functions)} GX functions in SB4E01: {len(functions) - len(stubs) - len(left)} implemented, "
+          f"{len(left)} translated, {len(stubs)} stubs")
     if args.apply:
         (runtime / STUB_FILE).write_text(HEADER + body, encoding="utf-8")
 
