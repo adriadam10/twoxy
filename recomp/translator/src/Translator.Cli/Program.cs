@@ -1417,11 +1417,36 @@ int RunTranslateRecursive(string? firstCommandArgument)
                 .Where(static pair => pair.Value == 0)
                 .Select(static pair => pair.Key));
             var processedComponents = 0;
+            // Admission checks the planned signature, but refinement can widen it (exact
+            // live-at-entry inputs, demanded outputs) past the register budget. Callers then
+            // get StateFreeAvailabilityCondition "false" and keep their CpuContext fallback,
+            // which a state-free body cannot hold (SMG2: 0x80050BF0 -> 0x803B60C0). Such a
+            // component leaves the region together with every caller that reaches it; callers
+            // are refined after their callees, so none of them has been lowered yet.
+            var demotedComponents = new HashSet<int>();
+            void DemoteComponent(int componentIndex)
+            {
+                foreach (var demoted in StateFreeComponentDemotion.Demote(
+                             componentIndex, callersByComponent, demotedComponents))
+                    foreach (var address in components[demoted])
+                    {
+                        stateFreeAbiFunctions.Remove(address);
+                        stateFreeCallSymbols.Remove(address);
+                        stateFreeAbiContracts.Remove(address);
+                    }
+            }
             while (readyComponents.Count != 0)
             {
                 var componentIndex = readyComponents.Min;
                 readyComponents.Remove(componentIndex);
                 ++processedComponents;
+                if (demotedComponents.Contains(componentIndex))
+                {
+                    foreach (var callerComponent in callersByComponent[componentIndex])
+                        if (--pendingCallees[callerComponent] == 0)
+                            readyComponents.Add(callerComponent);
+                    continue;
+                }
                 var members = components[componentIndex]
                     .Where(stateFreeAbiFunctions.Contains)
                     .OrderBy(static address => address)
@@ -1441,6 +1466,9 @@ int RunTranslateRecursive(string? firstCommandArgument)
                         changed = true;
                     }
                 }
+                if (members.Any(address =>
+                        !CxxLinearCodeGenerator.StateFreeFitsRegisterBudget(stateFreeAbiContracts[address])))
+                    DemoteComponent(componentIndex);
 
                 foreach (var callerComponent in callersByComponent[componentIndex])
                     if (--pendingCallees[callerComponent] == 0)
@@ -1448,6 +1476,10 @@ int RunTranslateRecursive(string? firstCommandArgument)
             }
             if (processedComponents != eligibleComponents.Count)
                 throw new InvalidOperationException("State-free component graph was not acyclic after SCC condensation.");
+            if (demotedComponents.Count != 0)
+                Console.WriteLine(
+                    $"[translator] State-free region ABI: {demotedComponents.Count:N0} component(s) left the region after " +
+                    $"refinement outgrew the register budget; {stateFreeAbiFunctions.Count:N0} function(s) remain.");
 
             // A single union signature recreates CpuContext traffic as Win x64 stack args/hidden
             // struct-return. Materialize compact variants instead; the four-input/two-output cap
@@ -1557,8 +1589,8 @@ int RunTranslateRecursive(string? firstCommandArgument)
             foreach (var (caller, variants) in mutableCallSiteVariants)
                 stateFreeCallSiteVariantsByCaller[caller] = variants;
 
-            if (stateFreeInterfaceLeaves.Length != 0)
-                Console.WriteLine($"[translator] Derived {stateFreeInterfaceLeaves.Length:N0} state-free interfaces and " +
+            if (stateFreeAbiContracts.Count != 0)
+                Console.WriteLine($"[translator] Derived {stateFreeAbiContracts.Count:N0} state-free interfaces and " +
                                   $"{compactVariantCount:N0} compact call-site specialization(s) from liveness.");
             LogPhase("state-free refinement");
 
