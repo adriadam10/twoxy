@@ -61,6 +61,7 @@ main() {
         -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "${launcher[@]}" -DCMAKE_LINKER_TYPE=LLD \
         -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
         -DMKW_TRANSLATED_COMPILE_JOBS="$translated_jobs" -DMKW_BUILD_PLATFORM_TESTS=OFF \
+        -DMKW_GENERATED_DIR="$generated" \
         -DMKW_TRANSLATED_SHARD_MANIFEST="$generated/build_shards/shards.cmake"
 
     # clangd reads build/compile_commands.json: the hand-written runtime only (the generated shards, ~360 MB, would

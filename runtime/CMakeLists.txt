@@ -405,6 +405,11 @@ if(MKW_BUILD_PLATFORM_TESTS)
 endif()
 
 set(MKW_RUNTIME_SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}")
+# Translator output (RuntimeConfig.h, data initializer, build shards). Sources spell its headers
+# "generated/<x>.h", so the directory keeps that name and its parent goes on the include path.
+set(MKW_GENERATED_DIR "${CMAKE_CURRENT_LIST_DIR}/../generated" CACHE PATH "Translator output directory (named generated)")
+get_filename_component(MKW_GENERATED_DIR "${MKW_GENERATED_DIR}" ABSOLUTE)
+get_filename_component(MKW_GENERATED_INCLUDE_ROOT "${MKW_GENERATED_DIR}" DIRECTORY)
 include("${CMAKE_CURRENT_LIST_DIR}/cmake/RuntimeLibrary.cmake")
 
 # The prebuilt export also carries the game-independent runtime as a static
@@ -423,7 +428,7 @@ endif()
 # files and of optional Retro Rewind artifacts such as code.map.
 if(MKW_BUILD_PRODUCTS)
     set(MKW_TRANSLATED_SHARD_MANIFEST
-        "${CMAKE_CURRENT_LIST_DIR}/../generated/build_shards/shards.cmake"
+        "${MKW_GENERATED_DIR}/build_shards/shards.cmake"
         CACHE FILEPATH "Translator-owned aggregate shard manifest")
     # The prebuilt export only needs the aurora/third-party closure and the runtime
     # configured above, so a packaging machine without a translation stops here.
