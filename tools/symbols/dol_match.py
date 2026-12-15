@@ -222,19 +222,41 @@ class Matcher:
 
     def _collect_votes(self):
         for src_address, (dst_address, _) in self.functions.items():
-            size = self.src_functions[src_address][1]
-            src_words = self._words("src", src_address, size)
-            dst_words = self._words("dst", dst_address, size)
+            src_words = self._words(
+                "src", src_address, self.src_functions[src_address][1]
+            )
+            dst_words = self._words(
+                "dst", dst_address, self.dst_functions[dst_address][1]
+            )
+            if not src_words or not dst_words:
+                continue
+            aligned = self._align(src_words, dst_words)
             dst_operands = dict(address_operands(dst_words))
             for index, operand in address_operands(src_words):
                 a = self._absolute(operand, self.src_sda)
-                b = self._absolute(dst_operands.get(index), self.dst_sda)
+                b = self._absolute(
+                    dst_operands.get(aligned.get(index, -1)), self.dst_sda
+                )
                 if a is not None and b is not None:
                     self.votes[a][b] += 1
             dst_targets = dict(branch_targets(dst_address, dst_words))
             for index, target in branch_targets(src_address, src_words):
-                if index in dst_targets:
-                    self.votes[target][dst_targets[index]] += 1
+                if aligned.get(index, -1) in dst_targets:
+                    self.votes[target][dst_targets[aligned[index]]] += 1
+
+    @staticmethod
+    def _align(src_words, dst_words):
+        """src instruction index -> dst index, over the runs that are equal once addresses are masked (the same
+        function from two SDK versions differs by a few inserted or removed instructions)."""
+        src_masked, dst_masked = mask(src_words), mask(dst_words)
+        if src_masked == dst_masked:
+            return {index: index for index in range(len(src_words))}
+        matcher = difflib.SequenceMatcher(None, src_masked, dst_masked, autojunk=False)
+        aligned = {}
+        for block in matcher.get_matching_blocks():
+            if block.size >= 2:
+                aligned.update({block.a + k: block.b + k for k in range(block.size)})
+        return aligned
 
     def resolve(self, address, objects):
         """dst address for a src address: matched function (or an offset inside one), a direct vote, or an offset
@@ -256,7 +278,20 @@ class Matcher:
             if start < address < start + size and start in self.votes:
                 best, count = self.votes[start].most_common(1)[0]
                 return best + (address - start), f"inside-object({count})"
-        return None, "none"
+        return self._interpolate(address)
+
+    def _interpolate(self, address, reach=0x20):
+        """Variables of one translation unit keep their order and spacing: when the nearest loaded addresses on
+        both sides (within reach) moved by the same delta, this one moved by it too."""
+        voted = sorted(a for a in self.votes if abs(a - address) <= reach)
+        below = [a for a in voted if a < address]
+        above = [a for a in voted if a > address]
+        if not below or not above:
+            return None, "none"
+        deltas = {self.votes[a].most_common(1)[0][0] - a for a in (below[-1], above[0])}
+        if len(deltas) != 1:
+            return None, "none"
+        return address + deltas.pop(), "interpolated"
 
     @staticmethod
     def _containing(functions, address):
