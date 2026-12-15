@@ -1,7 +1,10 @@
 // gx_pixel.cpp - Pixel Processing, Blending, and Fog
 #include "gx_internal.h"
 
+// Aurora defines the EFB peeks and pokes with C linkage, but this header has no extern "C" guard of its own.
+extern "C" {
 #include <dolphin/gx/GXCpu2Efb.h>
+}
 
 // ============================================================================
 // Blend Mode
