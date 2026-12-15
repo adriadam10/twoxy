@@ -55,9 +55,6 @@ project.lock.json
 .packages/
 
 # Launcher artifacts
-/Launcher/artifacts/
-/Launcher/dist/
-/Launcher/WiiCompiled-Setup.exe
 *.exe
 *.msi
 
@@ -66,7 +63,6 @@ project.lock.json
 /.vs/
 /.vscode/
 /.idea/
-/tools/*
 __pycache__/
 /TEMP/
 /tmp/
@@ -76,3 +72,8 @@ output.txt
 
 # Operating System
 .DS_Store
+
+# twoxy: maintainers' notes, local scratch and the game link
+/dev/
+/scratchpad/
+/game

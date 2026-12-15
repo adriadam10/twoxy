@@ -1,0 +1,20 @@
+# runtime
+
+The native runtime (C++) that the translated game links against: it stands in for the Wii. Inherited from
+Wiicompiled; the Mario Kart Wii parts are being removed (`hle/` overrides keyed to its addresses, Retro Rewind,
+motion tricks, friend codes).
+
+| Folder | What it is |
+|---|---|
+| `src/` | Entry point (`main.cpp`), guest memory (`memory.cpp`, `guest_flat_memory*.cpp`), PowerPC helpers (`ppc_*.cpp`, `fpu_helpers.cpp`), the ABI bridge between translated and host code, audio backend, input, settings overlay |
+| `src/hle/` | Host versions of SDK functions (OS, GX, DVD, NAND, VI, AX, WPAD/KPAD), registered at guest addresses with `REGISTER_NATIVE_FUNCTION` / `PPC_NATIVE_OVERRIDE` |
+| `src/platform/` | OS-specific code (Linux, Windows, macOS) |
+| `src/wiimote/` | Real Wii Remote support over Bluetooth |
+| `src/product/` | Per-product startup (Mario Kart Wii, Retro Rewind) |
+| `include/` | Headers; `guest_abi/` holds the guest address tables, `isa/` the PowerPC semantics |
+| `game/` | Per-game runtime values (region, config) |
+| `tests/` | Host-platform and PowerPC semantics tests (`-DMKW_PLATFORM_TESTS_ONLY=ON`) |
+| `cmake/` | Build helpers (prebuilt Aurora, PGO) |
+| `third_party/` | Vendored libraries (see `THIRD-PARTY-NOTICES.md`) |
+| `assets/` | Files the runtime installs: CA certificates, DSP coefficients, a Vulkan pipeline cache, an empty Wii NAND skeleton |
+| `resources/`, `pgo/` | Icons and a PGO profile (Mario Kart Wii's) |

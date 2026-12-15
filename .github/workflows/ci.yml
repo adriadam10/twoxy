@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      translator: ${{ steps.filter.outputs.translator }}
+      runtime: ${{ steps.filter.outputs.runtime }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          predicate-quantifier: every
+          filters: |
+            translator:
+              - '**'
+              - '!docs/**'
+              - '!**/*.md'
+            runtime:
+              - '**'
+              - '!docs/**'
+              - '!**/*.md'
+              - '!recomp/translator/**'
+
+  translator:
+    needs: changes
+    if: needs.changes.outputs.translator == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+      - run: dotnet build recomp/translator/Translator.sln -c Release
+      - run: dotnet test recomp/translator/Translator.sln -c Release --no-build
+
+  runtime:
+    needs: changes
+    if: needs.changes.outputs.runtime == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: sudo apt-get install -y ninja-build clang
+      # Host-platform tests: no graphics dependencies, no game files.
+      - run: >-
+          cmake -S runtime -B build/platform -G Ninja
+          -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+          -DMKW_BUILD_PRODUCTS=OFF -DMKW_PLATFORM_TESTS_ONLY=ON
+      - run: cmake --build build/platform --parallel 4
+      - run: ctest --test-dir build/platform --output-on-failure

@@ -1,4 +1,4 @@
-# Contributing to WiiCompiled
+# Contributing to twoxy
 
 Thanks for wanting to help! A few ground rules
 
@@ -41,11 +41,11 @@ That's ok, but rules apply:
 
 ## Bug reports
 
-See the FAQ in the [README](README.md)
+Open an issue with your log, your OS and GPU, and the steps that lead to the problem.
 
 ## A note on related projects
 
-WiiCompiled, Wheel Wizard, and other projects in this ecosystem are developed
+twoxy, Wiicompiled (its base), the Super Mario Galaxy decompilations and other projects are developed
 independently and each has its **own** contribution rules and all have their own
 rules around AI usage. What applies here does not automatically apply there,
 and vice versa. Check each project's own CONTRIBUTING file.

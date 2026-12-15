@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Refuse a commit that carries game data or generated output, which must never reach git (AGENTS.md: "Nothing of the
+# game in git"). When the maintainers' private notes are cloned as dev/, their own checks run too.
+# Installed by: git config core.hooksPath tools/git
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+bad=$(git diff --cached --name-only --diff-filter=AM |
+    grep -Ei '\.(dol|rel|rso|sel|arc|szs|brres|bfres|wbfs|iso|rvz|wia|gcz|ciso|nkit|bnr|thp|bmg|brsar)$|^(build|generated)/' || true)
+if [[ -n $bad ]]; then
+    echo "pre-commit: game data or generated output staged:" >&2
+    echo "$bad" >&2
+    exit 1
+fi
+if [[ -x $root/dev/tools/pre-commit ]]; then
+    "$root/dev/tools/pre-commit" --public
+fi

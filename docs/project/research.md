@@ -1,0 +1,53 @@
+# Initial research (15/12/2026)
+
+Game copy: Super Mario Galaxy 2, USA, `SB4E01` revision 0 (disc title "SUPER MARIO GALAXY MORE"), extracted with
+`dtk disc extract` (decomp-toolkit 1.9.1). `sys/main.dol` SHA-1 `7d79810889824edd01c4ff02624713060a69818c`, the same
+DOL that the Garigari decompilation matches (`config/SB4E01/config.yml`).
+
+## The executable
+
+- `sys/main.dol`: the whole game. Garigari's `config/SB4E01/symbols.txt` names 50 345 functions and its `splits.txt`
+  maps them to 2 354 source files.
+- `files/ModuleData/HomeButtonMenuWrapperRSO.rso`: the Home Menu, a relocatable module (RSO) linked into the heap at
+  boot; its imports resolve by name through `files/ModuleData/product.sel`, the export table of `main.dol`.
+- At boot the game copies its exception handlers to low memory (0x80000500, 0x80000800, 0x80000900, 0x80000C00):
+  code that runs but is not at its address in the DOL.
+- Idle loop of the OS thread at 0x805BCCB0 (the same in the three regions, per smg2-recomp).
+
+## Wii hardware
+
+- CPU: Broadway, PowerPC 750CL at 729 MHz, with paired singles (2 × float32 SIMD) and quantized loads and stores.
+- GPU: Hollywood, fixed-function GX pipeline (TEV), 3 MB embedded memory (EFB for the frame, texture cache).
+- Memory: 24 MB MEM1 at 0x80000000 and 64 MB MEM2 at 0x90000000.
+- Sources: [WiiBrew Broadway](https://wiibrew.org/wiki/Broadway), [WiiBrew PowerPC](https://www.wiibrew.org/wiki/PowerPC).
+
+## Sources
+
+Every source used, with its license and what is taken from it. From MIT, Apache, CC0 and GPL-3.0-compatible sources
+code may be taken, citing it; from GPL-2.0-only ones and from those without a license, only ideas.
+
+| Source | License | What is used |
+|---|---|---|
+| [patchzyy/Wiicompiled](https://github.com/patchzyy/Wiicompiled) | GPL-3.0 | The base of this repo, with its history: the translator (`recomp/translator`, C#, PowerPC to C++), the runtime (`runtime/`, OS/GX/DVD/NAND/VI/AX/WPAD host code) and its build. Mario Kart Wii specifics are removed or adapted |
+| [patchzyy/aurora-wiicompiled](https://github.com/patchzyy/aurora-wiicompiled), fork of [encounter/aurora](https://github.com/encounter/aurora) | MIT | `third_party/aurora`: GX on WebGPU (Dawn: Vulkan, D3D12, Metal), SDL3 window and input |
+| [SMGCommunity/Garigari](https://github.com/SMGCommunity/Garigari) | CC0-1.0 | `config/SB4E01/symbols.txt` and `splits.txt`: function names and boundaries for the function map. The project rejects AI-made contributions: nothing is sent upstream |
+| [SMGCommunity/Petari](https://github.com/SMGCommunity/Petari) | CC0-1.0 | Super Mario Galaxy 1 decompilation: knowledge of the engine shared with SMG2 |
+| [SMGCommunity/Syati](https://github.com/SMGCommunity/Syati) | none | Only knowledge: SMG2 headers and symbols |
+| [encounter/decomp-toolkit](https://github.com/encounter/decomp-toolkit) | Apache-2.0 | `dtk disc extract` for the disc image; DOL/REL/RSO analysis |
+| [WitherBlitz/NSMB-Wii-Recompilation](https://github.com/WitherBlitz/NSMB-Wii-Recompilation) | GPL-3.0 | How a second game was ported onto Wiicompiled: runtime address map (`RuntimeAddressMap`), boot REL pre-linking, function map from a decomp |
+| [Vyzroh/smg2-recomp](https://github.com/Vyzroh/smg2-recomp) | GPL-3.0 | Only knowledge (it falls back to Dolphin's JIT): the exception vectors and the Home Menu RSO built from the disc, RSO placement per region, the idle loop at 0x805BCCB0, the EFB uses of SMG2 (Star Bit pointer depth peeks, bloom, water) |
+| [SirWinstonChurchillTheFirst/super-mario-galaxy-native](https://github.com/SirWinstonChurchillTheFirst/super-mario-galaxy-native) | GPL-3.0 | Only knowledge so far: static recomp of SMG1 (Vulkan GX, AX mixer, IOS) |
+| [keepvaibin/nebula](https://github.com/keepvaibin/nebula) | GPL-3.0 | Only knowledge so far: SMG1 port (Nebula 1 a static recomp, Nebula 2 built on Petari) |
+| [vs-sr-dev/wiikit](https://github.com/vs-sr-dev/wiikit) | MIT | Only knowledge so far: Wii recomp toolkit (IOS, WPAD/KPAD, AX, GX shader generation) |
+| [arelkair/wiiparty-recomp](https://github.com/arelkair/wiiparty-recomp) | GPL-3.0 | Only knowledge so far: AX microcode recompiled, REL support |
+| [ExpansionPak/DolRecomp](https://github.com/ExpansionPak/DolRecomp) | GPL-3.0 | Only knowledge so far: GameCube/Wii recompiler (C and LLVM backends) |
+| [TwilitRealm/dusklight](https://github.com/TwilitRealm/dusklight) | CC0-1.0 | Only knowledge so far: a decomp-based PC port on Aurora |
+
+## Other Wii and GameCube projects
+
+Seen on 15/12/2026 and not used yet: `Zontex/wii-recomp` (GPL-3.0), `yunophilia/CastawayRecomp` (GPL-2.0, Dolphin
+code), `ant0-blase/GekkoAOT` (GPL-3.0+), `ExpansionPak/ModernGekko` (GPL-3.0, Dolphin-derived runtime),
+`sp00nznet/gcrecomp`, `mpolizel/SMG2WiiRecomp` (MIT, on wiikit), `Dxrmy/Supernova` (GPL-3.0, SMG2 on Garigari),
+`classicrob/MacioGalaxy` (CC0, SMG1 on Petari and Aurora), `chrissotraidis/galaxypad` (GPL-3.0). Decompilations
+with progress on [decomp.dev](https://decomp.dev): Pikmin 2, Twilight Princess, The Wind Waker, Super Mario Sunshine,
+Skyward Sword.

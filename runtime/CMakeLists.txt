@@ -226,7 +226,7 @@ set(MKW_CPPWINRT_INCLUDE_DIR "" CACHE PATH "Optional self-contained C++/WinRT in
 # not compiled at all; imported targets with the same names are wired up from
 # the package instead, so this project's own code compiles and links exactly
 # as before.
-set(MKW_AURORA_DIR "${CMAKE_CURRENT_LIST_DIR}/../aurora-main" CACHE PATH
+set(MKW_AURORA_DIR "${CMAKE_CURRENT_LIST_DIR}/../third_party/aurora" CACHE PATH
     "Aurora source directory")
 if(NOT EXISTS "${MKW_AURORA_DIR}/CMakeLists.txt"
         OR NOT EXISTS "${MKW_AURORA_DIR}/include/aurora/aurora.h")
@@ -434,7 +434,7 @@ if(MKW_BUILD_PRODUCTS)
     if(NOT EXISTS "${MKW_TRANSLATED_SHARD_MANIFEST}")
         message(FATAL_ERROR
             "Missing translator-owned shard manifest: ${MKW_TRANSLATED_SHARD_MANIFEST}. "
-            "Run Translator.Cli emit-build-shards first; see translator/README.md.")
+            "Run Translator.Cli emit-build-shards first; see recomp/translator/README.md.")
     endif()
     include("${MKW_TRANSLATED_SHARD_MANIFEST}")
     set(MKW_HAVE_RETRO_REWIND ${MKW_HAVE_RETRO_REWIND_SHARDS})
