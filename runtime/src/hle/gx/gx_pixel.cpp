@@ -1,6 +1,8 @@
 // gx_pixel.cpp - Pixel Processing, Blending, and Fog
 #include "gx_internal.h"
 
+#include <dolphin/gx/GXCpu2Efb.h>
+
 // ============================================================================
 // Blend Mode
 // ============================================================================
@@ -100,3 +102,37 @@ PPC_NATIVE_OVERRIDE_VOID(805CCA50, GX__SetCoPlanar_8016f3e0, (uint32_t en), (en)
 extern "C" void GX__SetClipMode_8017351c(uint32_t m) {
     GX_DEFER_CALL(GX__SetClipMode_8017351c, m); GXSetClipMode((GXClipMode)m); }
 PPC_NATIVE_OVERRIDE_VOID(805D09A0, GX__SetClipMode_8017351c, (uint32_t m), (m));
+
+// GXSetFogRangeAdj(enable, center, table): the table is ten big-endian u16, read now (the worker runs later).
+extern "C" void GX__SetFogRangeAdj_805cfcf0(uint32_t enable, uint32_t center, uint32_t tp) {
+    GXFogAdjTable table{};
+    if (tp) {
+        for (int i = 0; i < 10; ++i) table.r[i] = Memory::Read16(tp + 2u * i);
+    }
+    GxWorker::Run([enable, center, table, tp]() mutable {
+        GXSetFogRangeAdj(static_cast<GXBool>(enable), static_cast<u16>(center), tp ? &table : nullptr);
+    });
+}
+PPC_NATIVE_OVERRIDE_VOID(805CFCF0, GX__SetFogRangeAdj_805cfcf0, (uint32_t enable, uint32_t center, uint32_t tp), (enable, center, tp));
+
+extern "C" void GX__PokeAlphaRead_805cc130(uint32_t mode) {
+    GxWorker::Run([mode] { GXPokeAlphaRead(static_cast<GXAlphaReadMode>(mode)); });
+}
+PPC_NATIVE_OVERRIDE_VOID(805CC130, GX__PokeAlphaRead_805cc130, (uint32_t mode), (mode));
+
+// EFB peeks answer at once with what Aurora has drawn so far (the Star Bits pointer and talk balloons read depth).
+extern "C" void GX__PeekARGB_805cc250(uint32_t x, uint32_t y, uint32_t out) {
+    GX_SYNC_INLINE();
+    u32 value = 0;
+    GXPeekARGB(static_cast<u16>(x), static_cast<u16>(y), &value);
+    if (out) Memory::Write32(out, value);
+}
+PPC_NATIVE_OVERRIDE_VOID(805CC250, GX__PeekARGB_805cc250, (uint32_t x, uint32_t y, uint32_t out), (x, y, out));
+
+extern "C" void GX__PeekZ_805cc270(uint32_t x, uint32_t y, uint32_t out) {
+    GX_SYNC_INLINE();
+    u32 value = 0;
+    GXPeekZ(static_cast<u16>(x), static_cast<u16>(y), &value);
+    if (out) Memory::Write32(out, value);
+}
+PPC_NATIVE_OVERRIDE_VOID(805CC270, GX__PeekZ_805cc270, (uint32_t x, uint32_t y, uint32_t out), (x, y, out));

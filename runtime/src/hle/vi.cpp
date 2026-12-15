@@ -91,6 +91,7 @@ bool ReadGuestRenderModeObj(uint32_t guestPtr, GXRenderModeObj& out) {
 struct ViState {
     bool initialized = false;
     uint32_t tvFormat = 0; // VIGetTvFormat returns VI_NTSC before VIInit
+    uint32_t scanMode = 0; // VIGetScanMode: VI_INTERLACE until a VIConfigure says otherwise
     uint32_t nextFrameBuffer = 0;
     uint32_t currentFrameBuffer = 0;
     uint32_t retraceCount = 0;
@@ -803,6 +804,22 @@ extern "C" void VIGetDTVStatus_HLE_801bad38(CpuContext* ctx)
 PPC_NATIVE_OVERRIDE_VOID(805C5850, VIGetDTVStatus_HLE_801bad38, (CpuContext* ctx), (ctx));
 
 // -----------------------------------------------------------------------------
+// VIGetScanMode (0x805C57F0)
+// The SDK reads the VI clock (0xCC00206C: 54 MHz means progressive) and the display configuration register;
+// both follow the last VIConfigure. Returns VI_INTERLACE 0, VI_NON_INTERLACE 1 or VI_PROGRESSIVE 2.
+// -----------------------------------------------------------------------------
+extern "C" void VIGetScanMode_HLE_805c57f0(CpuContext* ctx)
+{
+    uint32_t mode = 0;
+    {
+        std::lock_guard<std::mutex> lock(g_viMutex);
+        mode = g_vi.scanMode;
+    }
+    ViSetR3(ctx, mode);
+}
+PPC_NATIVE_OVERRIDE_VOID(805C57F0, VIGetScanMode_HLE_805c57f0, (CpuContext* ctx), (ctx));
+
+// -----------------------------------------------------------------------------
 // VIConfigure & related helpers: translate GXRenderModeObj into guest globals.
 // -----------------------------------------------------------------------------
 extern "C" void VIConfigure_HLE_801b9f6c(CpuContext* ctx)
@@ -826,6 +843,9 @@ extern "C" void VIConfigure_HLE_801b9f6c(CpuContext* ctx)
 
         // Write to PENDING state - will be committed on next retrace after VIFlush
         g_vi.pendingTvFormat = decodedTvFormat;
+        // The low two bits of viTVmode are the scan mode (VI_TVMODE(format, mode)); VIConfigure programs the
+        // clock and display registers VIGetScanMode reads back from them at once, so no pending copy.
+        g_vi.scanMode = std::min<uint32_t>(static_cast<uint32_t>(renderMode.viTVmode) & 0x3u, 2u);
         g_vi.pendingRetraceInterval = IntervalForFormat(g_vi.pendingTvFormat);
         g_vi.pendingRenderWidth =
             renderMode.viWidth != 0 ? renderMode.viWidth : renderMode.fbWidth;

@@ -311,6 +311,19 @@ extern "C" uint32_t AIGetDSPSampleRate_8012409c()
     return (g_ai.sampleRate == 48000u) ? 1u : 0u;
 }
 
+// AISetDSPSampleRate(rate): 1 for 48 kHz, 0 for 32 kHz (AIGetDSPSampleRate's encoding above). JAudio2 sets it in
+// JASDriver::initAI; the SDK body reprograms the AI clock (MMIO) and resets the sample-rate converter.
+extern "C" void AISetDSPSampleRate_805da4e0(uint32_t rate)
+{
+    std::lock_guard<std::mutex> lock(g_ai.mutex);
+    g_ai.sampleRate = rate == 1u ? 48000u : 32000u;
+}
+PPC_NATIVE_OVERRIDE_VOID(805DA4E0, AISetDSPSampleRate_805da4e0, (uint32_t rate), (rate));
+
+// DSPAssertInt raises the DSP's interrupt after a mail; the DSP HLE takes mail as it is sent, so nothing to raise.
+extern "C" void DSPAssertInt_805dca70() {}
+PPC_NATIVE_OVERRIDE_VOID(805DCA70, DSPAssertInt_805dca70, (), ());
+
 extern "C" void DSPSendMailToDSP_8015d430(uint32_t mail)
 {
     AxDspHle::SendMailToDSP(mail);

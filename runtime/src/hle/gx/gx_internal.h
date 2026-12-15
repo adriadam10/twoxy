@@ -78,6 +78,8 @@ extern "C" void GX__CallDisplayList_80172f64(uint32_t listAddr, uint32_t nbytes)
 void GxCallDisplayListFromFifo(uint32_t listAddr, uint32_t nbytes);
 
 extern std::atomic_bool g_auroraFrameActive;
+// The guest FIFO buffer GXInit was given: the FIFO pointers the game reads back point into it.
+inline std::atomic<uint32_t> g_gxGuestFifoBase{0};
 extern std::atomic_bool g_auroraFrameHadWork;
 
 inline void GXMarkFrameWork() {

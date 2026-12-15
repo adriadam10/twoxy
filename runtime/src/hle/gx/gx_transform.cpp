@@ -196,6 +196,21 @@ extern "C" void GX__LoadTexMtxImm_80173234(uint32_t ma, uint32_t id, uint32_t t)
 }
 PPC_NATIVE_OVERRIDE_VOID(805D0680, GX__LoadTexMtxImm_80173234, (uint32_t ma, uint32_t id, uint32_t t), (ma, id, t));
 
+extern "C" void GX__LoadTexMtxIndx_805d0740(uint32_t mi, uint32_t id, uint32_t t) {
+    uint32_t base = 0, stride = 0;
+    if (!IndexedMtxArray(GX_TEX_MTX_ARRAY, base, stride)) {
+        GX_DEFER_CALL(GX__LoadTexMtxIndx_805d0740, mi, id, t);
+        return;
+    }
+    if (base == 0 || stride == 0) return;
+    const bool threeRows = t == GX_MTX3x4;
+    if (const void* raw = GuestToHostPtr(base + mi * stride, threeRows ? 48 : 32)) {
+        const auto mtx = threeRows ? GxStream::ReadBEF32Array<12>(raw) : GxStream::ReadBEF32Array<8, 12>(raw);
+        GxWorker::Run([mtx, id, t] { GXLoadTexMtxImm(mtx.data(), id, static_cast<GXTexMtxType>(t)); });
+    }
+}
+PPC_NATIVE_OVERRIDE_VOID(805D0740, GX__LoadTexMtxIndx_805d0740, (uint32_t mi, uint32_t id, uint32_t t), (mi, id, t));
+
 extern "C" void GX__SetCurrentMtx_80173214(uint32_t id) {
     GX_DEFER_CALL(GX__SetCurrentMtx_80173214, id);
     GXSetCurrentMtx(id);
