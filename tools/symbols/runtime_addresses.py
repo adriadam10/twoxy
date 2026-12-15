@@ -20,6 +20,12 @@ import re
 import sys
 from pathlib import Path
 
+from dol_match import Matcher
+
+# Small-data bases (r13, r2) from each game's __init_registers.
+MKW_SDA = {13: 0x8038CC00, 2: 0x8038EFA0}
+SMG2_SDA = {13: 0x807D7320, 2: 0x807DECA0}
+
 SYMBOL = re.compile(
     r"^(\S+) = \.(\w+):0x([0-9A-Fa-f]{8}); // type:(\w+)(?: size:0x([0-9A-Fa-f]+))?"
 )
@@ -109,12 +115,40 @@ def main():
     parser.add_argument(
         "--runtime", default=str(Path(__file__).resolve().parents[2] / "runtime")
     )
+    parser.add_argument(
+        "--mkw-dol", help="Mario Kart Wii PAL main.dol: match the rest by bytes"
+    )
+    parser.add_argument("--smg2-dol", help="SB4E01 main.dol (with --mkw-dol)")
     parser.add_argument("--out")
     args = parser.parse_args()
 
-    _, mkw_by_address = load_symbols(args.mkw)
-    smg2_by_name, _ = load_symbols(args.smg2)
+    mkw_by_name, mkw_by_address = load_symbols(args.mkw)
+    smg2_by_name, smg2_by_address = load_symbols(args.smg2)
     found = scan(Path(args.runtime))
+    matcher, mkw_objects = None, []
+    if args.mkw_dol and args.smg2_dol:
+
+        def functions(by_address):
+            return {
+                a: (n, s)
+                for a, (n, k, s) in by_address.items()
+                if k == "function" and s
+            }
+
+        matcher = Matcher(
+            args.mkw_dol,
+            functions(mkw_by_address),
+            MKW_SDA,
+            args.smg2_dol,
+            functions(smg2_by_address),
+            SMG2_SDA,
+        )
+        mkw_objects = sorted(
+            (a, s)
+            for entries in mkw_by_name.values()
+            for a, k, s in entries
+            if k != "function" and s
+        )
 
     rows = []
     stats = collections.Counter()
@@ -142,6 +176,12 @@ def main():
                     break
                 if hits and method == "none":
                     method = "ambiguous"
+            if not target and matcher:
+                resolved, how = matcher.resolve(address, mkw_objects)
+                if resolved is not None:
+                    target, method = f"{resolved:08X}", how
+                elif how == "absent":
+                    method = how
         stats[method] += 1
         rows.append(
             (
