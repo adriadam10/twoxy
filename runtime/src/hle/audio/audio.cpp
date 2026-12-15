@@ -133,8 +133,8 @@ PPC_NATIVE_OVERRIDE_VOID(805B4F30, AIClockInit_801A1138, (uint32_t clock_mode), 
 extern "C" void OSInitAudioSystem_801A1358()
 {
     AIClockInit_801A1138(1);
-    AxDspHle::InitAram();
-    AxDspHle::Init();
+    // No AxDspHle here: that answers Mario Kart Wii's AX micro-code, and SMG2 drives the DSP with
+    // JAudio2's own (roadmap stage 3).
     if (!EnsureAudioBackend(kDefaultSampleRate)) {
         ReportAudioProblem("__OSInitAudioSystem", "audio backend init failed");
     }

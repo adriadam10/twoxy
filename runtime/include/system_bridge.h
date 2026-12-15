@@ -64,10 +64,10 @@ void WriteCrashArtifacts(std::string_view reason,
 // isa/ppc_isa_context.h - that is its standalone host seam, not a duplicate.)
 void ShowRuntimeFatalPopup(std::string_view category, std::string_view details) noexcept;
 
-// Mario Kart Wii's translated entry point. The products always boot here, so
-// this is applied as the default while parsing the command line; there is no
+// SB4E01's translated entry point, __start (the first entry point of
+// recomp/games/smg2/recomp.yml). The products always boot here; there is no
 // flag to override it.
-inline constexpr uint32_t kDefaultEntryAddress = 0x800060A4u;
+inline constexpr uint32_t kDefaultEntryAddress = 0x80004050u;
 
 class SystemBridge {
 public:

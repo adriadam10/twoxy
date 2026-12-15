@@ -1493,7 +1493,7 @@ int RuntimeMain(int argc, char** argv) {
     
     std::string currentEntryLabel;
 
-    // `--headless`: with a boot race, run without a window, sound or dialogs.
+    // `--headless`: run without a window, sound or dialogs (boot tests, a boot race).
     g_headless = std::any_of(argv + 1, argv + argc,
                              [](const char* arg) { return std::string_view(arg) == "--headless"; });
 
@@ -1503,9 +1503,6 @@ int RuntimeMain(int argc, char** argv) {
                 throw std::invalid_argument(std::string("Unknown command-line option '") + argv[i] +
                                             "'; the game runtime only accepts --race[=<course id>], --race-cpu and --headless, use Config.toml through the installed host.");
             }
-        }
-        if (g_headless && !BootRace::Requested()) {
-            throw std::invalid_argument("--headless needs --race[=<course id>] or --race-cpu");
         }
         if (g_headless) {
             AudioBackend::Instance().SetSilenced(true);

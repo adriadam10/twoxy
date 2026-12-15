@@ -708,11 +708,13 @@ void SystemBridge::SeedLowMemDefaults(const Memory::Config& config) {
     constexpr uint32_t kBusClockHz =
         static_cast<uint32_t>(TimeBaseContract::kBusClockHz);
     constexpr uint32_t kCpuClockHz = kBusClockHz * 3u;
-    // Mario Kart Wii boots under IOS36. These are the IOS kernel values that
-    // Dolphin exposes in low memory for IOS36 (VersionInfo.cpp). SDK helpers
-    // read them through the 0xC0000000 MEM1 alias.
-    constexpr uint32_t kIos36Version = 0x00240E18u;
-    constexpr uint32_t kIos36Date = 0x00030110u;
+    // SB4E01's TMD asks for IOS56. 0x80003140 is the running IOS (0xIIIIRRRR:
+    // number, revision) and 0x80003188 the one the title asked for; OSInit stops
+    // with "This firmware is an improper version for this SDK" unless the running
+    // one is the same IOS at that revision or later. Revision 5661 is what an
+    // updated console has. The date word is only printed by OSInit.
+    constexpr uint32_t kIosVersion = 0x0038161Du;
+    constexpr uint32_t kIosDate = 0x00030110u;
 
     constexpr uint32_t kMem2LoFloor = 0x90000800u;
     // Reserve enough guest memory for the runtime-built DVD FST.
@@ -751,8 +753,9 @@ void SystemBridge::SeedLowMemDefaults(const Memory::Config& config) {
     // Seed OS clock values used by SDK timing helpers (OSBusClock/OSClock).
     entries.push_back({0x800000F8u, kBusClockHz, "__OSBusClock"});
     entries.push_back({0x800000FCu, kCpuClockHz, "__OSClock"});
-    entries.push_back({0x80003140u, kIos36Version, "IOS36 version"});
-    entries.push_back({0x80003144u, kIos36Date, "IOS36 date"});
+    entries.push_back({0x80003140u, kIosVersion, "IOS56 version"});
+    entries.push_back({0x80003144u, kIosDate, "IOS date"});
+    entries.push_back({0x80003188u, kIosVersion, "Title's IOS version"});
 
     if (mem1Size != 0) {
         const uint32_t mem1End = Memory::kMem1CachedBase + mem1Size;
