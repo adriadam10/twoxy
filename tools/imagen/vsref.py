@@ -8,7 +8,7 @@ was rewritten by hand eight times in two sessions (31/10 and 01/11/2026): find t
 error, and the error if sRGB were applied twice (the grey movie). This does it in one call.
 
 Usage: uv run tools/imagen/vsref.py SHOT.png REF [--out SIDE.png]
-  REF: a movie (.webm, .mp4: frames at 10 fps searched by structure, then the best one decoded at full size; BT.709
+  REF: a movie (.webm, .mp4, .mkv, or .avi such as Dolphin's lossless RGB frame dump: frames at 10 fps searched by structure, then the best one decoded at full size; BT.709
        limited range, as the game's movies are) or an image.
   --out: both pictures stacked (shot on top), 1280 wide, to look at.
 """
@@ -64,7 +64,7 @@ def main() -> None:
     a = ap.parse_args()
 
     shot = Image.open(a.shot).convert("RGB")
-    if a.ref.suffix.lower() in {".webm", ".mp4", ".mkv"}:
+    if a.ref.suffix.lower() in {".webm", ".mp4", ".mkv", ".avi"}:
         frames = movie_frames(a.ref)
         s = structure(rgb(shot, SMALL))
         scores = [(structure(f) * s).mean() for f in frames]
