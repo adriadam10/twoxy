@@ -7,6 +7,8 @@
 //   mem ADDR SIZE PATH   SIZE bytes of guest memory at ADDR (hex) to PATH
 //   press BUTTON [N]     holds an emulated Wii Remote button for N frames (6): A B 1 2 PLUS MINUS HOME UP DOWN LEFT
 //                        RIGHT, or the Nunchuk's C Z (wiimote_emu.cpp)
+//   point X Y | point off  aims the emulated Remote at a screen point, -1..1 with +x right and +y down (wiimote_emu.cpp;
+//                        TWOXY_POINT=X,Y aims it from the start)
 //   speed N              the turbo speed from now on, 1..16 (game_clock.h; TWOXY_SPEED sets it at start)
 //   frame                the GXCopyDisp count
 //   exit                 the run ends now, its log flushed, exit code 0
@@ -14,6 +16,7 @@
 // leaves its screens to compare with a reference (tools/imagen).
 // TWOXY_PRESS=FRAME:BUTTON[:N],...: `press BUTTON N` when the GXCopyDisp count reaches FRAME, so a run's input lands
 // on the same screen at any turbo speed and host load (a time in seconds does not: loads go at the host's pace).
+// FRAME:POINT:X:Y aims the Remote there instead (`point X Y`), so a whole menu path fits in one variable.
 #include "runtime_log.h"
 
 #include <aurora/aurora.h>
@@ -45,8 +48,10 @@ uint32_t g_shotEvery = 0;
 
 struct FramePress {
     uint32_t frame;
-    std::string button;
+    std::string button;   // "POINT": aim at x, y instead
     unsigned frames;
+    float x = 0;
+    float y = 0;
 };
 std::vector<FramePress> g_framePresses;   // TWOXY_PRESS, sorted by frame; read only by the GX thread after CtlInit
 size_t g_nextFramePress = 0;
@@ -60,7 +65,10 @@ void ParseFramePresses(const char* spec) {
         unsigned frame = 0;
         unsigned frames = 6;
         char button[16] = "";
-        if (std::sscanf(item.c_str(), "%u:%15[^:]:%u", &frame, button, &frames) >= 2) {
+        float x = 0, y = 0;
+        if (std::sscanf(item.c_str(), "%u:POINT:%f:%f", &frame, &x, &y) == 3) {
+            g_framePresses.push_back({frame, "POINT", 0, x, y});
+        } else if (std::sscanf(item.c_str(), "%u:%15[^:]:%u", &frame, button, &frames) >= 2) {
             g_framePresses.push_back({frame, button, frames});
         } else if (!item.empty()) {
             RT_LOGF("ctl", "TWOXY_PRESS: %s is not FRAME:BUTTON[:N], skipped\n", item.c_str());
@@ -105,6 +113,17 @@ void Run(char* line) {
             RT_LOGF("ctl", "press %s for %u frames at frame %u\n", button, frames, frame);
         } else {
             RT_LOGF("ctl", "press %s: unknown button (A B 1 2 PLUS MINUS HOME UP DOWN LEFT RIGHT C Z)\n", arg);
+        }
+    } else if (!std::strcmp(cmd, "point") && *arg) {
+        float x = 0, y = 0;
+        if (!std::strcmp(arg, "off")) {
+            WiimoteEmu::Point(false, 0, 0);
+            RT_LOGF("ctl", "point off at frame %u\n", frame);
+        } else if (std::sscanf(arg, "%f %f", &x, &y) == 2) {
+            WiimoteEmu::Point(true, x, y);
+            RT_LOGF("ctl", "point %.2f %.2f at frame %u\n", x, y, frame);
+        } else {
+            RT_LOGF("ctl", "point %s: needs X Y (-1..1) or off\n", arg);
         }
     } else if (!std::strcmp(cmd, "speed") && *arg) {
         const int speed = GameClock::SetSpeed(static_cast<int>(std::strtol(arg, nullptr, 10)));
@@ -176,7 +195,10 @@ void CtlOnCopyDisp() {
     }
     while (g_nextFramePress < g_framePresses.size() && g_framePresses[g_nextFramePress].frame <= copy) {
         const FramePress& p = g_framePresses[g_nextFramePress++];
-        if (WiimoteEmu::Press(p.button, p.frames)) {
+        if (p.button == "POINT") {
+            WiimoteEmu::Point(true, p.x, p.y);
+            RT_LOGF("ctl", "point %.2f %.2f at frame %u\n", p.x, p.y, copy);
+        } else if (WiimoteEmu::Press(p.button, p.frames)) {
             RT_LOGF("ctl", "press %s for %u frames at frame %u\n", p.button.c_str(), p.frames, copy);
         } else {
             RT_LOGF("ctl", "TWOXY_PRESS: unknown button %s\n", p.button.c_str());

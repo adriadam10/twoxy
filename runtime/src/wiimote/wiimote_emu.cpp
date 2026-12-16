@@ -2,9 +2,9 @@
 //
 // What the game sees is a Remote: it reads the EEPROM calibration, finds the Nunchuk on the extension port, sets a
 // report mode and gets a data report every 5 ms (200 Hz, Dolphin's UPDATE_FREQ). Ported from Dolphin's WiimoteEmu
-// (GPL-2.0-or-later, commit a33da04; see wiimote_emu.h for the files). Not here yet: the IR camera's points (reports
-// with IR carry "no point seen"), motion (the Remote and the Nunchuk lie still, gravity on +Z), the speaker's sound
-// and rumble (dev projects: entrada/remote-emulado, steps 4-6).
+// (GPL-2.0-or-later, commit a33da04; see wiimote_emu.h for the files). The IR camera sees the sensor bar only where
+// Point() aims (ctl point, TWOXY_POINT), as two dots, without Dolphin's 3D camera model. Not here yet: motion (the
+// Remote and the Nunchuk lie still, gravity on +Z), the speaker's sound and rumble.
 #include "wiimote_emu.h"
 
 #include "runtime_log.h"
@@ -18,6 +18,8 @@
 #include <array>
 #include <chrono>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <deque>
 #include <mutex>
@@ -80,6 +82,65 @@ struct Input {
 
 std::mutex g_inputMutex;
 Input g_sampled;
+
+// Where the Remote of slot 1 aims, in screen fractions (-1..1, +x right, +y down); off: the camera sees nothing.
+struct Pointer {
+    bool on = false;
+    float x = 0;
+    float y = 0;
+};
+Pointer g_pointer = [] {
+    Pointer p;
+    if (const char* value = std::getenv("TWOXY_POINT"); value && *value) {
+        p.on = std::sscanf(value, "%f,%f", &p.x, &p.y) == 2;
+    }
+    return p;
+}();
+
+// The camera's view of the sensor bar for a pointer: two dots (IRObject, 1024x768), or none. Fitted on SMG2's file
+// select cursor (point1, 16/12/2026): the dots at the camera's centre put the cursor at (0, +0.56) of the screen
+// (the game expects the bar above the TV); the cursor moves against the dots horizontally and with them
+// vertically, 1.5 and 1.05 times as far (point2). The dot gap is a Remote about 2 m from the bar.
+struct IrDots {
+    bool seen = false;
+    uint16_t x[2] = {};
+    uint16_t y = 0;
+};
+
+IrDots DotsFor(const Pointer& p) {
+    constexpr float kSpanX = 233, kSpanY = 248, kCentreY = 245, kGap = 180;
+    IrDots d;
+    if (!p.on) return d;
+    const float cx = 512 - p.x * kSpanX;
+    const float cy = kCentreY + p.y * kSpanY;
+    d.seen = true;
+    d.x[0] = static_cast<uint16_t>(std::clamp(cx - kGap / 2, 0.f, 1023.f));
+    d.x[1] = static_cast<uint16_t>(std::clamp(cx + kGap / 2, 0.f, 1023.f));
+    d.y = static_cast<uint16_t>(std::clamp(cy, 0.f, 767.f));
+    return d;
+}
+
+// IR bytes of a data report (Camera.cpp CameraLogic::Update): basic mode (10 bytes, IRBasic pairs) or extended (12
+// bytes, IRExtended with a dot size); 0xFF is "no point". Full mode (interleaved 0x3E/0x3F) keeps none.
+void WriteIr(uint8_t* out, size_t len, const IrDots& dots) {
+    std::fill_n(out, len, 0xFF);
+    if (!dots.seen) return;
+    if (len == 10) {
+        const uint16_t x1 = dots.x[0], x2 = dots.x[1], y = dots.y;
+        out[0] = static_cast<uint8_t>(x1);
+        out[1] = static_cast<uint8_t>(y);
+        out[2] = static_cast<uint8_t>((x2 >> 8) | ((y >> 8) << 2) | ((x1 >> 8) << 4) | ((y >> 8) << 6));
+        out[3] = static_cast<uint8_t>(x2);
+        out[4] = static_cast<uint8_t>(y);
+    } else if (len == 12) {
+        constexpr uint8_t kSize = 3;
+        for (int i = 0; i < 2; ++i) {
+            out[i * 3] = static_cast<uint8_t>(dots.x[i]);
+            out[i * 3 + 1] = static_cast<uint8_t>(dots.y);
+            out[i * 3 + 2] = static_cast<uint8_t>(kSize | ((dots.x[i] >> 8) << 4) | ((dots.y >> 8) << 6));
+        }
+    }
+}
 struct Held {
     uint16_t buttons = 0;
     uint8_t nunchukButtons = 0;
@@ -427,7 +488,14 @@ private:
             d[0] = static_cast<uint8_t>(d[0] | ((ax & 3) << 5));
             d[1] = static_cast<uint8_t>(d[1] | (((ay >> 1) & 1) << 5) | (((az >> 1) & 1) << 6));
         }
-        if (l.irLen) std::fill_n(d + l.irAt, l.irLen, 0xFF);   // no point seen
+        if (l.irLen) {
+            Pointer pointer;
+            {
+                std::lock_guard<std::mutex> lock(g_inputMutex);
+                pointer = g_pointer;
+            }
+            WriteIr(d + l.irAt, l.irLen, DotsFor(pointer));
+        }
         if (l.extLen && BusRead(kExtensionI2c, 0, l.extLen, d + l.extAt) != l.extLen) {
             std::fill_n(d + l.extAt, l.extLen, 0xFF);
         }
@@ -592,6 +660,11 @@ void SampleInput() {
     }
     std::lock_guard<std::mutex> lock(g_inputMutex);
     g_sampled = input;
+}
+
+void Point(bool on, float x, float y) {
+    std::lock_guard<std::mutex> lock(g_inputMutex);
+    g_pointer = {on, std::clamp(x, -1.f, 1.f), std::clamp(y, -1.f, 1.f)};
 }
 
 bool Press(const std::string& name, uint32_t frames) {

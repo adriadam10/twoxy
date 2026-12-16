@@ -30,6 +30,10 @@ void SampleInput();
 // Names: A B 1 2 PLUS MINUS HOME UP DOWN LEFT RIGHT C Z. False for another name.
 bool Press(const std::string& name, uint32_t frames);
 
+// Aims the Remote of slot 1 at a screen point (-1..1, +x right, +y down) or away (on false): the IR camera then sees
+// the sensor bar there. TWOXY_POINT=X,Y aims it from the start; the control FIFO's `point`.
+void Point(bool on, float x, float y);
+
 // The Bluetooth controller's view of the four slots: physical Remotes from
 // Wiimote::Host's manager, emulated ones from here.
 Bluetooth::RemoteHost& Slots();

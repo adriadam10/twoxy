@@ -11,7 +11,8 @@ Usage (heavy: under job, one run at a time):
   python3 tools/runner/ctl.py boot13 shot build/run/boot13/now.png   # while it runs
   ... launch.py boot14 --press 3:A                # A at 3 s passes the strap screen: the title by 6 s
   ... launch.py boot19 --wav                       # the sound to build/run/boot19.wav, summed up in NAME.json
-  ... launch.py boot30 --speed 4 --press f120:A    # the game 4 times faster (TWOXY_SPEED); A at frame 120
+  ... launch.py boot30 --speed 4 --press f150:A    # the game 4 times faster (TWOXY_SPEED); A at frame 150
+  ... launch.py boot31 --stage RedBlueExGalaxy:1   # the picked file enters that galaxy and scenario (TWOXY_STAGE)
 """
 
 from __future__ import annotations
@@ -64,6 +65,10 @@ def main() -> int:
     )
     ap.add_argument("--wav", action="store_true", help="record the sound to build/run/NAME.wav (TWOXY_AUDIO_WAV)")
     ap.add_argument("--speed", type=int, default=1, help="turbo: the game N times faster, 1..16 (TWOXY_SPEED)")
+    ap.add_argument("--point", metavar="X,Y", help="aim the emulated Remote at a screen point from the start, -1..1 "
+                    "with +x right and +y down (TWOXY_POINT; the file select screen needs it)")
+    ap.add_argument("--stage", help="GALAXY[:SCENARIO]: the file picked on the file select screen enters it "
+                    "(TWOXY_STAGE; without SCENARIO, its star select screen)")
     ap.add_argument("--binary", default=str(NATIVE / "WiiCompiled"))
     ap.add_argument("--force", action="store_true", help="replace the files of a previous run with this name")
     a = ap.parse_args()
@@ -89,6 +94,10 @@ def main() -> int:
         env["TWOXY_AUDIO_WAV"] = str(run.wav)
     if a.speed != 1:
         env["TWOXY_SPEED"] = str(a.speed)
+    if a.stage:
+        env["TWOXY_STAGE"] = a.stage
+    if a.point:
+        env["TWOXY_POINT"] = a.point
     at_frame = [p[1:] for p in a.press if p.startswith("f")]
     if at_frame:
         env["TWOXY_PRESS"] = ",".join(at_frame)

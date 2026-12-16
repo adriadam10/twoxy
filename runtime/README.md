@@ -8,8 +8,9 @@ motion tricks, friend codes).
 |---|---|
 | `src/` | Entry point (`main.cpp`), the control FIFO, periodic shots and presses at set frames of a boot run (`ctl.cpp`, `TWOXY_CTL`, `TWOXY_SHOT_DIR`, `TWOXY_PRESS`), the game clock and its turbo speed (`game_clock.cpp`, `TWOXY_SPEED`), guest memory (`memory.cpp`, `guest_flat_memory*.cpp`), PowerPC helpers (`ppc_*.cpp`, `fpu_helpers.cpp`), the ABI bridge between translated and host code, audio backend, input, settings overlay |
 | `src/hle/` | Host versions of SDK functions (OS and its RSO linker, GX, DVD, NAND, VI, the DSP with AX and JAudio2 micro-codes, WPAD/KPAD), registered at guest addresses with `REGISTER_NATIVE_FUNCTION` / `PPC_NATIVE_OVERRIDE` |
+| `src/game/` | Natives on the game's own code for testing: the stage jump (`stage_jump.cpp`, `TWOXY_STAGE`) |
 | `src/platform/` | OS-specific code (Linux, Windows, macOS) |
-| `src/wiimote/` | Wii Remotes behind the emulated Bluetooth controller: physical ones passed through (`wiimote_host.cpp`), and an emulated Remote with a Nunchuk on slot 1 when no physical one is there (`wiimote_emu.cpp`, ported from Dolphin) |
+| `src/wiimote/` | Wii Remotes behind the emulated Bluetooth controller: physical ones passed through (`wiimote_host.cpp`), and an emulated Remote with a Nunchuk and an IR pointer (`TWOXY_POINT`, `ctl point`) on slot 1 when no physical one is there (`wiimote_emu.cpp`, ported from Dolphin) |
 | `src/product/` | Per-product startup (Mario Kart Wii, Retro Rewind) |
 | `include/` | Headers; `guest_abi/` holds the guest address tables, `isa/` the PowerPC semantics |
 | `game/` | Per-game runtime values (region, config) |
