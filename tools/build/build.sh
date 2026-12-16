@@ -48,14 +48,17 @@ main() {
     translator generate-data-init --project "$project"
 
     echo "== build shards"
-    rm -rf "$generated/build_shards"
+    # Not deleted first: the emitter rewrites only the shards whose content changed and prunes the stale ones, and
+    # base_common_shard_map.json keeps the shard boundaries, so a change rebuilds only the shards it touches.
     translator emit-build-shards --project "$project" --base-metadata "$generated/base_translation.json" \
         --base-functions-dir "$generated/functions" --native-source-dir "$root/runtime/src" \
         --out "$generated/build_shards"
 
     echo "== configure"
     local launcher=()
-    command -v ccache > /dev/null && launcher=(-DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache)
+    # The sloppiness ccache needs to cache what compiles with a precompiled header (runtime/CMakeLists.txt).
+    local cc="env;CCACHE_SLOPPINESS=pch_defines,time_macros;ccache"
+    command -v ccache > /dev/null && launcher=("-DCMAKE_C_COMPILER_LAUNCHER=$cc" "-DCMAKE_CXX_COMPILER_LAUNCHER=$cc")
     # lld: the default linker is slow on an executable this size. Compile commands go out for clangd below.
     cmake -S "$root/runtime" -B "$native" -G Ninja -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "${launcher[@]}" -DCMAKE_LINKER_TYPE=LLD \

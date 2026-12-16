@@ -13,6 +13,13 @@ endif()
 # every fresh install's configure.
 project(mkw_recompiled LANGUAGES CXX)
 
+# ccache and precompiled headers (ccache's manual, "Precompiled headers"): clang must not stamp the PCH with its
+# time, and ccache needs sloppiness pch_defines,time_macros (tools/build/build.sh puts it on the launcher). Without
+# them ccache could not use the PCH and compiled every translated shard again.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:SHELL:-Xclang -fno-pch-timestamp>")
+endif()
+
 if(NOT CMAKE_CXX_COMPILER_ID MATCHES "^(Clang|AppleClang)$" OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "WiiCompiled requires a 64-bit Clang toolchain")
 endif()
