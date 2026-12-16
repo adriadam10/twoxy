@@ -5,6 +5,7 @@
 enum UiTextId {
     UI_LAUNCH_PLAY,
     UI_LAUNCH_TITLE,
+    UI_LAUNCH_NO_GAME,
     UI_TEXT_COUNT,
 };
 

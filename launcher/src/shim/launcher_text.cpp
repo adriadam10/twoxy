@@ -4,6 +4,7 @@
 static const char *const kEnglish[UI_TEXT_COUNT] = {
     /* UI_LAUNCH_PLAY */ "Play",
     /* UI_LAUNCH_TITLE */ "Super Mario Galaxy 2",
+    /* UI_LAUNCH_NO_GAME */ "The game is not set up yet.",
 };
 
 const char *menu_text(UiTextId id) { return id >= 0 && id < UI_TEXT_COUNT ? kEnglish[id] : "?"; }

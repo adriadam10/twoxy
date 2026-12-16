@@ -8,9 +8,11 @@ Copied from [mkw-recomp](https://github.com/adriadam10/mkw-recomp)'s `runtime/ui
 and upscaler libraries) goes, and Wii's comes in (a disc checked by its `main.dol`, Riivolution mods for
 `runtime/src/hle/storage/riivolution.cpp`).
 
-Status: builds (`tools/build/launcher.sh`) with its window and an empty main page whose Play does nothing yet; the
-rest of `src/` is the copy as it was, added to `CMakeLists.txt` file by file as it is adapted. Test hook:
-`TWOXY_LAUNCHER_SHOT=<frame>` saves that frame to `TWOXY_LAUNCHER_SHOT_OUT` and quits.
+Status: builds (`tools/build/launcher.sh`) with its window and a main page whose Play starts `WiiCompiled` (next to
+the launcher, or the build tree's `build/smg2/native/`, or `TWOXY_GAME_EXE`) and comes back when it ends; the rest
+of `src/` is the copy as it was, added to `CMakeLists.txt` file by file as it is adapted. Test hooks:
+`TWOXY_LAUNCHER_SHOT=<frame>` saves that frame to `TWOXY_LAUNCHER_SHOT_OUT` and quits; `TWOXY_LAUNCHER_PLAY=1`
+presses Play once.
 
 | Path | What it is |
 |---|---|

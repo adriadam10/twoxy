@@ -49,6 +49,7 @@ add_executable(twoxy-launcher
     src/launcher_brand.cpp
     src/launcher_logo.cpp
     src/launcher_look.cpp
+    src/launcher_proc.cpp
     src/launcher_renderer.cpp
     src/shim/launcher_plat.cpp
     src/shim/launcher_text.cpp

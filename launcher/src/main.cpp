@@ -1,10 +1,11 @@
-// twoxy-launcher's entry point: the window, ImGui on SDL3's renderer, and the main page (Play). For now the page is
-// empty and Play does nothing; launcher.cpp's own pages come in step by step (launcher/README.md), and this file is
-// where its launcher_run() lands.
+// twoxy-launcher's entry point: the window, ImGui on SDL3's renderer, and the main page, whose Play starts the game
+// (WiiCompiled) as a child process: the launcher hides while it runs and comes back when it ends. launcher.cpp's own
+// pages come in step by step (launcher/README.md), and this file is where its launcher_run() lands.
 //
-// Test hook: TWOXY_LAUNCHER_SHOT=<frame> saves that frame as TWOXY_LAUNCHER_SHOT_OUT (default launcher.png) and quits;
-// the user's input is ignored while it runs.
+// Test hooks: TWOXY_LAUNCHER_SHOT=<frame> saves that frame as TWOXY_LAUNCHER_SHOT_OUT (default launcher.png) and quits;
+// the user's input is ignored while it runs. TWOXY_LAUNCHER_PLAY=1 presses Play once; TWOXY_GAME_EXE picks the game.
 #include <SDL3/SDL.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 #include "backends/imgui_impl_sdl3.h"
@@ -13,6 +14,7 @@
 #include "launcher_backdrop.h"
 #include "launcher_brand.h"
 #include "launcher_logo.h"
+#include "launcher_proc.h"
 #include "launcher_look.h"
 #include "launcher_renderer.h"
 #include "menu_look.h"
@@ -31,7 +33,61 @@ struct Launcher {
     ImFont *item = nullptr;
     long shot_at = 0;
     char exe_dir[PLAT_PATH_MAX] = ".";
+    char game[PLAT_PATH_MAX] = "";   // WiiCompiled's path, empty when it is not found
+    SDL_Process *running = nullptr;   // the game, while it runs
+    char note[256] = "";              // the last game's end, when it was not a normal one
 } L;
+
+#ifdef _WIN32
+constexpr const char *kGameName = "WiiCompiled.exe";
+#else
+constexpr const char *kGameName = "WiiCompiled";
+#endif
+
+// The game next to the launcher (a release), else the build tree's (build/launcher beside build/smg2/native);
+// TWOXY_GAME_EXE first. Its own UserData is found from its folder (portable.txt), so nothing else is passed.
+void find_game() {
+    char path[PLAT_PATH_MAX];
+    const char *env = getenv("TWOXY_GAME_EXE");
+    const char *const candidates[] = {"%s/%s", "%s/../smg2/native/%s"};
+    if (env && *env && plat_file_exists(env)) {
+        snprintf(L.game, sizeof L.game, "%s", env);
+    } else {
+        for (const char *form : candidates) {
+            snprintf(path, sizeof path, form, L.exe_dir, kGameName);
+            if (plat_file_exists(path)) {
+                snprintf(L.game, sizeof L.game, "%s", path);
+                break;
+            }
+        }
+    }
+    rt_log("launcher: game %s", L.game[0] ? L.game : "not found");
+}
+
+void play() {
+    const char *args[] = {L.game, nullptr};
+    L.note[0] = 0;
+    L.running = proc_spawn(args, false);
+    if (!L.running) {
+        snprintf(L.note, sizeof L.note, "The game did not start: %s", SDL_GetError());
+        rt_log("launcher: %s", L.note);
+        return;
+    }
+    rt_log("launcher: game started");
+    SDL_HideWindow(L.win);
+}
+
+// While the game runs: its end brings the launcher back, with a note when it did not end normally.
+void watch_game() {
+    int code = 0;
+    if (!L.running || !proc_wait(L.running, false, &code)) return;
+    SDL_DestroyProcess(L.running);
+    L.running = nullptr;
+    rt_log("launcher: game ended, code %d", code);
+    if (code != 0) snprintf(L.note, sizeof L.note, "The game closed with an error (code %d): see UserData/Logs.", code);
+    SDL_ShowWindow(L.win);
+    SDL_RaiseWindow(L.win);
+}
 
 bool open_window() {
     SDL_SetHint(SDL_HINT_APP_ID, "twoxy");
@@ -90,10 +146,17 @@ void page_main(float w, float h) {
     ImGui::PushStyleColor(ImGuiCol_Button, LOOK_ACCENT);
     ImGui::PushStyleColor(ImGuiCol_ButtonHovered, LOOK_ACCENT_HOT);
     ImGui::PushStyleColor(ImGuiCol_ButtonActive, LOOK_ACCENT_DOWN);
-    if (ImGui::Button(menu_text(UI_LAUNCH_PLAY), ImVec2(320 * s, 72 * s)))
-        rt_log("launcher: Play (not wired yet: it starts WiiCompiled from step 3d)");
+    ImGui::BeginDisabled(!L.game[0]);
+    static bool play_test = getenv("TWOXY_LAUNCHER_PLAY") != nullptr;   // (test) once, as the button does
+    if (ImGui::Button(menu_text(UI_LAUNCH_PLAY), ImVec2(320 * s, 72 * s)) || (play_test && L.game[0])) {
+        play_test = false;
+        play();
+    }
+    ImGui::EndDisabled();
     ImGui::PopStyleColor(3);
     ImGui::PopFont();
+    if (!L.game[0]) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_WARN), "%s", menu_text(UI_LAUNCH_NO_GAME));
+    if (L.note[0]) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_BAD), "%s", L.note);
     ImGui::End();
 }
 
@@ -124,10 +187,18 @@ int main(int, char **) {
     ImGui_ImplSDL3_InitForSDLRenderer(L.win, L.ren);
     ImGui_ImplSDLRenderer3_Init(L.ren);
     backdrop_load(L.ren, L.exe_dir);
+    find_game();
     launcher_logo_renderer(L.ren);
     rt_log("launcher: start screen");
     bool quit = false;
     for (long frame = 1; !quit; frame++) {
+        if (L.running) {   // hidden: no drawing, only the game's end
+            watch_game();
+            SDL_Event e;
+            while (SDL_PollEvent(&e)) {}
+            SDL_Delay(100);
+            continue;
+        }
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT) quit = true;

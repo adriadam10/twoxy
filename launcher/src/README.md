@@ -1,9 +1,9 @@
 # launcher/src
 
-The launcher's sources. Built so far (`../CMakeLists.txt`): `main.cpp` (entry point, window, main page),
+The launcher's sources. Built so far (`../CMakeLists.txt`): `main.cpp` (entry point, window, main page, Play),
 `menu_look` (fonts and sizes), `launcher_renderer` (SDL's renderer, Vulkan first on Linux), `launcher_look`
 (palette and ImGui style), `launcher_backdrop` (background: the logo's star and orbit in a night sky), `launcher_logo` (the logo, `docs/images/logo.svg`, and the page's motion),
-`launcher_brand` (GitHub and Discord marks). The other files are mkw-recomp's copy, still unbuilt; the map of what
+`launcher_brand` (GitHub and Discord marks), `launcher_proc` (the game as a child process). The other files are mkw-recomp's copy, still unbuilt; the map of what
 each one keeps and loses is in the project's notes, and each one joins the build as it is adapted.
 
 | Folder | What it is |
