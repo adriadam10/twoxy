@@ -725,6 +725,27 @@ msgid ""
 msgstr ""
 "ゲームが使うテクスチャのうちどのパックでも置き換えられていないものを、置き換え用に必要な名前で保存します。パックを作るときに使います。「テクスチャを置き換える」がONである必要があります。"
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "ショートカット"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "デスクトップのショートカット"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "ショートカットを作成"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "ショートカットを作成しました: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "ショートカットを作成できませんでした"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "診断"

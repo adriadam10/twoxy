@@ -688,6 +688,27 @@ msgctxt "UI_ADV_TEX_DUMP_DESC"
 msgid "Saves each texture the game uses that no pack replaces, named as its replacement would have to be, to make a pack. Needs Replace textures on."
 msgstr ""
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr ""
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr ""
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr ""
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr ""
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr ""
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr ""

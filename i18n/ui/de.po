@@ -758,6 +758,27 @@ msgstr ""
 "Speichert jede vom Spiel genutzte Textur, die kein Paket ersetzt, unter dem Namen, den ihr Ersatz "
 "haben müsste, um ein Paket zu erstellen. Erfordert eingeschaltetes Texturen ersetzen."
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "Verknüpfungen"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "Desktop-Verknüpfung"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "Verknüpfung erstellen"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "Verknüpfung erstellt: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "Verknüpfung konnte nicht erstellt werden"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Diagnose"

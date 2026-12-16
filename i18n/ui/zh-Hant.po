@@ -721,6 +721,27 @@ msgid ""
 "be, to make a pack. Needs Replace textures on."
 msgstr "儲存遊戲使用但沒有任何紋理包取代的每張紋理，檔名為其取代檔應使用的名稱，用於製作紋理包。需要開啟「取代紋理」。"
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "捷徑"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "桌面捷徑"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "建立捷徑"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "已建立捷徑：%s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "無法建立捷徑"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "診斷"

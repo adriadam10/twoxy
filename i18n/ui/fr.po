@@ -760,6 +760,27 @@ msgstr ""
 "Enregistre chaque texture utilisée par le jeu qu'aucun pack ne remplace, nommée comme son "
 "remplacement devrait l'être, pour créer un pack. Nécessite Remplacer les textures activé."
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "Raccourcis"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "Raccourci sur le bureau"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "Créer un raccourci"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "Raccourci créé : %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "Impossible de créer le raccourci"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Diagnostic"

@@ -756,6 +756,27 @@ msgstr ""
 "Zapisuje każdą używaną przez grę teksturę, której nie zastępuje żadna paczka, pod nazwą, jaką "
 "musiałby mieć jej zamiennik, aby utworzyć paczkę. Wymaga włączonej opcji Zamieniaj tekstury."
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "Skróty"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "Skrót na pulpicie"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "Utwórz skrót"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "Utworzono skrót: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "Nie udało się utworzyć skrótu"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Diagnostyka"

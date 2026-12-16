@@ -756,6 +756,27 @@ msgstr ""
 "गेम जो हर टेक्सचर इस्तेमाल करता है और जिसे कोई पैक नहीं बदलता, उसे उस नाम से सहेजता है जो उसके "
 "रिप्लेसमेंट का होना चाहिए, ताकि पैक बनाया जा सके। इसके लिए टेक्सचर बदलें चालू होना चाहिए।"
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "शॉर्टकट"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "डेस्कटॉप शॉर्टकट"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "शॉर्टकट बनाएँ"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "शॉर्टकट बन गया: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "शॉर्टकट नहीं बन सका"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "डायग्नोस्टिक्स"

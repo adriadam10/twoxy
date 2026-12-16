@@ -758,6 +758,27 @@ msgstr ""
 "Salva ogni texture usata dal gioco che nessun pacchetto sostituisce, con il nome che dovrebbe "
 "avere la sua sostituzione, per creare un pacchetto. Richiede Sostituisci le texture attivo."
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "Scorciatoie"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "Collegamento sul desktop"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "Crea scorciatoia"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "Collegamento creato: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "Impossibile creare il collegamento"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Diagnostica"

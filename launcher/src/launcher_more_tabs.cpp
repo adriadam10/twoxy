@@ -15,7 +15,10 @@
 #include <vector>
 
 #include "launcher_cfg.h"
+#include "app_icon.h"
 #include "launcher_gpu.h"
+#include "launcher_shortcut.h"
+#include "shim/rt_log.h"
 #include "launcher_look.h"
 #include "launcher_rows.h"
 
@@ -82,7 +85,60 @@ std::string system_info() {
              "twoxy launcher %s\nOS: %s\nSDL: %d.%d.%d, video %s\nCPU cores: %d, RAM: %d MiB\nUser data: %s\n",
              TWOXY_LAUNCHER_COMMIT, SDL_GetPlatform(), SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_MICRO_VERSION, driver ? driver : "?",
              SDL_GetNumLogicalCPUCores(), SDL_GetSystemRAM(), RuntimeConfigFile::PathToUtf8(cfg_user_dir()).c_str());
-    return text;
+    std::string out = text;
+    for (const GpuApi &g : gpu_report())   // the game's own answer (launcher_gpu.h)
+        out += "GPU (" + g.api + "): " + (g.type == "none" ? "none, " + g.driver : g.device + ", " + g.driver) + "\n";
+    return out;
+}
+
+// The shortcut's target: the AppImage when the launcher runs from one ($APPIMAGE, set by its runtime: the copy inside
+// needs the AppImage's libraries), else the launcher itself.
+std::filesystem::path launcher_exe() {
+    if (const char *a = getenv("APPIMAGE"); a && *a) return RuntimeConfigFile::PathFromUtf8(a);
+    const char *base = SDL_GetBasePath();
+#ifdef _WIN32
+    return RuntimeConfigFile::PathFromUtf8(base ? base : "") / "twoxy-launcher.exe";
+#else
+    return RuntimeConfigFile::PathFromUtf8(base ? base : "") / "twoxy-launcher";
+#endif
+}
+
+// The logo as a PNG where Linux's icon lookups find it (hicolor's 256 px apps), for the shortcut's Icon; empty when it
+// could not be written.
+std::filesystem::path icon_png() {
+#ifdef _WIN32
+    return {};
+#else
+    const char *home = getenv("HOME");
+    if (!home) return {};
+    const std::filesystem::path p = std::filesystem::path(home) / ".local/share/icons/hicolor/256x256/apps/twoxy.png";
+    std::error_code ec;
+    std::filesystem::create_directories(p.parent_path(), ec);
+    SDL_Surface *s = SvgSurface(kAppLogoSvg, 256);
+    const bool ok = s && SDL_SavePNG(s, p.c_str());
+    SDL_DestroySurface(s);
+    return ok ? p : std::filesystem::path();
+#endif
+}
+
+// A desktop shortcut to the launcher (launcher_shortcut.h), with its result under the button.
+void shortcuts() {
+    static std::string result;
+    heading(menu_text(UI_ADV_SHORTCUTS));
+    label(menu_text(UI_LAUNCH_SHORTCUT));
+    static const bool test = getenv("TWOXY_LAUNCHER_SHORTCUT") != nullptr;   // (test) once, as the button does
+    static bool tested = false;
+    if (ImGui::Button(menu_text(UI_LAUNCH_SHORTCUT_MAKE)) || (test && !tested)) {
+        tested = true;
+        std::string made;
+        const bool ok = desktop_shortcut("Super Mario Galaxy 2 (twoxy)", launcher_exe(), icon_png(), made);
+        char text[1200];
+        if (ok) snprintf(text, sizeof text, menu_text(UI_LAUNCH_SHORTCUT_DONE), made.c_str());
+        else snprintf(text, sizeof text, "%s", menu_text(UI_LAUNCH_SHORTCUT_FAILED));
+        result = text;
+        rt_log("launcher: desktop shortcut %s", ok ? made.c_str() : "failed");
+    }
+    if (!result.empty()) note(result.c_str());
 }
 
 bool g_reset_ask = false;
@@ -168,6 +224,7 @@ void tab_advanced(const RuntimeUserConfig &c) {
            menu_text(UI_ADV_TEX_REPLACE_DESC));
     toggle(menu_text(UI_ADV_TEX_DUMP), "video", "texture_dumps", c.textureDumps.value_or(false),
            menu_text(UI_ADV_TEX_DUMP_DESC));
+    shortcuts();
     diagnostics(c);
 }
 

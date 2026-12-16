@@ -760,6 +760,27 @@ msgstr ""
 "Slaat elke door het spel gebruikte textuur op die geen pakket vervangt, met de naam die de "
 "vervanging moet hebben, om een pakket te maken. Vereist dat Texturen vervangen aan staat."
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "Snelkoppelingen"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "Bureaubladsnelkoppeling"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "Snelkoppeling maken"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "Snelkoppeling gemaakt: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "Snelkoppeling maken mislukt"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Diagnostiek"

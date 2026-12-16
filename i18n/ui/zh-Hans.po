@@ -721,6 +721,27 @@ msgid ""
 "be, to make a pack. Needs Replace textures on."
 msgstr "保存游戏使用但没有任何纹理包替换的每张纹理，文件名为其替换文件应使用的名称，用于制作纹理包。需要开启“替换纹理”。"
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "快捷方式"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "桌面快捷方式"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "创建快捷方式"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "已创建快捷方式：%s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "无法创建快捷方式"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "诊断"

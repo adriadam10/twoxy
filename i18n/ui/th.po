@@ -748,6 +748,27 @@ msgstr ""
 "บันทึกเท็กซ์เจอร์ทุกตัวที่เกมใช้และไม่มีชุดใดแทนที่ ด้วยชื่อที่ตัวแทนที่ต้องใช้ "
 "เพื่อสร้างเป็นชุดเท็กซ์เจอร์ ต้องเปิด แทนที่เท็กซ์เจอร์ ไว้"
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "ทางลัด"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "ทางลัดบนเดสก์ท็อป"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "สร้างทางลัด"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "สร้างทางลัดแล้ว: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "สร้างทางลัดไม่ได้"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "การวินิจฉัย"

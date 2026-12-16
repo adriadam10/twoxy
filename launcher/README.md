@@ -15,7 +15,8 @@ of `src/` is the copy as it was, added to `CMakeLists.txt` file by file as it is
 presses Play once; `TWOXY_LAUNCHER_PAGE=settings` and `TWOXY_LAUNCHER_TAB=<n>` open the Settings page and a tab
 (`TWOXY_LAUNCHER_SCROLL=<0..1>` scrolls it that far down); `TWOXY_LAUNCHER_GAME_ERROR=<code>` shows the home page
 as after a game that stopped with that code (the note and its log button);
-`TWOXY_LAUNCHER_GPU_REPORT=<file>` takes the game's GPU answer from that file instead of `WiiCompiled --gpu-report`
+`TWOXY_LAUNCHER_SHORTCUT=1` presses the Advanced tab's Create shortcut once (with `HOME` set to a scratch folder, it
+leaves the desktop alone); `TWOXY_LAUNCHER_GPU_REPORT=<file>` takes the game's GPU answer from that file instead of `WiiCompiled --gpu-report`
 (lines `gpu<TAB>vulkan<TAB>none<TAB><TAB>reason`, or `CPU` and a name: the main page's warning without breaking the GPU);
 `TWOXY_LAUNCHER_LANG=<lang>` shows it in that language without touching `Config.toml`; `TWOXY_LAUNCHER_SHOT_INTRO=1` lets the main page's intro play during a shot (a frame mid-intro).
 Languages: mkw-recomp's 25, chosen on the Settings page's Language tab (`[launcher] language`, and the game's own

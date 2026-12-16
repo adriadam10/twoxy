@@ -759,6 +759,27 @@ msgstr ""
 "Guarda cada textura que usa el juego y que ningún paquete reemplaza, con el nombre que tendría "
 "que llevar su reemplazo, para crear un paquete. Requiere Reemplazar texturas activado."
 
+msgctxt "UI_ADV_SHORTCUTS"
+msgid "Shortcuts"
+msgstr "Accesos directos"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "Acceso directo en el escritorio"
+
+msgctxt "UI_LAUNCH_SHORTCUT_MAKE"
+msgid "Create shortcut"
+msgstr "Crear acceso directo"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "Acceso directo creado: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "No se pudo crear el acceso directo"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Diagnóstico"
