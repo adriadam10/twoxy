@@ -105,6 +105,10 @@ msgctxt "UI_GB_SORT_NEW"
 msgid "Newest"
 msgstr "Mới nhất"
 
+msgctxt "UI_GB_CATEGORY_ALL"
+msgid "All categories"
+msgstr "Tất cả danh mục"
+
 msgctxt "UI_GB_UNSAFE"
 msgid "Not offered: GameBanana's virus scan has not marked this file clean"
 msgstr "Không được cung cấp: quá trình quét virus của GameBanana chưa đánh dấu tệp này là sạch"

@@ -11,8 +11,8 @@ It uses GameBanana's public apiv11 (no key), with a User-Agent of ours, answers 
 requests a minute. A download comes only from gamebanana.com, only a file of that submission that GameBanana's scan
 calls clean, and its MD5 is checked.
 
-Usage: gamebanana.py --cache DIR [--kind mod|sound|all] browse [--page N] [--sort downloads|new|likes]
-       gamebanana.py --cache DIR [--kind mod|sound|all] search QUERY [--page N]
+Usage: gamebanana.py --cache DIR [--kind mod|sound|all] browse [--page N] [--sort downloads|new|likes] [--category ID]
+       gamebanana.py --cache DIR [--kind mod|sound|all] search QUERY [--page N] [--category ID]
        gamebanana.py --cache DIR [--kind mod|sound] info MOD_ID
        gamebanana.py --cache DIR [--kind mod|sound] download MOD_ID FILE_ID DEST_DIR
        gamebanana.py --cache DIR images URL...      preview pictures into DIR/img (only images.gamebanana.com)
@@ -22,12 +22,17 @@ Usage: gamebanana.py --cache DIR [--kind mod|sound|all] browse [--page N] [--sor
   --kind: GameBanana's section, mod (the default: its Mods) or sound (its Sounds); MOD_ID is that section's id.
          all (lists only): both as one pool, in the order asked and paged as one list (GameBanana's lists carry no
          download count: views stand in for it, and a search's relevance; each section keeps its own order).
+  --category: only that root category's (a category line's ID; not with --kind all). GameBanana filters a list by it,
+         but its search ignores the filter and pages by 15 whatever is asked: a search reads its pages and filters and
+         pages them here, PER_PAGE a page as a list.
   Lines on stdout, one event each, tab-separated (fields hold no tab; a text's line breaks are written \\n):
     mod ID NAME AUTHOR LIKES VIEWS CATEGORY URL THUMB VIS RATED   a list or search row (VIS: show, warn or hide,
                            the content rating's visibility; RATED: 1 when GameBanana marks the mod)
     sound ID NAME AUTHOR LIKES VIEWS CATEGORY URL THUMB VIS RATED AUDIO   a sound's row, the same fields and its audio
                            preview (AUDIO, left out when there is none)
     page N TOTAL           after the rows: this page and how many mods the query has (with all: mods and sounds)
+    category ID NAME COUNT before a list's or search's rows (not with all): the section's root categories that have
+                           something, A to Z, for the launcher's filter
     info ID NAME AUTHOR LICENSE URL VERSION VIS RATINGS   a mod's page, then its
     text TEXT              description (plain text) and one line per file:
     file ID NAME SIZE SCAN NOTE
@@ -69,6 +74,7 @@ SORTS = {"downloads": "Generic_MostDownloaded", "new": "Generic_Newest", "likes"
 # The field two sections' lists are merged by, for each order (--kind all): Index records have no download count
 MERGE_BY = {"downloads": "_nViewCount", "new": "_tsDateAdded", "likes": "_nLikeCount"}
 POOL_FETCH = 50  # GameBanana's largest page: what --kind all asks each section for, as few requests as it can
+MAX_PAGES = 20  # the most pages one list or search reads of a section (SMG2 had 49 mods on 16/12/2026)
 # GameBanana's sections: the apiv11 model and the site's folder of a submission's page
 MODEL = {"mod": "Mod", "sound": "Sound"}
 SECTION = {"mod": "mods", "sound": "sounds"}
@@ -167,6 +173,19 @@ def records(data: dict, kind: str) -> list[dict]:
     return [r for r in data.get("_aRecords", []) if r.get("_sModelName", MODEL[kind]) == MODEL[kind]]
 
 
+def root_category(r: dict) -> int:
+    """A record's root category id: Index and search records carry only its page (_sProfileUrl .../cats/ID)."""
+    m = re.search(r"/cats/(\d+)", (r.get("_aRootCategory") or {}).get("_sProfileUrl", ""))
+    return int(m.group(1)) if m else 0
+
+
+def categories(cache: Path, kind: str) -> None:
+    data = get_json(cache, f"{MODEL[kind]}/Categories", {"_idGameRow": GAME, "_sSort": "a_to_z"})
+    for c in data if isinstance(data, list) else []:
+        if c.get("_nItemCount"):
+            say("category", c["_idRow"], c.get("_sName", ""), c["_nItemCount"])
+
+
 def emit(kind: str, r: dict) -> None:
     m = row(r, kind)
     say(kind, m["id"], m["name"], m["author"], m["likes"], m["views"], m["category"], m["url"], m["thumb"],
@@ -186,11 +205,28 @@ def section(fetch, kind: str, totals: dict[str, int]):
     n = 1
     while True:
         data = fetch(kind, n)
-        totals[kind] = (data.get("_aMetadata") or {}).get("_nRecordCount", 0)
+        meta = data.get("_aMetadata") or {}
+        totals[kind] = meta.get("_nRecordCount", 0)
         yield from ((kind, r) for r in records(data, kind))
-        if len(data.get("_aRecords", [])) < POOL_FETCH or n * POOL_FETCH >= totals[kind]:
+        # the page size GameBanana used: its search gives 15 whatever is asked
+        if not data.get("_aRecords") or n * (meta.get("_nPerpage") or POOL_FETCH) >= totals[kind] or n >= MAX_PAGES:
             return
         n += 1
+
+
+def search_list(fetch, kind: str, page: int, category: int) -> int:
+    """Page `page` of a search, PER_PAGE a page, of category's records only when one is given: the matches read
+    from GameBanana's own pages (fetch(kind, n)) until the page is full, or all of them for a filtered total."""
+    totals: dict[str, int] = {}
+    found = (r for _, r in section(fetch, kind, totals) if not category or root_category(r) == category)
+    total = 0
+    if category:
+        found = list(found)
+        total = len(found)
+    for r in itertools.islice(found, (page - 1) * PER_PAGE, page * PER_PAGE):
+        emit(kind, r)
+    say("page", page, total if category else totals.get(kind, 0))
+    return 0
 
 
 def pool(fetch, page: int, sort: str) -> int:
@@ -425,9 +461,11 @@ def main() -> int:
     b = sub.add_parser("browse")
     b.add_argument("--page", type=int, default=1)
     b.add_argument("--sort", choices=sorted(SORTS), default="downloads")
+    b.add_argument("--category", type=int, default=0)
     s = sub.add_parser("search")
     s.add_argument("query")
     s.add_argument("--page", type=int, default=1)
+    s.add_argument("--category", type=int, default=0)
     i = sub.add_parser("info")
     i.add_argument("mod_id", type=int)
     d = sub.add_parser("download")
@@ -441,6 +479,8 @@ def main() -> int:
     args = ap.parse_args()
     if args.kind == "all" and args.cmd in ("info", "download"):
         ap.error("--kind all is for browse and search: a page or a download is a mod's or a sound's")
+    if args.kind == "all" and getattr(args, "category", 0):
+        ap.error("--category is a section's: not with --kind all")
     args.cache.mkdir(parents=True, exist_ok=True)
     try:
         if args.cmd == "browse":
@@ -448,7 +488,10 @@ def main() -> int:
             if args.kind == "all":
                 fetch = lambda k, n: get_json(args.cache, f"{MODEL[k]}/Index", {**q, "_nPage": n, "_nPerpage": POOL_FETCH})
                 return pool(fetch, args.page, args.sort)
+            categories(args.cache, args.kind)
             q |= {"_nPage": args.page, "_nPerpage": PER_PAGE}
+            if args.category:
+                q["_aFilters[Generic_Category]"] = args.category
             return listing(get_json(args.cache, f"{MODEL[args.kind]}/Index", q), args.page, args.kind)
         if args.cmd == "search":
             q = {"_sSearchString": args.query, "_idGameRow": GAME}
@@ -456,8 +499,9 @@ def main() -> int:
                 fetch = lambda k, n: get_json(args.cache, "Util/Search/Results",
                                               {**q, "_sModelName": MODEL[k], "_nPage": n, "_nPerpage": POOL_FETCH})
                 return pool(fetch, args.page, "downloads")
-            q |= {"_sModelName": MODEL[args.kind], "_nPage": args.page, "_nPerpage": PER_PAGE}
-            return listing(get_json(args.cache, "Util/Search/Results", q), args.page, args.kind)
+            categories(args.cache, args.kind)
+            fetch = lambda k, n: get_json(args.cache, "Util/Search/Results", {**q, "_sModelName": MODEL[k], "_nPage": n})
+            return search_list(fetch, args.kind, args.page, args.category)
         if args.cmd == "info":
             m = info(args.cache, args.mod_id, args.kind)
             say("info", m["id"], m["name"], m["author"], m["license"], m["url"], m["version"], m["vis"], m["ratings"])

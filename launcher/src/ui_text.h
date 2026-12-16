@@ -37,6 +37,7 @@ typedef enum {
     UI_GB_SORT_DOWNLOADS,
     UI_GB_SORT_LIKES,
     UI_GB_SORT_NEW,
+    UI_GB_CATEGORY_ALL,
     UI_GB_UNSAFE,
     UI_MOD_OK,
     UI_CANCEL,

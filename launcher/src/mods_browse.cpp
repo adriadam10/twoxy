@@ -46,11 +46,15 @@ static void mature_set(bool show) {
 }
 
 enum { JOB_NONE, JOB_LIST, JOB_INFO, JOB_DOWNLOAD };
-enum { MAX_ROWS = 40, MAX_FILES = 16, MAX_SHOTS = 6, MAX_PICS = 160, INFO_CACHE = 24 };
+enum { MAX_ROWS = 40, MAX_FILES = 16, MAX_SHOTS = 6, MAX_PICS = 160, INFO_CACHE = 24, MAX_CATS = 16 };
 
 struct Row {
     int id, likes, views, rated;
     char name[128], author[64], category[48], url[128], thumb[200], vis[16];
+};
+struct Cat {   // a GameBanana root category of the game's mods (gamebanana.py's category lines)
+    int id, count;
+    char name[48];
 };
 struct File {
     int id, size, clean;
@@ -88,6 +92,8 @@ static struct {
     // what the thread fills (under lock); the UI copies it out when the job ends
     Row rows[MAX_ROWS];
     int nrows, page, total;
+    Cat cats[MAX_CATS];
+    int ncats;
     Info info;
     long long dl_done, dl_size;
     char dl_path[PLAT_PATH_MAX], error[300];
@@ -99,6 +105,7 @@ static int g_open_mod, g_open_file;   // a 1-Click link's mod and file (mods_bro
 
 void mods_browse_open(int mod_id, int file_id) { g_open_mod = mod_id, g_open_file = file_id; }
 static int g_sort, g_page = 1, g_loaded, g_selected = -1;
+static int g_category;   // the filter: a Cat's id, 0 for every category (a list and a search alike)
 
 static void unescape(char *s) {   // gamebanana.py writes a text's line breaks as \n
     char *w = s;
@@ -139,6 +146,10 @@ static void on_line(char *line) {
         snprintf(r.url, sizeof r.url, "%s", f[7]);
         snprintf(r.thumb, sizeof r.thumb, "%s", n >= 9 ? f[8] : "");
         snprintf(r.vis, sizeof r.vis, "%s", n >= 10 ? f[9] : "show");
+    } else if (!strcmp(f[0], "category") && n >= 4 && G.ncats < MAX_CATS) {
+        Cat &c = G.cats[G.ncats++];
+        c.id = atoi(f[1]), c.count = atoi(f[3]);
+        snprintf(c.name, sizeof c.name, "%s", f[2]);
     } else if (!strcmp(f[0], "page") && n >= 3) {
         G.page = atoi(f[1]), G.total = atoi(f[2]);
     } else if (!strcmp(f[0], "info") && n >= 7) {
@@ -220,7 +231,7 @@ static void start(int job, const char *const *rest) {
     args[na] = nullptr;
     SDL_LockMutex(G.lock);
     G.job = job, G.running = 1, G.finished = 0, G.error[0] = 0;
-    if (job == JOB_LIST) G.nrows = 0, G.total = 0;
+    if (job == JOB_LIST) G.nrows = 0, G.total = 0, G.ncats = 0;
     if (job == JOB_INFO) G.info = Info{};
     if (job == JOB_DOWNLOAD) G.dl_done = G.dl_size = 0, G.dl_path[0] = 0;
     SDL_UnlockMutex(G.lock);
@@ -373,12 +384,14 @@ static void list_start() {
     static const char *const kSort[] = {"downloads", "new", "likes"};
     char page[16];
     snprintf(page, sizeof page, "%d", g_page);
+    char category[16];
+    snprintf(category, sizeof category, "%d", g_category);
     snprintf(g_last_query, sizeof g_last_query, "%s", g_query);
     if (g_query[0]) {
-        const char *rest[] = {"search", g_query, "--page", page, nullptr};
+        const char *rest[] = {"search", g_query, "--page", page, "--category", category, nullptr};
         start(JOB_LIST, rest);
     } else {
-        const char *rest[] = {"browse", "--page", page, "--sort", kSort[g_sort], nullptr};
+        const char *rest[] = {"browse", "--page", page, "--sort", kSort[g_sort], "--category", category, nullptr};
         start(JOB_LIST, rest);
     }
     g_selected = -1;
@@ -491,6 +504,10 @@ int mods_browse_draw(SDL_Renderer *ren) {
     snprintf(error, sizeof error, "%s", G.error);
     snprintf(path, sizeof path, "%s", G.dl_path);
     long long dl_done = G.dl_done, dl_size = G.dl_size;
+    // the categories of the last list that brought them: the filter keeps its names while the next one loads
+    static Cat cats[MAX_CATS];
+    static int ncats;
+    if (!running && G.ncats) memcpy(cats, G.cats, sizeof cats), ncats = G.ncats;
     SDL_UnlockMutex(G.lock);
 
     // a finished download goes to the normal import, and the page shows it there
@@ -536,6 +553,24 @@ int mods_browse_draw(SDL_Renderer *ren) {
         if (ImGui::BeginCombo("##gbsort", menu_text(kSorts[g_sort]))) {
             for (int i = 0; i < 3; i++)
                 if (ImGui::Selectable(menu_text(kSorts[i]), g_sort == i) && g_sort != i) g_sort = i, go = true;
+            ImGui::EndCombo();
+        }
+    }
+    if (ncats) {   // the category filter, for the list and a search alike
+        char shown[80];
+        snprintf(shown, sizeof shown, "%s", menu_text(UI_GB_CATEGORY_ALL));
+        for (int i = 0; i < ncats; i++)
+            if (cats[i].id == g_category) snprintf(shown, sizeof shown, "%s (%d)", cats[i].name, cats[i].count);
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x);
+        if (ImGui::BeginCombo("##gbcat", shown)) {
+            if (ImGui::Selectable(menu_text(UI_GB_CATEGORY_ALL), g_category == 0) && g_category) g_category = 0, go = true;
+            for (int i = 0; i < ncats; i++) {
+                char item[80];
+                snprintf(item, sizeof item, "%s (%d)##%d", cats[i].name, cats[i].count, cats[i].id);
+                if (ImGui::Selectable(item, g_category == cats[i].id) && g_category != cats[i].id)
+                    g_category = cats[i].id, go = true;
+            }
             ImGui::EndCombo();
         }
     }

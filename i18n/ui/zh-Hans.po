@@ -102,6 +102,10 @@ msgctxt "UI_GB_SORT_NEW"
 msgid "Newest"
 msgstr "最新"
 
+msgctxt "UI_GB_CATEGORY_ALL"
+msgid "All categories"
+msgstr "全部分类"
+
 msgctxt "UI_GB_UNSAFE"
 msgid "Not offered: GameBanana's virus scan has not marked this file clean"
 msgstr "不提供：GameBanana 的病毒扫描未将此文件标记为安全"

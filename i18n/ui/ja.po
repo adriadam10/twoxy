@@ -103,6 +103,10 @@ msgctxt "UI_GB_SORT_NEW"
 msgid "Newest"
 msgstr "新着順"
 
+msgctxt "UI_GB_CATEGORY_ALL"
+msgid "All categories"
+msgstr "すべてのカテゴリ"
+
 msgctxt "UI_GB_UNSAFE"
 msgid "Not offered: GameBanana's virus scan has not marked this file clean"
 msgstr "提供なし: GameBananaのウイルススキャンでこのファイルは安全と判定されていません"
