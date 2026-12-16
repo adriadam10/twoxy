@@ -1,0 +1,7 @@
+{
+  "description": "After the prologue: the opening seen, World 1 entered, Sky Station's first star; file 1 starts on Starship Mario",
+  "file": 1,
+  "event_flags": {"オープニング実行": true, "ワールド1初プレイ": true},
+  "galaxies": {"IslandFleetGalaxy": {"state": "Opened", "stars": [1]}},
+  "world_no": 1
+}

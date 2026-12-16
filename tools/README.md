@@ -7,4 +7,5 @@
 | [git/](git/README.md) | Git hooks (`git config core.hooksPath tools/git`) |
 | [imagen/](imagen/README.md) | A boot's shots on a sheet, and against a reference |
 | [runner/](runner/README.md) | Boot runs: launch, control FIFO, how each one ended |
+| [save/](save/README.md) | Saves at a chosen point of the game, from small presets |
 | [symbols/](symbols/README.md) | Function maps from the SMG2 decompilation's symbols |
