@@ -42,6 +42,7 @@ translator commands.
 | `launcher` | The start screen before the game: game files, mods from GameBanana, updates (copied from mkw-recomp, being adapted) |
 | `tools` | Build and analysis scripts |
 | `docs` | Project docs: [research and sources](docs/project/research.md) |
+| `.github` | CI (`workflows/ci.yml`), Dependabot, the pull request template, issue and discussion forms, and the labels issues get from their forms (`labeler.yml`). No README of its own there: GitHub would show it as the repository's |
 
 ## Credits
 
