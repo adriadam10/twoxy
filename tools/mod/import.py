@@ -157,7 +157,7 @@ def clean_name(name):
     """A folder name on every system: Windows' forbidden characters and control characters out."""
     name = name.replace(": ", " - ")
     keep = "".join("_" if c in '<>:"/\\|?*' or ord(c) < 32 else c for c in name)
-    return " ".join(keep.split()).strip("._ ")[:64]
+    return " ".join(keep.split()).strip("._ ")[:96]
 
 
 def count_files(root):
@@ -211,6 +211,10 @@ def main():
         if not name:
             return fail("name", "empty after cleaning")
         dest = os.path.join(args.mods, name)
+        if os.path.lexists(dest) and title and not args.name:
+            # another file of the same GameBanana mod (its Xbox and PlayStation versions): the file's name added
+            name = clean_name(f"{title} ({stem})")
+            dest = os.path.join(args.mods, name)
         if os.path.lexists(dest):
             return fail("name", f"{name} already installed")
         try:

@@ -467,8 +467,16 @@ static void zoom_draw(void) {
 
 int mods_browse_draw(SDL_Renderer *ren) {
     if (!G.lock) G.lock = SDL_CreateMutex();
+    // (test) TWOXY_LAUNCHER_GB_OPEN=<mod>:<file> opens that mod's page and asks for that file, as a 1-Click link does
+    static bool test_open = false;
+    if (const char *t = getenv("TWOXY_LAUNCHER_GB_OPEN"); t && !test_open) {
+        test_open = true;
+        int mod = 0, file = 0;
+        if (sscanf(t, "%d:%d", &mod, &file) == 2) mods_browse_open(mod, file);
+    }
     SDL_LockMutex(G.lock);
-    int busy = G.running;
+    // a finished download not yet handed to the install keeps the list from starting over it (and losing its path)
+    int busy = G.running || (G.job == JOB_DOWNLOAD && G.finished > 0 && G.dl_path[0]);
     SDL_UnlockMutex(G.lock);
     // the list once, after a 1-Click link's page has come (its file cleared when its page is shown)
     if (!g_loaded && !g_open_mod && !g_open_file && !busy) {
@@ -639,7 +647,9 @@ int mods_browse_draw(SDL_Renderer *ren) {
                 snprintf(ask, sizeof ask, menu_text(UI_GB_CONFIRM), c.name, info.author);
                 ImGui::TextUnformatted(ask);
                 ImGui::Spacing();
-                if (ImGui::Button(menu_text(UI_MOD_OK))) {
+                static bool test_ok = getenv("TWOXY_LAUNCHER_GB_OK") != nullptr;   // (test) OK once, as its click
+                if (ImGui::Button(menu_text(UI_MOD_OK)) || test_ok) {
+                    test_ok = false;
                     char mid[16], fid[16];
                     snprintf(mid, sizeof mid, "%d", info.id);
                     snprintf(fid, sizeof fid, "%d", c.id);

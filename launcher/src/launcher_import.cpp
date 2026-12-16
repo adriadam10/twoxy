@@ -62,6 +62,13 @@ int SDLCALL reader(void *) {
     g_state.running = false;
     g_state.finished = code == 0 && !g_state.done.empty() ? 1 : -1;
     if (g_state.finished < 0 && g_state.code.empty()) g_state.code = "exit " + std::to_string(code);
+    // a GameBanana download is only on its way in: once installed, it and what gamebanana.py wrote beside it go
+    const std::filesystem::path got = std::filesystem::path(std::u8string(g_path.begin(), g_path.end()));
+    if (g_state.finished > 0 && got.parent_path() == mods_dir() / ".downloads") {
+        std::error_code ec;
+        for (const char *side : {"", ".gamebanana.json", ".gamebanana.jpg", ".gamebanana.png", ".gamebanana.jpeg"})
+            std::filesystem::remove(got.string() + side, ec);
+    }
     return 0;
 }
 
