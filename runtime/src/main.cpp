@@ -277,8 +277,14 @@ void WriteProcessTranscriptChunk(ProcessTranscriptState& state, const char* data
     state.file.flush();
 }
 
+// Seconds since the process started, for the "[%8.3f] " each log line begins with (the launcher's own log has the
+// same: launcher/src/shim/rt_log.cpp), so a player's log tells when each thing happened and how long each step took.
+const std::chrono::steady_clock::time_point kProcessStart = std::chrono::steady_clock::now();
+
 void PumpTranscriptPipe(ProcessTranscriptState& state, int readFd, int mirrorFd) {
     std::array<char, 4096> buffer{};
+    std::string stamped;
+    bool lineStart = true;   // this pipe's own: stdout and stderr each start their lines
     for (;;) {
 #if defined(_WIN32)
         const int bytesRead = _read(readFd, buffer.data(), static_cast<unsigned int>(buffer.size()));
@@ -289,17 +295,27 @@ void PumpTranscriptPipe(ProcessTranscriptState& state, int readFd, int mirrorFd)
             break;
         }
 
+        stamped.clear();
+        for (int i = 0; i < static_cast<int>(bytesRead); ++i) {
+            if (lineStart) {
+                const double secs =
+                    std::chrono::duration<double>(std::chrono::steady_clock::now() - kProcessStart).count();
+                char stamp[24];
+                const int n = std::snprintf(stamp, sizeof stamp, "[%8.3f] ", secs);
+                stamped.append(stamp, n > 0 ? static_cast<size_t>(n) : 0);
+            }
+            stamped.push_back(buffer[i]);
+            lineStart = buffer[i] == '\n';
+        }
+
         if (mirrorFd >= 0) {
             size_t offset = 0;
-            while (offset < static_cast<size_t>(bytesRead)) {
+            while (offset < stamped.size()) {
 #if defined(_WIN32)
-                const int written = _write(mirrorFd,
-                                           buffer.data() + offset,
-                                           static_cast<unsigned int>(static_cast<size_t>(bytesRead) - offset));
+                const int written = _write(mirrorFd, stamped.data() + offset,
+                                           static_cast<unsigned int>(stamped.size() - offset));
 #else
-                const ssize_t written = ::write(mirrorFd,
-                                                buffer.data() + offset,
-                                                static_cast<size_t>(bytesRead) - offset);
+                const ssize_t written = ::write(mirrorFd, stamped.data() + offset, stamped.size() - offset);
 #endif
                 if (written <= 0) {
                     break;
@@ -308,7 +324,7 @@ void PumpTranscriptPipe(ProcessTranscriptState& state, int readFd, int mirrorFd)
             }
         }
 
-        WriteProcessTranscriptChunk(state, buffer.data(), static_cast<size_t>(bytesRead));
+        WriteProcessTranscriptChunk(state, stamped.data(), stamped.size());
     }
 }
 
