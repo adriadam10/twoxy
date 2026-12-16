@@ -94,6 +94,7 @@ add_executable(twoxy-launcher
     src/launcher_tool.cpp
     src/mods_browse.cpp
     src/launcher_settings.cpp
+    src/launcher_rows.cpp
     src/launcher_home.cpp
     src/launcher_renderer.cpp
     src/ui_text.cpp

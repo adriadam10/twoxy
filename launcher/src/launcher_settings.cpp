@@ -12,6 +12,7 @@
 #include "launcher_cfg.h"
 #include "launcher_keys.h"
 #include "launcher_pad.h"
+#include "launcher_rows.h"
 #include "launcher_look.h"
 #include "ui_language.h"
 #include "ui_text.h"
@@ -21,79 +22,6 @@ namespace {
 int g_want_tab = -1;   // the tab to select at the next draw (settings_select_tab), -1 none
 
 float g_scale = 1;
-
-ImVec4 col4(ImU32 c) { return ImGui::ColorConvertU32ToFloat4(c); }
-
-// A row: its label on the left, its control on the right half; true: the control goes next, on the same line.
-void label(const char *text, const char *note = nullptr) {
-    ImGui::AlignTextToFramePadding();
-    ImGui::TextUnformatted(text);
-    if (note && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", note);
-    ImGui::SameLine(ImGui::GetWindowContentRegionMax().x * 0.45f);
-    ImGui::SetNextItemWidth(ImGui::GetWindowContentRegionMax().x * 0.5f);
-}
-
-void toggle(const char *text, const char *section, const char *key, bool value, const char *note = nullptr) {
-    label(text, note);
-    ImGui::PushID(key);
-    bool v = value;
-    if (ImGui::Checkbox("##v", &v)) cfg_write(section, key, v ? "true" : "false");
-    ImGui::PopID();
-}
-
-struct Option {
-    const char *name;   // a name that is not translated (numbers), or nullptr: text's
-    std::string toml;   // the value as TOML
-    UiTextId text = UI_TEXT_COUNT;
-    const char *shown() const { return name ? name : menu_text(text); }
-};
-
-// A choice among options; current: the index shown (-1: a value outside them, shown as other).
-void choice(const char *text, const char *section, const char *key, const Option *options, int count, int current,
-            const char *other = nullptr, const char *note = nullptr) {
-    label(text, note);
-    ImGui::PushID(key);
-    const char *shown = current >= 0 ? options[current].shown() : (other ? other : "?");
-    if (ImGui::BeginCombo("##v", shown)) {
-        for (int i = 0; i < count; i++)
-            if (ImGui::Selectable(options[i].shown(), i == current)) cfg_write(section, key, options[i].toml);
-        ImGui::EndCombo();
-    }
-    ImGui::PopID();
-}
-
-// A 0..1 volume as a percentage; written when the slider is let go, not on every step of a drag.
-void volume(const char *text, const char *key, float value) {
-    label(text);
-    ImGui::PushID(key);
-    float *drag = ImGui::GetStateStorage()->GetFloatRef(ImGui::GetID("drag"), value);
-    int pct = (int)(*drag * 100 + 0.5f);
-    if (ImGui::SliderInt("##v", &pct, 0, 100, "%d %%")) *drag = pct / 100.0f;
-    if (ImGui::IsItemDeactivatedAfterEdit()) {
-        char v[16];
-        snprintf(v, sizeof v, "%.2f", *drag);
-        cfg_write("audio", key, v);
-    }
-    if (!ImGui::IsItemActive()) *drag = value;   // follows the file when not dragged
-    ImGui::PopID();
-}
-
-void int_slider(const char *text, const char *section, const char *key, int value, int lo, int hi, const char *fmt,
-                const char *note = nullptr) {
-    label(text, note);
-    ImGui::PushID(key);
-    int *drag = ImGui::GetStateStorage()->GetIntRef(ImGui::GetID("drag"), value);
-    ImGui::SliderInt("##v", drag, lo, hi, fmt);
-    if (ImGui::IsItemDeactivatedAfterEdit()) cfg_write(section, key, std::to_string(*drag));
-    if (!ImGui::IsItemActive()) *drag = value;
-    ImGui::PopID();
-}
-
-void heading(const char *text) {
-    ImGui::Dummy(ImVec2(0, 10 * g_scale));
-    ImGui::TextColored(col4(LOOK_HEADING), "%s", text);
-    ImGui::Separator();
-}
 
 void tab_screen(const RuntimeUserConfig &c) {
     heading(menu_text(UI_SET_WINDOW));
@@ -257,6 +185,7 @@ void settings_select_tab(int tab) { g_want_tab = tab; }
 
 bool settings_page(float w, float h, float scale, ImFont *head) {
     g_scale = scale;
+    rows_scale(scale);
     const float pad = 64 * scale;
     bool back = false;
     ImGui::SetNextWindowPos(ImVec2(pad, pad * 0.6f));
@@ -299,7 +228,7 @@ bool settings_page(float w, float h, float scale, ImFont *head) {
         g_want_tab = -1;
     }
     ImGui::SetCursorPosY(ImGui::GetWindowHeight() - ImGui::GetTextLineHeightWithSpacing() - 16 * scale);
-    ImGui::TextColored(col4(LOOK_DIM), menu_text(UI_SET_SAVED_TO),
+    ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_DIM), menu_text(UI_SET_SAVED_TO),
                        RuntimeConfigFile::PathToUtf8(cfg_user_dir() / RuntimeConfigFile::kConfigFileName).c_str());
     ImGui::End();
     return back;
