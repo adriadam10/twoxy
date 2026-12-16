@@ -18,9 +18,10 @@ code. Sources and their licenses: [docs/project/research.md](docs/project/resear
   Generated output lives in `build/`.
 - **No online services.** Nothing that talks to or stands in for Nintendo's online services (WiiConnect24, Nintendo
   Wi-Fi Connection) or redirects their hostnames.
-- **Licenses.** This repo is GPL-3.0. Copy code only from GPL-3.0-compatible projects (MIT, Apache-2.0, CC0, GPL-3.0),
-  citing source and commit in the code and in [docs/project/research.md](docs/project/research.md#sources). From
-  GPL-2.0-only projects (Dolphin) and unlicensed ones (Syati), ideas only.
+- **Licenses.** This repo is GPL-3.0. Copy code only from GPL-3.0-compatible projects (MIT, Apache-2.0, CC0,
+  GPL-2.0-or-later such as Dolphin, GPL-3.0), citing source and commit in the code and in
+  [docs/project/research.md](docs/project/research.md#sources). From GPL-2.0-only projects and unlicensed ones
+  (Syati), ideas only.
 - **Upstream stays mergeable.** The repo keeps Wiicompiled's history and merges its fixes: move or rewrite its files
   only when SMG2 needs it, and keep its structure inside `recomp/translator` and `runtime/`.
 - **Console defaults.** Settings for weaker hardware are options; the default is what the console does.
