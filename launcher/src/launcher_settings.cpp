@@ -10,6 +10,7 @@
 #include <string>
 
 #include "launcher_cfg.h"
+#include "launcher_keys.h"
 #include "launcher_look.h"
 #include "shim/launcher_text.h"
 
@@ -150,6 +151,8 @@ void tab_sound(const RuntimeUserConfig &c) {
 }
 
 void tab_controls(const RuntimeUserConfig &c) {
+    heading("Keyboard and mouse");
+    keys_section(g_scale);
     heading("Wii Remote");
     toggle("Rumble", "controller", "wii_rumble", c.wiiRumble.value_or(true), "The Remote's rumble, on the gamepad");
     toggle("Gamepad rumble", "controller", "rumble", c.rumbleEnabled.value_or(true));
@@ -176,7 +179,8 @@ bool settings_page(float w, float h, float scale, ImFont *head) {
     ImGui::SetNextWindowSize(ImVec2(w - pad * 2, h - pad * 1.2f));
     ImGui::Begin("##settings", nullptr,
                  ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoMove);
-    if (ImGui::Button(menu_text(UI_LAUNCH_BACK)) || ImGui::IsKeyPressed(ImGuiKey_Escape)) back = true;
+    if (ImGui::Button(menu_text(UI_LAUNCH_BACK)) || (ImGui::IsKeyPressed(ImGuiKey_Escape) && !keys_capturing()))
+        back = true;
     ImGui::SameLine(0, 24 * scale);
     ImGui::PushFont(head);
     ImGui::TextUnformatted(menu_text(UI_LAUNCH_SETTINGS));
@@ -189,19 +193,19 @@ bool settings_page(float w, float h, float scale, ImFont *head) {
         ImGuiTabItemFlags f = want == i ? ImGuiTabItemFlags_SetSelected : 0;
         return f;
     };
+    // Each tab's rows scroll above the line that says where they are saved.
+    const float body = ImGui::GetWindowHeight() - ImGui::GetCursorPosY() - ImGui::GetTextLineHeightWithSpacing() * 2 -
+                       40 * scale;
+    auto tab = [&](void (*draw)(const RuntimeUserConfig &)) {
+        ImGui::BeginChild("##body", ImVec2(0, body));
+        draw(c);
+        ImGui::EndChild();
+        ImGui::EndTabItem();
+    };
     if (ImGui::BeginTabBar("##tabs")) {
-        if (ImGui::BeginTabItem("Screen and graphics", nullptr, pick(0))) {
-            tab_screen(c);
-            ImGui::EndTabItem();
-        }
-        if (ImGui::BeginTabItem("Sound", nullptr, pick(1))) {
-            tab_sound(c);
-            ImGui::EndTabItem();
-        }
-        if (ImGui::BeginTabItem("Controls", nullptr, pick(2))) {
-            tab_controls(c);
-            ImGui::EndTabItem();
-        }
+        if (ImGui::BeginTabItem("Screen and graphics", nullptr, pick(0))) tab(tab_screen);
+        if (ImGui::BeginTabItem("Sound", nullptr, pick(1))) tab(tab_sound);
+        if (ImGui::BeginTabItem("Controls", nullptr, pick(2))) tab(tab_controls);
         ImGui::EndTabBar();
         want = -1;
     }

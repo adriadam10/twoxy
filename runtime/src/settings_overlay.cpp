@@ -5,6 +5,7 @@
 #include "controller_button_names.h"
 #include "controller_mapping_wizard.h"
 #include "input_bindings.h"
+#include "keyboard_preset.h"
 #include "motion_trick.h"
 #include "game_graphics_options.h"
 #include "hle_stubs.h"
@@ -605,22 +606,16 @@ void DrawKeyBinding(const char* label, int scancode, RebindKind kind, uint16_t t
 }
 
 void ApplyKeyboardPreset(uint32_t port) {
-    const std::array<int, PAD_BUTTON_COUNT> keys = {
-        PAD_KEY_MOUSE_LEFT, SDL_SCANCODE_SPACE, SDL_SCANCODE_E, SDL_SCANCODE_Q,
-        SDL_SCANCODE_RETURN, PAD_KEY_MOUSE_MIDDLE, SDL_SCANCODE_LSHIFT, PAD_KEY_MOUSE_RIGHT,
-        SDL_SCANCODE_UP, SDL_SCANCODE_DOWN, SDL_SCANCODE_LEFT, SDL_SCANCODE_RIGHT,
-    };
-    for (size_t i = 0; i < keys.size(); ++i)
-        PADSetKeyButtonBinding(port, {keys[i], kControllerButtons[i].padButton});
-    const std::array<int, PAD_AXIS_COUNT> axes = {
-        SDL_SCANCODE_D, SDL_SCANCODE_A, SDL_SCANCODE_W, SDL_SCANCODE_S,
-        SDL_SCANCODE_L, SDL_SCANCODE_J, SDL_SCANCODE_I, SDL_SCANCODE_K,
-        SDL_SCANCODE_LSHIFT, PAD_KEY_MOUSE_RIGHT,
-    };
+    static_assert(KeyboardPreset::kButtonCount == PAD_BUTTON_COUNT && KeyboardPreset::kAxisCount == PAD_AXIS_COUNT &&
+                  KeyboardPreset::kUnbound == PAD_KEY_INVALID && KeyboardPreset::kMouseLeft == PAD_KEY_MOUSE_LEFT &&
+                  KeyboardPreset::kMouseX2 == PAD_KEY_MOUSE_X2);
+    for (size_t i = 0; i < KeyboardPreset::kButtons.size(); ++i)
+        PADSetKeyButtonBinding(port, {KeyboardPreset::kButtons[i], kControllerButtons[i].padButton});
     uint32_t axisCount = 0;
     auto* mappings = PADGetKeyAxisBindings(port, &axisCount);
     for (uint32_t i = 0; i < axisCount; ++i)
-        PADSetKeyAxisBinding(port, {axes[i], mappings[i].padAxis, 1});
+        PADSetKeyAxisBinding(port, {KeyboardPreset::kAxes[i], mappings[i].padAxis,
+                                    static_cast<s16>(KeyboardPreset::kAxes[i] == KeyboardPreset::kUnbound ? 0 : 1)});
     PADSerializeMappings();
 }
 
@@ -644,11 +639,11 @@ void SetKeyboardActive(uint32_t port, bool active) {
 
 void DrawKeyboardSettings(uint32_t port) {
     PushMenuTextWrap();
-    ImGui::TextUnformatted("Default: WASD to steer, mouse left to accelerate, Space to brake.");
+    ImGui::TextUnformatted(KeyboardPreset::kSummary);
     ImGui::PopTextWrapPos();
     if (!ImGui::CollapsingHeader("Customize keys")) return;
     ImGui::Indent();
-    if (ImGui::Button("Reset to WASD + mouse")) ApplyKeyboardPreset(port);
+    if (ImGui::Button("Reset to the default keys")) ApplyKeyboardPreset(port);
     uint32_t count = 0;
     auto* buttons = PADGetKeyButtonBindings(port, &count);
     ImGui::SeparatorText("Buttons");
