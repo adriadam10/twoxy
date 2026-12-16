@@ -13,6 +13,7 @@ Usage (heavy: under job, one run at a time):
   ... launch.py boot19 --wav                       # the sound to build/run/boot19.wav, summed up in NAME.json
   ... launch.py boot30 --speed 4 --press f150:A    # the game 4 times faster (TWOXY_SPEED); A at frame 150
   ... launch.py boot31 --stage RedBlueExGalaxy:1   # the picked file enters that galaxy and scenario (TWOXY_STAGE)
+  ... launch.py boot32 --route file --speed 4      # file 1 played from the title: the presses of ROUTES
 """
 
 from __future__ import annotations
@@ -29,6 +30,16 @@ from pathlib import Path
 import ctl
 import report
 from paths import NATIVE, Run
+
+# Frame-pinned presses (GXCopyDisp numbers, the same at any --speed) from the boot to a screen.
+ROUTES = {
+    # A on the strap screen: the title.
+    "title": ["f150:A"],
+    # Title, file select, file 1 aimed and picked, its start: the prologue, or the --stage galaxy about 20 s after
+    # the first frame at --speed 4 (needs file 1 in the NAND: tools/save).
+    "file": ["f150:A", "f900:A", "f900:B", "f1300:A", "f1300:B", "f1700:POINT:-0.47:0.24", "f3100:A",
+             "f3400:POINT:0.5:0.8", "f3700:A"],
+}
 
 
 def press_at(run: Run, specs: list[str], started: float, proc: subprocess.Popen) -> None:
@@ -63,6 +74,7 @@ def main() -> int:
         help="press an emulated Remote button WHEN seconds after the start (ctl press), or at GXCopyDisp number WHEN "
         "with f (TWOXY_PRESS: the same screen at any --speed), repeatable",
     )
+    ap.add_argument("--route", choices=sorted(ROUTES), help="the presses to a screen (ROUTES), before any --press")
     ap.add_argument("--wav", action="store_true", help="record the sound to build/run/NAME.wav (TWOXY_AUDIO_WAV)")
     ap.add_argument("--speed", type=int, default=1, help="turbo: the game N times faster, 1..16 (TWOXY_SPEED)")
     ap.add_argument("--point", metavar="X,Y", help="aim the emulated Remote at a screen point from the start, -1..1 "
@@ -72,6 +84,8 @@ def main() -> int:
     ap.add_argument("--binary", default=str(NATIVE / "WiiCompiled"))
     ap.add_argument("--force", action="store_true", help="replace the files of a previous run with this name")
     a = ap.parse_args()
+    if a.route:
+        a.press = ROUTES[a.route] + a.press
 
     run = Run(a.name)
     run.dir.mkdir(parents=True, exist_ok=True)
