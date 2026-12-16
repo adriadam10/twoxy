@@ -393,6 +393,20 @@ struct AbsReadResult {
     uint32_t readLength = 0;
 };
 
+// TWOXY_TRACE_DVD=1: each disc file the game reads, the first time, with the host file it comes from (which
+// language's LocalizeData, which mod's overlay) and the guest address it goes to (0: not known here).
+static void TraceDvdRead(size_t entryIndex, uint32_t dest) {
+    static const bool trace = std::getenv("TWOXY_TRACE_DVD") != nullptr;
+    if (!trace) return;
+    static std::mutex traced_lock;
+    static std::unordered_set<size_t> traced;
+    std::lock_guard<std::mutex> lock(traced_lock);
+    if (!traced.insert(entryIndex).second) return;
+    const DVDFileEntry& entry = g_fileEntries[entryIndex];
+    RT_LOG(RT_TAG_DVD) << "read " << entry.dvdPath << " (" << entry.size << " bytes) to 0x" << std::hex << dest
+                       << std::dec << " <- " << HostPathText(entry.hostPath) << std::endl;
+}
+
 static bool ResolveAbsRead(uint32_t offset, uint32_t length, AbsReadResult& out) {
     // The extent table is available after DVDInit publishes the FST.
     DVDInit_8015EA1C();
@@ -413,6 +427,7 @@ static bool ResolveAbsRead(uint32_t offset, uint32_t length, AbsReadResult& out)
     }
 
     const DVDFileEntry& entry = g_fileEntries[extent->entryIndex];
+    TraceDvdRead(extent->entryIndex, 0);
     const uint32_t fileOffset = static_cast<uint32_t>(effectiveOffset - extent->startBytes);
     uint32_t readLength = length;
     if (readLength == 0 || fileOffset + readLength > entry.size) {
@@ -903,6 +918,7 @@ extern "C" int32_t DVDReadPrio_8015E834(uint32_t fileInfoPtr, uint32_t bufferPtr
     }
 
     const DVDFileEntry& entry = g_fileEntries[extent->entryIndex];
+    TraceDvdRead(extent->entryIndex, bufferPtr);
 
     if (offset < 0 || length < 0) {
         return DvdReadFatal(fileInfoPtr, HostPathText(entry.hostPath), offset,
