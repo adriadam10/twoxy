@@ -48,6 +48,8 @@ struct FrameTiming {
     float paceLateMs = 0.0f;
 };
 void OnFramePresented(const FrameTiming& timing = {}) noexcept;
+// The always-on frame-time summary's last period ("frametime: exit"), for the ways out that skip atexit.
+void FlushFrameSummary() noexcept;
 
 struct FrameSample {
     float intervalMs = 0.0f; // wall time since the previous guest frame

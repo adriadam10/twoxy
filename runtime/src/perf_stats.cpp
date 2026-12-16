@@ -382,13 +382,111 @@ void OnGxWorkerFrame() noexcept {
     }
 }
 
-void OnFramePresented(const FrameTiming& timing) noexcept {
-    if (!Enabled()) {
+namespace {
+
+// ---- Frame-time summary, always on (no MKW_PERF_STATS needed), so a player's log shows how the game ran: every 60 s
+// of play and at exit, one line of frames, mean fps, 1% low and the frames over 25/50/100 ms, then the slowest frames
+// of the period with what this thread waited for in them. From mkw-recomp's runtime/core/diag/perf.c (MIT, same
+// author), whose line tools/github/logrow.py reads. Per frame: a histogram increment and a compare; no allocation.
+constexpr size_t kFtBins = 1024;   // 0.25 ms bins up to 256 ms; slower frames land in the last one
+constexpr size_t kFtWorst = 5;
+constexpr auto kFtPeriod = std::chrono::seconds(60);
+
+struct FtWorst {
+    uint64_t frame;
+    double ms, waitMs, endFrameMs;
+    uint32_t retraces;
+};
+
+struct FrameSummary {
+    std::mutex mutex;   // the presenting thread, and the exit flush
+    Clock::time_point last{}, periodStart{};
+    uint64_t frameNo = 0, frames = 0, over25 = 0, over50 = 0, over100 = 0;
+    double sumMs = 0;
+    std::array<uint32_t, kFtBins> hist{};
+    std::array<FtWorst, kFtWorst> worst{};   // slowest first
+    size_t nworst = 0;
+};
+FrameSummary g_ft;
+
+void FtReport(Clock::time_point now, const char* tag) {
+    if (g_ft.frames != 0 && g_ft.sumMs > 0) {
+        const uint64_t cut = (g_ft.frames + 99) / 100;   // the slowest 1% of frames
+        uint64_t acc = 0;
+        double lowMs = 0;
+        for (size_t b = kFtBins; b-- > 0;) {
+            acc += g_ft.hist[b];
+            if (acc >= cut) {
+                lowMs = (b + 1) * 0.25;   // the bin's upper edge
+                break;
+            }
+        }
+        RT_LOGF("perf", "frametime: %s: %llu frames in %.1f s, mean %.1f fps, 1%% low %.1f fps, over 25 ms %llu, 50 ms %llu, 100 ms %llu\n",
+                tag, static_cast<unsigned long long>(g_ft.frames),
+                std::chrono::duration<double>(now - g_ft.periodStart).count(), g_ft.frames * 1000.0 / g_ft.sumMs,
+                lowMs > 0 ? 1000.0 / lowMs : 0.0, static_cast<unsigned long long>(g_ft.over25),
+                static_cast<unsigned long long>(g_ft.over50), static_cast<unsigned long long>(g_ft.over100));
+        for (size_t i = 0; i < g_ft.nworst; ++i) {
+            const FtWorst& w = g_ft.worst[i];
+            RT_LOGF("perf", "frametime:   worst frame %llu: %.1f ms; waited %.1f, frame end %.1f, %u retraces\n",
+                    static_cast<unsigned long long>(w.frame), w.ms, w.waitMs, w.endFrameMs, w.retraces);
+        }
+    }
+    const uint64_t frameNo = g_ft.frameNo;
+    g_ft.frames = g_ft.over25 = g_ft.over50 = g_ft.over100 = 0;
+    g_ft.sumMs = 0;
+    g_ft.hist.fill(0);
+    g_ft.nworst = 0;
+    g_ft.frameNo = frameNo;
+    g_ft.periodStart = now;
+}
+
+void FtExit() {
+    std::lock_guard lock(g_ft.mutex);
+    if (g_ft.last != Clock::time_point{}) FtReport(Clock::now(), "exit");
+    g_ft.last = {};   // once: RuntimeExitNow's flush and then atexit
+}
+
+void FtFrame(Clock::time_point now, Clock::duration wait, const FrameTiming& timing) {
+    std::lock_guard lock(g_ft.mutex);
+    ++g_ft.frameNo;
+    if (g_ft.last == Clock::time_point{}) {   // the first present starts the period: no interval yet
+        g_ft.last = g_ft.periodStart = now;
+        std::atexit(FtExit);
         return;
     }
+    const double ms = std::chrono::duration<double, std::milli>(now - g_ft.last).count();
+    g_ft.last = now;
+    ++g_ft.frames;
+    g_ft.sumMs += ms;
+    g_ft.hist[std::min(static_cast<size_t>(ms * 4), kFtBins - 1)]++;
+    g_ft.over25 += ms > 25;
+    g_ft.over50 += ms > 50;
+    g_ft.over100 += ms > 100;
+    if (ms > 25 && (g_ft.nworst < kFtWorst || ms > g_ft.worst[kFtWorst - 1].ms)) {
+        size_t i = g_ft.nworst < kFtWorst ? g_ft.nworst++ : kFtWorst - 1;
+        while (i > 0 && g_ft.worst[i - 1].ms < ms) {
+            g_ft.worst[i] = g_ft.worst[i - 1];
+            --i;
+        }
+        g_ft.worst[i] = {g_ft.frameNo, ms, std::chrono::duration<double, std::milli>(wait).count(), timing.endFrameMs,
+                         timing.retracesElapsed};
+    }
+    if (now - g_ft.periodStart >= kFtPeriod) FtReport(now, "60 s");
+}
+
+} // namespace
+
+void FlushFrameSummary() noexcept { FtExit(); }
+
+void OnFramePresented(const FrameTiming& timing) noexcept {
     const auto now = Clock::now();
     const Clock::duration wait = t_wait;
     t_wait = {};
+    FtFrame(now, wait, timing);
+    if (!Enabled()) {
+        return;
+    }
     if (g_overlayEnabled.load(std::memory_order_relaxed)) {
         RecordHistory(now, wait, timing);
     }

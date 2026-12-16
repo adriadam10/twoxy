@@ -76,6 +76,8 @@
 #include "runtime_config.h"
 #include "nand_path.h"
 #include "runtime_log.h"
+#include "system_info.h"
+#include "perf_stats.h"
 #include "runtime_product.h"
 #include "game_clock.h"
 #include "recomp_mod_loader.h"
@@ -482,18 +484,22 @@ void InitializeProcessTranscript(int argc, char** argv) {
 
     {
         std::lock_guard<std::mutex> lock(state.fileMutex);
-        state.file << "[runtime] WiiCompiled "
-                   << (setupVersion.empty() ? "version unknown" : setupVersion) << "\n";
-        state.file << "[runtime] process transcript started\n";
-        state.file << "[runtime] pid=" << pid << "\n";
-        state.file << "[runtime] argv=";
+        // the head of the log: the build and the machine, each line stamped as the pipes stamp theirs
+        std::string head = SystemInfoLines();
+        if (!setupVersion.empty()) head += "[runtime] WiiCompiled setup " + setupVersion + "\n";
+        head += "[runtime] pid=" + std::to_string(pid) + "\n[runtime] argv=";
         for (int i = 0; i < argc; ++i) {
-            if (i != 0) {
-                state.file << ' ';
-            }
-            state.file << argv[i];
+            head += (i != 0 ? " " : "") + std::string(argv[i]);
         }
-        state.file << "\n";
+        head += "\n";
+        char stamp[24];
+        std::snprintf(stamp, sizeof stamp, "[%8.3f] ",
+                      std::chrono::duration<double>(std::chrono::steady_clock::now() - kProcessStart).count());
+        for (size_t at = 0; at < head.size();) {
+            const size_t end = head.find('\n', at);
+            state.file << stamp << head.substr(at, end - at + 1);
+            at = end + 1;
+        }
         state.file.flush();
     }
 
@@ -802,6 +808,8 @@ void CtlInit();   // ctl.cpp
 
 void RuntimeExitNow(int code) {
     SetRuntimeExitCodeImpl(code);
+    PerfStats::FlushFrameSummary();   // _Exit skips atexit
+    std::fflush(stderr);
     ShutdownProcessTranscript();
     std::_Exit(code);
 }

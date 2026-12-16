@@ -135,6 +135,13 @@ function(mkw_add_runtime_library target type)
         if(source_normalized MATCHES "/glyphs/")
             set_source_files_properties("${source}" PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
         endif()
+        # the log's head names the build: the commit only on this file, so a new commit rebuilds nothing else
+        if(source_normalized MATCHES "/src/system_info.cpp$")
+            execute_process(COMMAND git rev-parse --short HEAD WORKING_DIRECTORY "${MKW_RUNTIME_SOURCE_DIR}"
+                OUTPUT_VARIABLE _twoxy_commit OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+            set_source_files_properties("${source}" PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON
+                COMPILE_DEFINITIONS "TWOXY_COMMIT=\"${_twoxy_commit}\"")
+        endif()
     endforeach()
     # PPC semantic sources are excluded from unity/PCH and configured in CMakeLists.txt.
     set_target_properties(${target} PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE GROUP)
