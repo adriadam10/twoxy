@@ -303,11 +303,19 @@ std::optional<RuntimeRiivolution::PatchSet> RiivoLoadPatchSet(const fs::path& ov
             RiivoCollectMappings(patch, sdRootGeneric, xmlDirGeneric, set);
         }
 
-        // Highest-priority overlay with a <savegame> wins.
+        // Highest-priority overlay with a <savegame> wins. Its external path is relative to its patch's root, as the
+        // patch's files are (Dolphin: the patch's file data loader resolves it), not to the XML's folder.
         if (!state.saveRedirect) {
             if (const auto* savegame = RiivolutionContract::FindSavegamePatch(activePatches)) {
+                std::string patchRoot = xmlDirGeneric;
+                for (const auto& patch : activePatches) {
+                    if (!patch.savegamePatches.empty()) {
+                        patchRoot = RiivolutionContract::ResolvePatchRoot(sdRootGeneric, xmlDirGeneric, patch.root);
+                        break;
+                    }
+                }
                 if (const auto resolvedSave = RiivolutionContract::MakeAbsoluteFromRelative(
-                        sdRootGeneric, xmlDirGeneric, savegame->external)) {
+                        sdRootGeneric, patchRoot, savegame->external)) {
                     state.saveRedirect =
                         RuntimeRiivolution::SaveRedirect{PathFromUtf8(*resolvedSave),
                                                          savegame->clone};
