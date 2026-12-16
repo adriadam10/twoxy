@@ -11,6 +11,7 @@
 
 #include "launcher_cfg.h"
 #include "launcher_keys.h"
+#include "launcher_pad.h"
 #include "launcher_look.h"
 #include "ui_language.h"
 #include "ui_text.h"
@@ -170,6 +171,8 @@ void tab_sound(const RuntimeUserConfig &c) {
 void tab_controls(const RuntimeUserConfig &c) {
     heading(menu_text(UI_SET_KEYBOARD));
     keys_section(g_scale);
+    heading(menu_text(UI_PAD_TITLE));
+    pad_section(g_scale);
     heading(menu_text(UI_SET_WIIMOTE));
     toggle(menu_text(UI_SET_RUMBLE), "controller", "wii_rumble", c.wiiRumble.value_or(true), menu_text(UI_SET_RUMBLE_DESC));
     toggle(menu_text(UI_SET_PAD_RUMBLE), "controller", "rumble", c.rumbleEnabled.value_or(true));
@@ -260,7 +263,8 @@ bool settings_page(float w, float h, float scale, ImFont *head) {
     ImGui::SetNextWindowSize(ImVec2(w - pad * 2, h - pad * 1.2f));
     ImGui::Begin("##settings", nullptr,
                  ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoMove);
-    if (ImGui::Button(menu_text(UI_LAUNCH_BACK)) || (ImGui::IsKeyPressed(ImGuiKey_Escape) && !keys_capturing()))
+    if (ImGui::Button(menu_text(UI_LAUNCH_BACK)) ||
+        (ImGui::IsKeyPressed(ImGuiKey_Escape) && !keys_capturing() && !pad_capturing()))
         back = true;
     ImGui::SameLine(0, 24 * scale);
     ImGui::PushFont(head);

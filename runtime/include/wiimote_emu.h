@@ -27,7 +27,7 @@ void SampleInput();
 
 // Holds a Remote or Nunchuk button of slot 1 for `frames` 60 Hz frames, on top
 // of the PC's input: the control FIFO's `press` (boot runs without a window).
-// Names: A B 1 2 PLUS MINUS HOME UP DOWN LEFT RIGHT C Z. False for another name.
+// Names: A B 1 2 PLUS MINUS HOME UP DOWN LEFT RIGHT C Z, and SHAKE (the spin). False for another name.
 bool Press(const std::string& name, uint32_t frames);
 
 // Aims the Remote of slot 1 at a screen point (-1..1, +x right, +y down) or away (on false): the IR camera then sees

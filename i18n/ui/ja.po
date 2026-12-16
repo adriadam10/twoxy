@@ -427,13 +427,13 @@ msgstr "プレイヤー1をキーボードで操作し、マウスをリモコ�
 #. keys keep their English names (WASD, Space, Shift, C, Enter), as the keyboard shows them; Star Bits is the game's item, in its name in your language
 msgctxt "UI_KEY_SUMMARY"
 msgid ""
-"WASD to move, Space to jump, mouse to aim and left click for Star Bits, Shift to crouch, C for "
-"the camera, Enter to pause."
-msgstr "WASDで移動、Spaceでジャンプ、マウスで狙って左クリックでスターピース、Shiftでしゃがむ、Cでカメラ、Enterでポーズ。"
+"WASD to move, Space to jump, right click to spin, mouse to aim and left click for Star Bits, "
+"Shift to crouch, C for the camera, Enter to pause."
+msgstr "WASDで移動、Spaceでジャンプ、右クリックでスピン、マウスで狙って左クリックでスターピース、Shiftでしゃがむ、Cでカメラ、Enterでポーズ。"
 
-msgctxt "UI_KEY_SPIN"
-msgid "Spinning (shaking the Remote) is not on a key yet."
-msgstr "スピン（リモコンを振る操作）はまだキーに割り当てられていません。"
+msgctxt "UI_KEY_SHAKE"
+msgid "Shake (spin)"
+msgstr "振る（スピン）"
 
 msgctxt "UI_KEY_RESET"
 msgid "Reset to the default keys"
@@ -532,6 +532,29 @@ msgstr "スティック上"
 msgctxt "UI_KEY_STICK_DOWN"
 msgid "Stick down"
 msgstr "スティック下"
+
+msgctxt "UI_PAD_TITLE"
+msgid "Gamepad"
+msgstr "ゲームパッド"
+
+msgctxt "UI_PAD_DESC"
+msgid ""
+"What each Wii Remote and Nunchuk control is on the gamepad. Choose a control, then press a button "
+"or push a stick or trigger on the gamepad."
+msgstr "Wiiリモコンとヌンチャクの各操作が、ゲームパッドのどの入力に対応するかを設定します。操作を選んでから、ゲームパッドのボタンを押すか、スティックを倒すかトリガーを引いてください。"
+
+msgctxt "UI_PAD_NONE"
+msgid "Connect a gamepad to change its buttons."
+msgstr "ゲームパッドを接続すると、ボタンを変更できます。"
+
+#. %s: a Wii Remote control, as "A (jump)"
+msgctxt "UI_PAD_PRESS"
+msgid "Press a button or push a stick on the gamepad for %s"
+msgstr "%sに割り当てるゲームパッドのボタンを押すか、スティックを倒してください"
+
+msgctxt "UI_PAD_RESET"
+msgid "Reset to the default buttons"
+msgstr "初期設定のボタンに戻す"
 
 #. Riivolution is a program's name
 msgctxt "UI_MODS_RIIVOLUTION"

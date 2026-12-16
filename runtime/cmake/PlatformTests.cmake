@@ -391,6 +391,15 @@ target_include_directories(mkw_bluetooth_controller_tests PRIVATE "${MKW_TEST_RU
 target_compile_features(mkw_bluetooth_controller_tests PRIVATE cxx_std_20)
 add_test(NAME mkw_bluetooth_controller_tests COMMAND mkw_bluetooth_controller_tests)
 
+# The emulated Remote's simulated shake (the spin), pure arithmetic.
+add_executable(mkw_wiimote_shake_tests
+    "${MKW_TEST_RUNTIME_DIR}/tests/wiimote_shake_tests.cpp"
+    "${MKW_TEST_RUNTIME_DIR}/src/wiimote/wiimote_emu_motion.cpp")
+target_include_directories(mkw_wiimote_shake_tests PRIVATE "${MKW_TEST_RUNTIME_DIR}/include"
+    "${MKW_TEST_RUNTIME_DIR}/src/wiimote")
+target_compile_features(mkw_wiimote_shake_tests PRIVATE cxx_std_20)
+add_test(NAME mkw_wiimote_shake_tests COMMAND mkw_wiimote_shake_tests)
+
 # HostContext deliberately keeps the platform-specific context primitive out
 # of fiber_manager.cpp. Exercise the Linux libco handoff directly so future
 # refactors cannot silently remove its headers, implementation, or link edge.

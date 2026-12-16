@@ -428,13 +428,14 @@ msgstr "1P는 키보드로, 마우스는 리모컨의 포인터로 사용합니�
 #. keys keep their English names (WASD, Space, Shift, C, Enter), as the keyboard shows them; Star Bits is the game's item, in its name in your language
 msgctxt "UI_KEY_SUMMARY"
 msgid ""
-"WASD to move, Space to jump, mouse to aim and left click for Star Bits, Shift to crouch, C for "
-"the camera, Enter to pause."
-msgstr "WASD로 이동, Space로 점프, 마우스로 조준하고 왼쪽 클릭으로 스타 조각, Shift로 웅크리기, C로 카메라, Enter로 일시정지."
+"WASD to move, Space to jump, right click to spin, mouse to aim and left click for Star Bits, "
+"Shift to crouch, C for the camera, Enter to pause."
+msgstr ""
+"WASD로 이동, Space로 점프, 오른쪽 클릭으로 회전, 마우스로 조준하고 왼쪽 클릭으로 스타 조각, Shift로 웅크리기, C로 카메라, Enter로 일시정지."
 
-msgctxt "UI_KEY_SPIN"
-msgid "Spinning (shaking the Remote) is not on a key yet."
-msgstr "회전(리모컨 흔들기)은 아직 키에 할당되어 있지 않습니다."
+msgctxt "UI_KEY_SHAKE"
+msgid "Shake (spin)"
+msgstr "흔들기(회전)"
 
 msgctxt "UI_KEY_RESET"
 msgid "Reset to the default keys"
@@ -533,6 +534,29 @@ msgstr "스틱 위"
 msgctxt "UI_KEY_STICK_DOWN"
 msgid "Stick down"
 msgstr "스틱 아래"
+
+msgctxt "UI_PAD_TITLE"
+msgid "Gamepad"
+msgstr "게임패드"
+
+msgctxt "UI_PAD_DESC"
+msgid ""
+"What each Wii Remote and Nunchuk control is on the gamepad. Choose a control, then press a button "
+"or push a stick or trigger on the gamepad."
+msgstr "Wii 리모컨과 Nunchuk의 각 조작에 해당하는 게임패드 입력을 정합니다. 조작을 고른 뒤 게임패드의 버튼을 누르거나 스틱 또는 트리거를 움직이세요."
+
+msgctxt "UI_PAD_NONE"
+msgid "Connect a gamepad to change its buttons."
+msgstr "게임패드를 연결하면 버튼을 바꿀 수 있습니다."
+
+#. %s: a Wii Remote control, as "A (jump)"
+msgctxt "UI_PAD_PRESS"
+msgid "Press a button or push a stick on the gamepad for %s"
+msgstr "%s에 사용할 게임패드 버튼을 누르거나 스틱을 움직이세요"
+
+msgctxt "UI_PAD_RESET"
+msgid "Reset to the default buttons"
+msgstr "기본 버튼으로 되돌리기"
 
 #. Riivolution is a program's name
 msgctxt "UI_MODS_RIIVOLUTION"

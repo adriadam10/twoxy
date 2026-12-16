@@ -27,6 +27,7 @@ void Remote::Reset() {
     m_extensionReported = false;
     m_read = {};
     m_replies.clear();
+    m_motion = {};
     m_nextReport = Clock::now();
     m_camera.fill(0);
     ResetEeprom();
@@ -84,6 +85,7 @@ bool Remote::Next(Report& out) {
     if (now < m_nextReport) return false;
     m_nextReport = std::max(m_nextReport + kReportInterval, now - kReportInterval);
     m_input = CurrentInput();
+    m_motion.Step(m_input.shake);
     // Following an extension port change, reporting stops until the game sets a mode again (WiiBrew).
     if (!m_extensionReported) {
         m_extensionReported = true;
@@ -113,6 +115,9 @@ void Remote::Status() {
 
 void Remote::SetMode(uint8_t mode, bool continuous, bool ack) {
     if (!ValidMode(mode)) return;   // a real Remote ignores the whole report
+    if (mode != m_mode) {   // rare (a handful per boot): which data, the accelerometer's among them, the game reads
+        RT_LOGF(RT_TAG_HLE, "Wii Remote (emulated): data reports 0x%02X\n", mode);
+    }
     m_mode = mode;
     m_continuous = continuous;
     if (ack) Ack(0x12, Error::Success);
@@ -214,8 +219,8 @@ Report Remote::DataReport() {
         d[1] = static_cast<uint8_t>(b >> 8);
     }
     if (l.accel) {
-        // The Remote at rest, pointing at the screen: gravity on +Z; LSBs in the core bytes' spare bits.
-        constexpr uint16_t ax = kAccelZeroG << 2, ay = kAccelZeroG << 2, az = kAccelOneG << 2;
+        // Pointing at the screen, gravity on +Z, plus any shake; LSBs in the core bytes' spare bits.
+        const auto [ax, ay, az] = m_motion.Accel();
         d[2] = ax >> 2;
         d[3] = ay >> 2;
         d[4] = az >> 2;

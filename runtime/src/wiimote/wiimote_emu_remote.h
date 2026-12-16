@@ -3,6 +3,8 @@
 // The emulated Remote's parts, shared by the wiimote_emu*.cpp files (internal: the public side is wiimote_emu.h).
 //   wiimote_emu.cpp          the four slots (SlotRouter) and Slots()
 //   wiimote_emu_input.cpp    the PC's input as Remote and Nunchuk buttons, held presses (SampleInput, Press)
+//   wiimote_emu_bindings.cpp the gamepad through the player's expressions of remote_mapping.h (ReadGamepad)
+//   wiimote_emu_motion.cpp   the accelerometer: gravity, and Dolphin's simulated shake (Motion)
 //   wiimote_emu_pointer.cpp  where the Remote aims and the IR camera's dots (Point, TWOXY_POINT)
 //   wiimote_emu_reports.cpp  output reports from the game and input reports back (status, acks, reads, data)
 //   wiimote_emu_memory.cpp   the EEPROM, the Nunchuk's register file and encryption, the I2C bus
@@ -45,6 +47,19 @@ struct Input {
     uint8_t nunchukButtons = 0;
     float stickX = 0;   // -1..1
     float stickY = 0;
+    bool shake = false;
+};
+
+// The gamepad Aurora gives PAD port 1, through the expressions of remote_mapping.h (wiimote_emu_bindings.cpp): its
+// buttons OR'd into input, its stick where it leans further than input's.
+void ReadGamepad(Input& input);
+
+// The Remote's movement for its accelerometer (wiimote_emu_motion.cpp), stepped once per data report.
+struct Motion {
+    using Vec3 = std::array<double, 3>;   // metres, along the Remote's X, Y and Z
+    Vec3 position{}, velocity{}, acceleration{};
+    void Step(bool shaking);
+    std::array<uint16_t, 3> Accel() const;   // 10-bit X, Y, Z counts as the reports carry them
 };
 
 // The sampled input with the held presses on top (wiimote_emu_input.cpp).
@@ -112,6 +127,7 @@ private:
     std::deque<Report> m_replies;
     Clock::time_point m_nextReport{};
     Input m_input;
+    Motion m_motion;
     std::array<uint8_t, kEepromSize> m_eeprom{};
     std::array<uint8_t, 0x100> m_ext{};
     std::array<uint8_t, 0x100> m_camera{};

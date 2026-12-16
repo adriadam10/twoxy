@@ -426,13 +426,13 @@ msgstr "玩家 1 使用鍵盤，滑鼠作為遙控器的指標；開啟後，不
 #. keys keep their English names (WASD, Space, Shift, C, Enter), as the keyboard shows them; Star Bits is the game's item, in its name in your language
 msgctxt "UI_KEY_SUMMARY"
 msgid ""
-"WASD to move, Space to jump, mouse to aim and left click for Star Bits, Shift to crouch, C for "
-"the camera, Enter to pause."
-msgstr "WASD 移動，Space 跳躍，滑鼠瞄準並按左鍵收集星星碎片，Shift 蹲下，C 控制鏡頭，Enter 暫停。"
+"WASD to move, Space to jump, right click to spin, mouse to aim and left click for Star Bits, "
+"Shift to crouch, C for the camera, Enter to pause."
+msgstr "WASD 移動，Space 跳躍，按右鍵旋轉，滑鼠瞄準並按左鍵收集星星碎片，Shift 蹲下，C 控制鏡頭，Enter 暫停。"
 
-msgctxt "UI_KEY_SPIN"
-msgid "Spinning (shaking the Remote) is not on a key yet."
-msgstr "旋轉（揮動遙控器）目前還沒有對應的按鍵。"
+msgctxt "UI_KEY_SHAKE"
+msgid "Shake (spin)"
+msgstr "搖動（旋轉）"
 
 msgctxt "UI_KEY_RESET"
 msgid "Reset to the default keys"
@@ -531,6 +531,29 @@ msgstr "搖桿 上"
 msgctxt "UI_KEY_STICK_DOWN"
 msgid "Stick down"
 msgstr "搖桿 下"
+
+msgctxt "UI_PAD_TITLE"
+msgid "Gamepad"
+msgstr "遊戲控制器"
+
+msgctxt "UI_PAD_DESC"
+msgid ""
+"What each Wii Remote and Nunchuk control is on the gamepad. Choose a control, then press a button "
+"or push a stick or trigger on the gamepad."
+msgstr "設定 Wii 遙控器與 Nunchuk 的每個操作對應遊戲控制器上的哪個輸入。先選擇一個操作，再按下遊戲控制器上的按鈕，或推動搖桿或扳機。"
+
+msgctxt "UI_PAD_NONE"
+msgid "Connect a gamepad to change its buttons."
+msgstr "連接遊戲控制器後才能更改按鈕。"
+
+#. %s: a Wii Remote control, as "A (jump)"
+msgctxt "UI_PAD_PRESS"
+msgid "Press a button or push a stick on the gamepad for %s"
+msgstr "請按下遊戲控制器上的按鈕或推動搖桿，用於 %s"
+
+msgctxt "UI_PAD_RESET"
+msgid "Reset to the default buttons"
+msgstr "還原為預設按鈕"
 
 #. Riivolution is a program's name
 msgctxt "UI_MODS_RIIVOLUTION"

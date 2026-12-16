@@ -141,7 +141,7 @@ void apply_preset(Port &p) {
 // The game's names of the controls (keyboard_preset.h kButtonNames, kAxisNames, in English for the game's F10 menu) in
 // the menu language: the same rows, nullptr where it has none.
 constexpr UiTextId kButtonText[KP::kButtonCount] = {
-    UI_KEY_A, UI_KEY_B, UI_TEXT_COUNT, UI_TEXT_COUNT, UI_KEY_PLUS, UI_KEY_Z, UI_KEY_C, UI_TEXT_COUNT,
+    UI_KEY_A, UI_KEY_B, UI_TEXT_COUNT, UI_TEXT_COUNT, UI_KEY_PLUS, UI_KEY_Z, UI_KEY_C, UI_KEY_SHAKE,
     UI_KEY_DPAD_UP, UI_KEY_DPAD_DOWN, UI_KEY_DPAD_LEFT, UI_KEY_DPAD_RIGHT,
 };
 constexpr UiTextId kAxisText[KP::kAxisCount] = {
@@ -282,8 +282,7 @@ void keys_section(float scale) {
     if (!g_error.empty()) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_WARN), "%s", g_error.c_str());
     if (!on) return;
     ImGui::PushTextWrapPos(ImGui::GetWindowContentRegionMax().x * 0.95f);
-    ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_DIM), "%s %s", menu_text(UI_KEY_SUMMARY),
-                       menu_text(UI_KEY_SPIN));
+    ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_DIM), "%s", menu_text(UI_KEY_SUMMARY));
     ImGui::PopTextWrapPos();
     if (ImGui::BeginTable("##keys", 4)) {
         for (int i = 0; i < KP::kAxisCount; i++)

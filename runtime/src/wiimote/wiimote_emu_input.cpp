@@ -24,6 +24,7 @@ Input g_sampled;
 struct Held {
     uint16_t buttons = 0;
     uint8_t nunchukButtons = 0;
+    bool shake = false;
     Clock::time_point until{};
 };
 std::vector<Held> g_held;
@@ -32,11 +33,13 @@ struct Name {
     const char* name;
     uint16_t button;
     uint8_t nunchuk;
+    bool shake;
 };
-constexpr std::array<Name, 13> kNames = {{
-    {"A", kA, 0}, {"B", kB, 0}, {"1", kOne, 0}, {"2", kTwo, 0}, {"PLUS", kPlus, 0}, {"MINUS", kMinus, 0},
-    {"HOME", kHome, 0}, {"UP", kUp, 0}, {"DOWN", kDown, 0}, {"LEFT", kLeft, 0}, {"RIGHT", kRight, 0},
-    {"C", 0, kNunchukC}, {"Z", 0, kNunchukZ},
+constexpr std::array<Name, 14> kNames = {{
+    {"A", kA, 0, false}, {"B", kB, 0, false}, {"1", kOne, 0, false}, {"2", kTwo, 0, false},
+    {"PLUS", kPlus, 0, false}, {"MINUS", kMinus, 0, false}, {"HOME", kHome, 0, false}, {"UP", kUp, 0, false},
+    {"DOWN", kDown, 0, false}, {"LEFT", kLeft, 0, false}, {"RIGHT", kRight, 0, false},
+    {"C", 0, kNunchukC, false}, {"Z", 0, kNunchukZ, false}, {"SHAKE", 0, 0, true},
 }};
 
 } // namespace
@@ -49,21 +52,26 @@ Input detail::CurrentInput() {
     for (const Held& h : g_held) {
         input.buttons |= h.buttons;
         input.nunchukButtons |= h.nunchukButtons;
+        input.shake |= h.shake;
     }
     return input;
 }
 
-// The GameCube pad that Aurora assembles from the keyboard and the first gamepad, as a Remote with a Nunchuk:
-// the same button map as Aurora's own WPAD (lib/revolution/wpad/wpad.cpp remote_buttons), the left stick as the
-// Nunchuk's. The Dolphin-style mapping of each Remote control comes with step 3 of entrada/remote-emulado.
+// The keyboard and the first gamepad as a Remote with a Nunchuk. Aurora's PAD port 1 carries the keyboard when it is
+// on, and then ignores the gamepad (lib/dolphin/pad/adapter.cpp PortInputs::for_port); the keyboard's GameCube pad
+// goes through the same button map as Aurora's own WPAD (lib/revolution/wpad/wpad.cpp remote_buttons), with R as
+// Shake (keyboard_preset.h). The gamepad is read apart, through the player's mapping (wiimote_emu_bindings.cpp), so
+// both work at once; PAD port 1 is not read when it carries the gamepad, which the mapping already covers.
 void SampleInput() {
     static const bool ready = PADInit() != 0;
     if (!ready) return;
     PADStatus pads[PAD_CHANMAX]{};
     PADRead(pads);
     const PADStatus& pad = pads[0];
+    u32 keyCount = 0;
+    const bool keyboard = PADGetKeyButtonBindings(0, &keyCount) != nullptr;   // null unless the keyboard is on
     Input input;
-    if (pad.err == PAD_ERR_NONE) {
+    if (keyboard && pad.err == PAD_ERR_NONE) {
         const std::pair<uint32_t, uint16_t> map[] = {
             {PAD_BUTTON_A, kA}, {PAD_BUTTON_B, kB}, {PAD_BUTTON_X, kOne}, {PAD_BUTTON_Y, kTwo},
             {PAD_BUTTON_START, kPlus}, {PAD_BUTTON_UP, kUp}, {PAD_BUTTON_DOWN, kDown},
@@ -76,9 +84,11 @@ void SampleInput() {
         if (pad.extButton & PAD_BUTTON_GUIDE) input.buttons |= kHome;
         if (pad.button & PAD_TRIGGER_Z) input.nunchukButtons |= kNunchukZ;
         if (pad.button & PAD_TRIGGER_L) input.nunchukButtons |= kNunchukC;
+        if (pad.button & PAD_TRIGGER_R) input.shake = true;
         input.stickX = pad.stickX / 127.f;
         input.stickY = pad.stickY / 127.f;
     }
+    ReadGamepad(input);
     SampleMousePointer();
     std::lock_guard<std::mutex> lock(g_inputMutex);
     g_sampled = input;
@@ -88,7 +98,7 @@ bool Press(const std::string& name, uint32_t frames) {
     for (const Name& n : kNames) {
         if (name == n.name) {
             std::lock_guard<std::mutex> lock(g_inputMutex);
-            g_held.push_back({n.button, n.nunchuk, Clock::now() + kFrame * std::max<uint32_t>(frames, 1)});
+            g_held.push_back({n.button, n.nunchuk, n.shake, Clock::now() + kFrame * std::max<uint32_t>(frames, 1)});
             return true;
         }
     }

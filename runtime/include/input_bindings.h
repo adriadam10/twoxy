@@ -9,6 +9,8 @@
 
 #include <dolphin/pad.h>
 
+struct SDL_Gamepad;
+
 namespace InputBindings {
 
 // The controls an expression can drive, in Dolphin's own naming so an
@@ -38,6 +40,12 @@ inline constexpr std::array<ControlInfo, 14> kControls = {{
 }};
 
 void Reload() noexcept;
+
+// The value (0..1) of one Dolphin-named input ("Button A", "Left X+", "Trigger L"...) on a gamepad; 0 for a null
+// gamepad or a name it does not know. The emulated Remote's mapping reads its inputs through it too.
+double ReadGamepadInput(SDL_Gamepad* gamepad, const std::string& name) noexcept;
+// The gamepad Aurora gives a PAD port, whether or not the keyboard drives that port; null when none is there.
+SDL_Gamepad* GamepadForPort(uint32_t port) noexcept;
 
 // The pad library has PADBlockInput but no matching query, so the settings
 // overlay reports its own state here.

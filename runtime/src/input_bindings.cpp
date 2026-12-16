@@ -80,7 +80,9 @@ const std::unordered_map<std::string, AxisRef>& AxisNames() {
     return table;
 }
 
-double ReadInput(SDL_Gamepad* gamepad, const std::string& name) {
+} // namespace
+
+double ReadGamepadInput(SDL_Gamepad* gamepad, const std::string& name) noexcept {
     if (gamepad == nullptr) {
         return 0.0;
     }
@@ -107,10 +109,12 @@ double ReadInput(SDL_Gamepad* gamepad, const std::string& name) {
     return 0.0;
 }
 
-SDL_Gamepad* GamepadForPort(uint32_t port) {
+SDL_Gamepad* GamepadForPort(uint32_t port) noexcept {
     const s32 index = PADGetIndexForPort(port);
     return index < 0 ? nullptr : PADGetSDLGamepadForIndex(static_cast<u32>(index));
 }
+
+namespace {
 
 size_t ControlIndexForDolphinName(const std::string& name) {
     for (size_t i = 0; i < kControls.size(); ++i) {
@@ -186,7 +190,7 @@ void Apply(PADStatus* statuses) noexcept {
         }
         SDL_Gamepad* gamepad = GamepadForPort(port);
         const InputExpr::InputSource source = [gamepad](const std::string& name) {
-            return ReadInput(gamepad, name);
+            return ReadGamepadInput(gamepad, name);
         };
         for (size_t control = 0; control < kControls.size(); ++control) {
             Binding& binding = g_bindings[port][control];
