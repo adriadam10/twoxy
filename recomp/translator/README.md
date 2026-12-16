@@ -53,6 +53,12 @@ $translator = 'translator/src/Translator.Cli/bin/Release/net8.0/Translator.Cli.d
 -  `memory.sda_base` / `sda2_base` - the r13/r2 Small Data Area bases your DOL's boot code installs
 (`lis`/`ori` pairs in `__init_registers`). Required by any command that writes `RuntimeConfig.h`;
 the translator does not guess them.
+-  `inputs.rso[]` (`path`, `load_address`, `bss_address`) and `inputs.sel.path` - RSO modules (the
+SDK's relocatable code, loaded into the heap at run time) prelinked where the game loads them,
+their imports resolved by name through the static module's `.sel`. Their code is translated with
+the DOL's and their exports and relocated code addresses seed the function map;
+`generate-data-init` writes `rso_prelink.cpp`, which the runtime's `RSOLinkListFixed` native
+compares with what the game links (`Parsing/Rso/`).
 -  `translation.function_map.path` - optional symbol map used as the discovery oracle.
 -  `translation.allow_unsupported_instructions` - off by default; enabling it emits runtime traps
 instead of failing, and such a build can never ship.

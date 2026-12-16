@@ -128,5 +128,32 @@ public sealed class FunctionMap
         return new FunctionMap(sourcePath, sorted, namesByAddress, addressesByName);
     }
 
+    /// <summary>
+    /// This map plus <paramref name="entries"/> (address, name or null): function starts read from
+    /// somewhere other than the map file, such as an RSO module's exports. The map's own names win.
+    /// </summary>
+    public FunctionMap WithEntries(IEnumerable<KeyValuePair<uint, string?>> entries, string source)
+    {
+        var namesByAddress = new Dictionary<uint, string>(_namesByAddress);
+        var addressesByName = new Dictionary<string, uint>(_addressesByName, StringComparer.Ordinal);
+        var addresses = new HashSet<uint>(_addresses);
+        foreach (var (address, name) in entries)
+        {
+            addresses.Add(address);
+            if (string.IsNullOrEmpty(name) || !namesByAddress.TryAdd(address, name))
+            {
+                continue;
+            }
+            if (!addressesByName.TryGetValue(name, out var existing) || address < existing)
+            {
+                addressesByName[name] = address;
+            }
+        }
+
+        var sorted = addresses.ToArray();
+        Array.Sort(sorted);
+        return new FunctionMap($"{SourcePath} + {source}", sorted, namesByAddress, addressesByName);
+    }
+
     private int IndexOf(uint address) => Array.BinarySearch(_addresses, address);
 }

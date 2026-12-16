@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using Translator.Core.Parsing.Dol;
 using Translator.Core.Parsing.Rel;
+using Translator.Core.Parsing.Rso;
 
 namespace Translator.Core.Loading;
 
@@ -11,8 +13,10 @@ public sealed class ProgramImage
         AddressRange dolRange,
         AddressRange relRange,
         string sha256,
-        uint memoryBase = MemoryLayout.RamBase)
+        uint memoryBase = MemoryLayout.RamBase,
+        IReadOnlyList<RsoImage>? modules = null)
     {
+        Modules = modules ?? [];
         Memory = memory;
         UsedRange = usedRange;
         DolRange = dolRange;
@@ -28,6 +32,9 @@ public sealed class ProgramImage
     public AddressRange DolRange { get; }
     public AddressRange RelRange { get; }
     public bool HasRel => RelRange.End > RelRange.Start;
+
+    /// <summary>RSO modules prelinked at the addresses the game loads them to.</summary>
+    public IReadOnlyList<RsoImage> Modules { get; }
     public string Sha256 { get; }
 
     public bool Contains(uint address, int size = 1)

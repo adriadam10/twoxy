@@ -129,6 +129,25 @@ internal sealed class TranslationProjectConfig
                 ParseUInt32(relDto.LoadAddress, null, "inputs.rel.load_address"));
         }
 
+        var rso = new List<ProjectRsoInput>();
+        foreach (var (rsoDto, index) in (dto.Inputs?.Rso ?? []).Select(static (item, index) => (item, index)))
+        {
+            var field = $"inputs.rso[{index}]";
+            var rsoInput = ResolveInput(workspaceRoot, rsoDto, field);
+            rso.Add(new ProjectRsoInput(
+                rsoInput.Path,
+                rsoInput.Sha256,
+                ParseUInt32(rsoDto.LoadAddress, null, $"{field}.load_address"),
+                ParseUInt32(rsoDto.BssAddress, null, $"{field}.bss_address")));
+        }
+        ProjectBinaryInput? sel = dto.Inputs?.Sel is { Path.Length: > 0 } selDto
+            ? ResolveInput(workspaceRoot, selDto, "inputs.sel")
+            : null;
+        if (rso.Count > 0 && sel is null)
+        {
+            throw new InvalidDataException("inputs.rso needs inputs.sel: the static module's exports its imports resolve to.");
+        }
+
         var entryPoints = (dto.Translation?.EntryPoints ?? [])
             .Select((value, index) => ParseUInt32(value, null, $"translation.entry_points[{index}]"))
             .ToArray();
@@ -186,7 +205,7 @@ internal sealed class TranslationProjectConfig
             workspaceRoot,
             identity,
             memory,
-            new ProjectInputs(dol, rel),
+            new ProjectInputs(dol, rel, rso, sel),
             translation,
             runtime,
             output,
@@ -253,6 +272,14 @@ internal sealed class TranslationProjectConfig
         if (Inputs.Rel is not null)
         {
             ValidateInput(Inputs.Rel, "REL");
+        }
+        foreach (var rso in Inputs.Rso)
+        {
+            ValidateInput(rso, "RSO");
+        }
+        if (Inputs.Sel is not null)
+        {
+            ValidateInput(Inputs.Sel, "SEL");
         }
         if (Translation.FunctionMapPath is { } functionMapPath && !TrackedFs.FileExists(functionMapPath))
         {
@@ -429,6 +456,8 @@ internal sealed class TranslationProjectConfig
     {
         public BinaryInputDto? Dol { get; init; }
         public RelInputDto? Rel { get; init; }
+        public List<RsoInputDto>? Rso { get; init; }
+        public BinaryInputDto? Sel { get; init; }
     }
 
     private class BinaryInputDto
@@ -440,6 +469,14 @@ internal sealed class TranslationProjectConfig
     private sealed class RelInputDto : BinaryInputDto
     {
         public string? LoadAddress { get; init; }
+    }
+
+    // An RSO module prelinked where the game loads it: the file at load_address, its bss (a separate
+    // allocation) at bss_address. Both come from the heap, so RSOLinkListFixed checks them at run time.
+    private sealed class RsoInputDto : BinaryInputDto
+    {
+        public string? LoadAddress { get; init; }
+        public string? BssAddress { get; init; }
     }
 
     // Translation behaviour (state-free ABI, register residency, leaf inlining, flat guest memory) is
@@ -514,7 +551,13 @@ internal sealed record ProjectIdentity(
 internal sealed record ProjectMemory(uint Base, int Size, uint? SdaBase = null, uint? Sda2Base = null);
 internal record ProjectBinaryInput(string Path, string? Sha256);
 internal sealed record ProjectRelInput(string Path, string? Sha256, uint LoadAddress) : ProjectBinaryInput(Path, Sha256);
-internal sealed record ProjectInputs(ProjectBinaryInput Dol, ProjectRelInput? Rel);
+internal sealed record ProjectRsoInput(string Path, string? Sha256, uint LoadAddress, uint BssAddress)
+    : ProjectBinaryInput(Path, Sha256);
+internal sealed record ProjectInputs(
+    ProjectBinaryInput Dol,
+    ProjectRelInput? Rel,
+    IReadOnlyList<ProjectRsoInput> Rso,
+    ProjectBinaryInput? Sel);
 internal sealed record ProjectTranslation(
     IReadOnlyList<uint> EntryPoints,
     string? FunctionMapPath,

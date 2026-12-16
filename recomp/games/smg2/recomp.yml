@@ -21,6 +21,19 @@ inputs:
   dol:
     path: game/sys/main.dol
     sha256: abea6b0c498c4af90b17cfa08d54a01781186f097bee3e0761dbfb4838cbc281
+  # The HOME button menu's RSO module, prelinked where the game loads it: setupRsoHomeButtonMenu
+  # (0x804BD040) reads it into the heap and calls RSOLinkList(module, bss); boot9's register dump
+  # at the jump to its _prolog gives the module at r28 and its bss at r29. Both are heap addresses:
+  # the RSOLinkListFixed native (runtime/src/hle/os/os_rso.cpp) stops if the game's differ.
+  rso:
+    - path: game/files/ModuleData/HomeButtonMenuWrapperRSO.rso
+      sha256: 54bb5bac6a85839bc045c36d36ff6d9f9f66919d29c0ed7b086c7dcda96f8d3f
+      load_address: 0x80D92A80
+      bss_address: 0x80DEE360
+  # The static module's exports: the DOL functions the RSO imports, by name.
+  sel:
+    path: game/files/ModuleData/product.sel
+    sha256: 005dedc3e4a2354fee52e8ed40add208d5a9f7a4c6087bc999480fd9502b1817
 
 translation:
   entry_points:

@@ -28,6 +28,7 @@ using Translator.Core.IO;
 using Translator.Core.Parsing.Kamek;
 using Translator.Core.Parsing.Dol;
 using Translator.Core.Parsing.Rel;
+using Translator.Core.Parsing.Rso;
 using Translator.Core.Translation;
 
 // All formats here (YAML, JSON, hex, hashes) are culture-invariant. Under Turkish locale, YamlDotNet's
@@ -102,6 +103,16 @@ if (unrecognizedOption is not null)
 var preferCachedInputs = enabledFlags.Contains("--prefer-cached-inputs");
 var dolFile = new Lazy<DolFile>(LoadDol);
 var relFile = new Lazy<RelFile?>(LoadRel);
+var rsoImages = new Lazy<IReadOnlyList<RsoImage>>(LinkRsoModules);
+if (functionMap is not null && project is { Inputs.Rso.Count: > 0 })
+{
+    // An RSO module's code is reached only through its header, vtables and callbacks: its
+    // function starts come from its own tables (RsoImage.FunctionStarts), named by its exports.
+    foreach (var module in rsoImages.Value)
+    {
+        functionMap = functionMap.WithEntries(module.FunctionStarts(), module.Module.ShortName);
+    }
+}
 var image = new Lazy<ProgramImage>(LoadImage);
 var canonicalIrStore = new CanonicalIrStore();
 // Hoisted out of the translator factory so the base pipeline can prewarm the
@@ -3208,6 +3219,8 @@ int RunGenerateDataInit()
     // consults this table on the fatal-crash path.
     var guestSymbolOutput = Path.Combine(string.IsNullOrEmpty(outputDir) ? "." : outputDir, "guest_symbol_table.cpp");
     var guestSymbolCount = EmitGuestSymbolTable(functionMap, guestSymbolOutput);
+    var rsoPrelinkOutput = Path.Combine(string.IsNullOrEmpty(outputDir) ? "." : outputDir, "rso_prelink.cpp");
+    RsoPrelinkTableEmitter.Emit(rsoImages.Value, rsoPrelinkOutput);
 
     // Calculate total size
     var dolDataSize = dol.Sections.Where(s => s.HasData).Sum(s => s.Size);
@@ -3820,6 +3833,8 @@ HashSet<uint> CollectDataSectionFunctionPointerTargets()
                         }
                     }
 
+                    ranges.AddRange(rsoImages.Value.SelectMany(static m => m.ExecutableRanges));
+
                     if (relFile.IsValueCreated && relFile.Value is not null && image.IsValueCreated)
                     {
                         var relBase = image.Value.RelRange.Start;
@@ -3879,6 +3894,7 @@ List<AddressRange> BuildExecutableRanges()
             .Select(s => AddressRange.FromStartAndSize(relBase + s.FileOffset, s.Size)));
     }
 
+    ranges.AddRange(rsoImages.Value.SelectMany(static m => m.ExecutableRanges));
     return ranges;
 }
 
@@ -4104,7 +4120,30 @@ ProgramImage LoadImage()
         $"(entry 0x{dol.EntryPoint:X8}).");
 
     var relImage = relFile.Value?.BuildImage(loadedProject.Inputs.Rel!.LoadAddress);
-    return new ProgramImageBuilder().Build(dol, relImage, loadedProject.Memory.Base, loadedProject.Memory.Size);
+    return new ProgramImageBuilder().Build(
+        dol, relImage, loadedProject.Memory.Base, loadedProject.Memory.Size, rsoImages.Value);
+}
+
+IReadOnlyList<RsoImage> LinkRsoModules()
+{
+    var loadedProject = RequireProject();
+    if (loadedProject.Inputs.Rso.Count == 0)
+    {
+        return [];
+    }
+
+    var exports = SelFile.LoadExports(loadedProject.Inputs.Sel!.Path, dolFile.Value);
+    var modules = new List<RsoImage>();
+    foreach (var input in loadedProject.Inputs.Rso)
+    {
+        var module = RsoFile.Load(input.Path)
+            .Link(input.LoadAddress, input.BssAddress, name => exports.TryGetValue(name, out var a) ? a : null);
+        Console.WriteLine(
+            $"[translator] RSO {module.Module.ShortName}: linked at 0x{input.LoadAddress:X8}, bss 0x{input.BssAddress:X8}, " +
+            $"{module.Module.Imports.Count} imports, {module.FunctionStarts().Count} function starts");
+        modules.Add(module);
+    }
+    return modules;
 }
 
 DolFile LoadDol()

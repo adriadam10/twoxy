@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Translator.Core.Parsing.Dol;
 using Translator.Core.Parsing.Rel;
+using Translator.Core.Parsing.Rso;
 
 namespace Translator.Core.Loading;
 
@@ -18,7 +20,8 @@ public sealed class ProgramImageBuilder
         DolFile dol,
         RelImage? rel = null,
         uint ramBase = MemoryLayout.RamBase,
-        int ramSize = MemoryLayout.RamSize)
+        int ramSize = MemoryLayout.RamSize,
+        IReadOnlyList<RsoImage>? modules = null)
     {
         if (ramSize <= 0)
         {
@@ -74,7 +77,22 @@ public sealed class ProgramImageBuilder
 
         var usedRange = rel is null ? dol.MemoryRange : AddressRange.Union(dol.MemoryRange, rel.Range);
 
+        // RSO modules linked where the game loads them (heap memory, not part of the boot image):
+        // their bytes are here only so the translator decodes the code the game will run there.
+        modules ??= [];
+        foreach (var module in modules)
+        {
+            var offset = checked((int)(module.BaseAddress - ramBase));
+            if (offset < 0 || offset + module.Data.Length > ram.Length)
+            {
+                throw new InvalidOperationException($"RSO {module.Module.ShortName} spills outside RAM window (offset {offset})");
+            }
+
+            module.Data.CopyTo(ram, offset);
+            usedRange = AddressRange.Union(usedRange, module.Range);
+        }
+
         var sha = ChecksumUtilities.Sha256Hex(ram);
-        return new ProgramImage(ram, usedRange, dol.MemoryRange, relRange, sha, ramBase);
+        return new ProgramImage(ram, usedRange, dol.MemoryRange, relRange, sha, ramBase, modules);
     }
 }
