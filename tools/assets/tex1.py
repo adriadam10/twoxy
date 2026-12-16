@@ -18,56 +18,11 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from rarc import rarc_files, yaz0
+
 FORMATS = {0: "I4", 1: "I8", 2: "IA4", 3: "IA8", 4: "RGB565", 5: "RGB5A3", 6: "RGBA8", 8: "C4", 9: "C8",
            10: "C14X2", 14: "CMPR"}
 BITS_PER_PIXEL = {0: 4, 1: 8, 2: 8, 3: 16, 4: 16, 5: 16, 6: 32, 8: 4, 9: 8, 10: 16, 14: 4}
-
-
-def yaz0(data: bytes) -> bytes:
-    """Decompress Yaz0; anything else is returned as is."""
-    if data[:4] != b"Yaz0":
-        return data
-    size = struct.unpack(">I", data[4:8])[0]
-    out = bytearray()
-    i = 16
-    while len(out) < size:
-        code = data[i]
-        i += 1
-        for bit in range(8):
-            if len(out) >= size:
-                break
-            if code & (0x80 >> bit):
-                out.append(data[i])
-                i += 1
-                continue
-            b1, b2 = data[i], data[i + 1]
-            i += 2
-            dist = ((b1 & 0xF) << 8 | b2) + 1
-            count = b1 >> 4
-            if count == 0:
-                count = data[i] + 0x12
-                i += 1
-            else:
-                count += 2
-            for _ in range(count):
-                out.append(out[-dist])
-    return bytes(out)
-
-
-def rarc_files(data: bytes):
-    """Yield (name, bytes) of each file of a RARC archive."""
-    data_off = struct.unpack(">I", data[0xC:0x10])[0] + 0x20
-    info = 0x20
-    count = struct.unpack(">I", data[info + 0x8:info + 0xC])[0]
-    entries = struct.unpack(">I", data[info + 0xC:info + 0x10])[0] + 0x20
-    strings = struct.unpack(">I", data[info + 0x14:info + 0x18])[0] + 0x20
-    for k in range(count):
-        e = entries + k * 0x14
-        _, _, kind, name_off, off, size = struct.unpack(">HHHHII", data[e:e + 0x10])
-        name = data[strings + name_off:data.index(b"\0", strings + name_off)].decode()
-        if (kind >> 8) & 2 or name in (".", ".."):
-            continue
-        yield name, data[data_off + off:data_off + off + size]
 
 
 def tex1_entries(model: bytes):
