@@ -71,6 +71,11 @@ The runtime's Riivolution patch handling is a port of Dolphin's
 (both marked `SPDX-License-Identifier: GPL-2.0-or-later`).
 Source: <https://github.com/dolphin-emu/dolphin>
 
+### mkw-recomp - MIT
+
+`launcher/src/` (from its `runtime/ui/launcher/`), `tools/runner/` and `tools/imagen/` start from
+[mkw-recomp](https://github.com/adriadam10/mkw-recomp), Copyright (c) 2026 Adrià, MIT License.
+
 ### pugixml - MIT
 
 Copyright (c) 2006-2025 Arseny Kapoulkine.
