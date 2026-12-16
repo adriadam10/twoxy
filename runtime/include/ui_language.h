@@ -74,21 +74,12 @@ inline std::string Launcher(std::string_view setting) {
     return sys.empty() ? "en" : sys;
 }
 
-// Whether the game follows the launcher's language. Not yet: the French and Spanish files move
-// HomeButtonMenuWrapperRSO off the address the translator prelinked it at (MR::receiveFile hands it the buffer the
-// file loader left after them), and runtime/src/hle/os/os_rso.cpp stops the game. Until that module's translated
-// code runs at any address, the game is in English whatever [game] language says; (test) TWOXY_GAME_LANGUAGE=fr or es
-// still asks for another, to work on that fix.
-inline constexpr bool kGameFollowsLauncher = false;
-
 inline bool OnDisc(std::string_view lang) { return lang == "en" || lang == "fr" || lang == "es"; }
 
 // The game's language on the USA disc: "en", "fr" or "es". setting: [game] language; launcher: [launcher] language.
+// French and Spanish load other sizes of LocalizeData before HomeButtonMenuWrapperRSO and so move it: its translated
+// code follows it (runtime/include/guest_abi/rso_delta.h).
 inline std::string Game(std::string_view setting, std::string_view launcher) {
-    if (!kGameFollowsLauncher) {
-        const char *test = std::getenv("TWOXY_GAME_LANGUAGE");
-        return test && OnDisc(test) ? test : "en";
-    }
     if (OnDisc(setting)) return std::string(setting);
     const std::string l = Launcher(launcher);
     if (l == "fr") return "fr";

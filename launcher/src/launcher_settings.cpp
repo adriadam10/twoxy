@@ -213,14 +213,10 @@ void tab_language(const RuntimeUserConfig &c) {
     for (const auto &g : kGame)
         if (resolved == g.code) resolved_name = menu_text(g.name);
     snprintf(automatic, sizeof automatic, menu_text(UI_SET_GAME_LANG_AUTO), resolved_name);
-    if (!UiLanguage::kGameFollowsLauncher) snprintf(automatic, sizeof automatic, "%s", resolved_name);
     int current = -1;
     for (int i = 0; i < 3; i++)
         if (game == kGame[i].code) current = i;
     label(menu_text(UI_SET_GAME_LANG), menu_text(UI_SET_GAME_LANG_DESC));
-    // French and Spanish stop the game for now (ui_language.h kGameFollowsLauncher): the row shows English, fixed
-    ImGui::BeginDisabled(!UiLanguage::kGameFollowsLauncher);
-    if (!UiLanguage::kGameFollowsLauncher) current = -1;
     if (ImGui::BeginCombo("##game", current < 0 ? automatic : menu_text(kGame[current].name))) {
         if (ImGui::Selectable(automatic, current < 0)) cfg_write("game", "language", "\"\"");
         for (int i = 0; i < 3; i++)
@@ -228,7 +224,6 @@ void tab_language(const RuntimeUserConfig &c) {
                 cfg_write("game", "language", std::string("\"") + kGame[i].code + "\"");
         ImGui::EndCombo();
     }
-    ImGui::EndDisabled();
 }
 
 // A tab's name in the menu language with a fixed id after "###", so the selected tab stays when the language changes.
