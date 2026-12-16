@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <mutex>
 #include <vector>
 
@@ -36,6 +37,11 @@ private:
     uint32_t QueueLimitBytesLocked() const;
     float EffectiveGainLocked() const;
     void ApplyGainLocked();
+    // TWOXY_AUDIO_WAV=PATH: everything the game outputs, before a full host queue drops it, as a 16-bit WAV.
+    // The header is kept current, since a timed boot is killed rather than shut down.
+    void OpenWavLocked();
+    void WriteWavLocked(const int16_t* samples, size_t sampleCount);
+    void CloseWavLocked();
 
     mutable std::mutex m_mutex;
     SDL_AudioStream* m_stream = nullptr;
@@ -49,4 +55,7 @@ private:
     bool m_silenced = false;
     bool m_reportedDroppedBlock = false;
     std::vector<int16_t> m_convertBuffer;
+    std::FILE* m_wav = nullptr;
+    uint32_t m_wavDataBytes = 0;
+    uint32_t m_wavBytesSinceHeader = 0;
 };

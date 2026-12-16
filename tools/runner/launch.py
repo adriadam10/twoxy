@@ -10,6 +10,7 @@ Usage (heavy: under job, one run at a time):
   job run boot13 python3 tools/runner/launch.py boot13 --seconds 60 --why "what is expected and what each side means"
   python3 tools/runner/ctl.py boot13 shot build/run/boot13/now.png   # while it runs
   ... launch.py boot14 --press 20:A --press 30:A   # emulated Remote buttons at 20 and 30 s
+  ... launch.py boot19 --wav                       # the sound to build/run/boot19.wav, summed up in NAME.json
 """
 
 from __future__ import annotations
@@ -59,6 +60,7 @@ def main() -> int:
         metavar="SECONDS:BUTTON[:FRAMES]",
         help="press an emulated Remote button that many seconds after the start (ctl press), repeatable",
     )
+    ap.add_argument("--wav", action="store_true", help="record the sound to build/run/NAME.wav (TWOXY_AUDIO_WAV)")
     ap.add_argument("--binary", default=str(NATIVE / "WiiCompiled"))
     ap.add_argument("--force", action="store_true", help="replace the files of a previous run with this name")
     a = ap.parse_args()
@@ -68,7 +70,7 @@ def main() -> int:
     if run.log.exists() and not a.force:
         print(f"launch: {run.log} exists; another name, or --force", file=sys.stderr)
         return 2
-    for p in (run.log, run.json, run.stopped, run.fifo):
+    for p in (run.log, run.json, run.stopped, run.fifo, run.wav):
         p.unlink(missing_ok=True)
     if run.shots.is_dir():
         for p in run.shots.glob("*.png"):
@@ -80,6 +82,8 @@ def main() -> int:
         run.shots.mkdir(exist_ok=True)
         env["TWOXY_SHOT_DIR"] = str(run.shots)
         env["TWOXY_SHOT_EVERY"] = str(a.shot_every)
+    if a.wav:
+        env["TWOXY_AUDIO_WAV"] = str(run.wav)
     started = time.time()
     meta = {
         "name": a.name,

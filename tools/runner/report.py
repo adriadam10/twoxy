@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 import logread
+import wavinfo
 from paths import ROOT, Run
 
 
@@ -54,6 +55,7 @@ def write(run: Run, meta: dict, *, outcome: str | None = None, rc: int | None = 
         "missing_milestones": [n for n, _ in logread.MILESTONES if n not in facts.milestones],
         "shots": sorted(p.name for p in run.shots.glob("*.png")) if run.shots.is_dir() else [],
         "files": {"log": str(run.log), "shots": str(run.shots)},
+        "audio": wavinfo.summary(run.wav) if run.wav.exists() and run.wav.stat().st_size > 44 else None,
     }
     tmp = run.json.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
@@ -75,5 +77,8 @@ def lines(doc: dict) -> list[str]:
         out.append(f"  warnings: {doc['warnings']['count']}, first: {doc['warnings']['first'][0]}")
     if doc["shots"]:
         out.append(f"  shots: {len(doc['shots'])} in {doc['files']['shots']}")
+    if audio := doc.get("audio"):
+        out.append(f"  audio: {audio['seconds']} s, {audio['seconds_with_sound']} with sound (first at "
+                   f"{audio['first_sound_s']} s), peak {audio['peak']}, clipped {audio['clipped']}")
     out.append(f"  summary: {doc['files']['log'][:-4]}.json")
     return out

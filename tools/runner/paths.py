@@ -40,6 +40,11 @@ class Run:
         return self.dir / self.name
 
     @property
+    def wav(self) -> Path:
+        """What the game played, when launched with --wav (TWOXY_AUDIO_WAV)."""
+        return self.dir / f"{self.name}.wav"
+
+    @property
     def stopped(self) -> Path:
         """Left by `ctl.py NAME stop`: the end was asked for, not a crash or the OOM killer."""
         return self.dir / f"{self.name}.stopped"

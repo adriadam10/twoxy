@@ -3,8 +3,10 @@
 #include "runtime_log.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <iostream>
 
 #include <SDL3/SDL_init.h>
@@ -93,7 +95,88 @@ bool AudioBackend::EnsureInitializedLocked(uint32_t sampleRate, uint32_t channel
     m_sampleRate = sampleRate;
     m_channels = channels;
     m_initialized = true;
+    OpenWavLocked();
     return true;
+}
+
+namespace {
+
+void PutLE32(uint8_t* at, uint32_t value) {
+    for (int i = 0; i < 4; ++i) {
+        at[i] = static_cast<uint8_t>(value >> (8 * i));
+    }
+}
+
+}  // namespace
+
+void AudioBackend::OpenWavLocked() {
+    if (m_wav != nullptr) {
+        // One file per run: a later format change is only reported, since the header keeps the first one.
+        RT_LOG(RT_TAG_AUDIO) << "TWOXY_AUDIO_WAV: output reopened at " << m_sampleRate << " Hz, " << m_channels
+                             << " channels; the file keeps its first format" << std::endl;
+        return;
+    }
+    const char* path = std::getenv("TWOXY_AUDIO_WAV");
+    if (path == nullptr || *path == '\0') {
+        return;
+    }
+    m_wav = std::fopen(path, "wb");
+    if (m_wav == nullptr) {
+        RT_LOG(RT_TAG_AUDIO) << "TWOXY_AUDIO_WAV: cannot open " << path << std::endl;
+        return;
+    }
+    m_wavDataBytes = 0;
+    m_wavBytesSinceHeader = 0;
+    std::array<uint8_t, 44> header{};
+    std::memcpy(header.data(), "RIFF", 4);
+    std::memcpy(header.data() + 8, "WAVEfmt ", 8);
+    PutLE32(header.data() + 16, 16);
+    header[20] = 1;  // PCM
+    header[22] = static_cast<uint8_t>(m_channels);
+    PutLE32(header.data() + 24, m_sampleRate);
+    PutLE32(header.data() + 28, m_sampleRate * m_channels * sizeof(int16_t));
+    header[32] = static_cast<uint8_t>(m_channels * sizeof(int16_t));
+    header[34] = 16;
+    std::memcpy(header.data() + 36, "data", 4);
+    PutLE32(header.data() + 4, 36);
+    std::fwrite(header.data(), 1, header.size(), m_wav);
+    std::fflush(m_wav);
+    RT_LOG(RT_TAG_AUDIO) << "TWOXY_AUDIO_WAV: recording " << m_sampleRate << " Hz, " << m_channels
+                         << " channels to " << path << std::endl;
+}
+
+void AudioBackend::WriteWavLocked(const int16_t* samples, size_t sampleCount) {
+    if (m_wav == nullptr) {
+        return;
+    }
+    const auto bytes = static_cast<uint32_t>(sampleCount * sizeof(int16_t));
+    std::fwrite(samples, 1, bytes, m_wav);  // little-endian hosts only, like the SDL stream's S16LE
+    m_wavDataBytes += bytes;
+    m_wavBytesSinceHeader += bytes;
+    if (m_wavBytesSinceHeader < m_sampleRate * m_channels * sizeof(int16_t)) {
+        return;
+    }
+    // About once a second: sizes in the header, then flushed, so a killed boot leaves a valid file.
+    m_wavBytesSinceHeader = 0;
+    std::array<uint8_t, 4> size{};
+    PutLE32(size.data(), 36 + m_wavDataBytes);
+    std::fseek(m_wav, 4, SEEK_SET);
+    std::fwrite(size.data(), 1, 4, m_wav);
+    PutLE32(size.data(), m_wavDataBytes);
+    std::fseek(m_wav, 40, SEEK_SET);
+    std::fwrite(size.data(), 1, 4, m_wav);
+    std::fseek(m_wav, 0, SEEK_END);
+    std::fflush(m_wav);
+}
+
+void AudioBackend::CloseWavLocked() {
+    if (m_wav == nullptr) {
+        return;
+    }
+    m_wavBytesSinceHeader = UINT32_MAX / 2;  // forces the header update
+    WriteWavLocked(nullptr, 0);
+    std::fclose(m_wav);
+    m_wav = nullptr;
 }
 
 bool AudioBackend::Init(uint32_t sampleRate, uint32_t channels) {
@@ -107,6 +190,7 @@ void AudioBackend::Shutdown() {
         SDL_DestroyAudioStream(m_stream);
         m_stream = nullptr;
     }
+    CloseWavLocked();
     if (m_audioSubsystemReady) {
         SDL_QuitSubSystem(SDL_INIT_AUDIO);
         m_audioSubsystemReady = false;
@@ -185,6 +269,7 @@ bool AudioBackend::PushWiiAiSamplesBE16(const uint8_t* data, size_t bytes) {
     }
 
     const int lenBytes = static_cast<int>(frameCount * 2 * sizeof(int16_t));
+    WriteWavLocked(m_convertBuffer.data(), frameCount * 2);
     if (!QueueHasCapacityLocked(lenBytes)) {
         return true;
     }
@@ -207,6 +292,7 @@ bool AudioBackend::PushSamplesLE16(const int16_t* samples, size_t sampleCount) {
     }
 
     const int lenBytes = static_cast<int>(sampleCount * sizeof(int16_t));
+    WriteWavLocked(samples, sampleCount);
     if (!QueueHasCapacityLocked(lenBytes)) {
         return true;
     }
