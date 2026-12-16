@@ -63,7 +63,9 @@ public sealed class ModDataPatchWriterTests
             Write(cppPath, [1, 2, 3, 4], null);
 
             var blobRoot = Path.Combine(root, "mod_data_patches_blobs");
-            Assert.Equal(["module_image.bin"], Directory.GetFiles(blobRoot, "*.bin").Select(static path => Path.GetFileName(path)).ToArray());
+            // string[], not string?[]: xunit 3's span overload of Assert.Equal rejects a nullable element type
+            string[] blobs = Directory.GetFiles(blobRoot, "*.bin").Select(static path => Path.GetFileName(path)!).ToArray();
+            Assert.Equal(["module_image.bin"], blobs);
             var assembly = File.ReadAllText(Path.Combine(root, "mod_data_patches_blobs.S"));
             Assert.DoesNotContain("kKamekCodeSha1Digest", assembly, StringComparison.Ordinal);
         }
