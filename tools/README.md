@@ -2,6 +2,7 @@
 
 | Folder | What it is |
 |---|---|
+| [assets/](assets/README.md) | The game's files read as data: textures of its models |
 | [build/](build/README.md) | From a disc image to an executable |
 | [git/](git/README.md) | Git hooks (`git config core.hooksPath tools/git`) |
 | [imagen/](imagen/README.md) | A boot's shots on a sheet, and against a reference |

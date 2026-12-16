@@ -4,6 +4,7 @@
 #include "runtime_log.h"
 
 #include <aurora/gfx.h>
+#include <dolphin/gx/GXAurora.h>
 
 #include <array>
 #include <cstdio>
@@ -53,6 +54,21 @@ void GuestWriteNotifyHook(const void* hostPtr, size_t size) noexcept {
     NotifyWrite(addr, static_cast<uint32_t>(size));
 }
 
+// Raw BP writes from GD display lists (J3D's TX_SETIMAGE3) carry physical addresses; the host
+// pointer is the cached alias's, the one GXInitTexObj's data already uses.
+const void* PhysicalToHostHook(uint32_t physAddr) noexcept {
+    const auto inBank = [physAddr](const GuestRamAlias& alias, uint32_t physBase) -> const void* {
+        if (alias.hostBase == nullptr || physAddr < physBase || physAddr - physBase >= alias.size) {
+            return nullptr;
+        }
+        return static_cast<const uint8_t*>(alias.hostBase) + (physAddr - physBase);
+    };
+    if (const void* host = inBank(g_aliases[0], Memory::kMem1PhysicalBase)) {
+        return host;
+    }
+    return inBank(g_aliases[1], Memory::kMem2PhysicalBase);
+}
+
 GuestRamAlias ResolveAlias(uint32_t guestBase, size_t size) noexcept {
     try {
         if (const void* host = Memory::GetPointer(guestBase, 1)) {
@@ -68,6 +84,7 @@ GuestRamAlias ResolveAlias(uint32_t guestBase, size_t size) noexcept {
 void InstallAuroraHooks() {
     g_aliases[0] = ResolveAlias(Memory::kMem1CachedBase, Memory::kMem1Size);
     g_aliases[1] = ResolveAlias(Memory::kMem2CachedBase, Memory::kMem2Size);
+    AuroraSetPhysicalResolver(&PhysicalToHostHook);
     if (g_aliases[0].hostBase == nullptr || g_aliases[1].hostBase == nullptr) {
         // Without both banks a host pointer cannot be classified, so leaving the
         // hooks uninstalled is the only safe answer: aurora then digests every

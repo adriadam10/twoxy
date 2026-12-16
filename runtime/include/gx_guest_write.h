@@ -126,7 +126,8 @@ inline bool HostRangeToGuest(const void* hostBase, uint64_t hostSize, uint32_t g
     return true;
 }
 
-// Installs the generation/notification hooks into aurora. Called once after
+// Installs the generation/notification hooks and the physical-address resolver
+// (for raw TX_SETIMAGE3 writes in GD lists) into aurora. Called once after
 // aurora_initialize; until then (and if guest RAM cannot be resolved) aurora
 // digests its source bytes on every validation, which is the old behaviour.
 // Defined in gx_guest_write_hooks.cpp.
