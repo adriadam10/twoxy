@@ -47,15 +47,30 @@ void OsHleInternal::CheckRunQueue(const CpuContext* cpu)
         lastCoherentLr = cpu->lr;
     }
 
-    // Starvation: a priority whose run queue stays non-empty for 2 s of game time while another thread runs. The
-    // running thread's guest call chain (back chain from r1, saved LR at frame+4) is logged once per priority.
+    // Starvation: a priority whose run queue stays non-empty while another thread runs, for TWOXY_CHECK_RUNQUEUE
+    // milliseconds of game time (a number; 2000 otherwise). The running thread's guest call chain (back chain from r1,
+    // saved LR at frame+4) is logged when a wait crosses it (ten per priority), and the whole wait when it ends (forty
+    // in all), seen from SelectThread calls only.
+    static const auto threshold = [] {
+        const long ms = std::strtol(std::getenv("TWOXY_CHECK_RUNQUEUE"), nullptr, 10);
+        return std::chrono::milliseconds(ms > 0 ? ms : 2000);
+    }();
     static GameClock::clock::time_point readySince[32];
     static uint32_t sleepsAtReady[32];
     static uint32_t drawsAtReady[32];
-    static uint32_t starvedReported = 0;
+    static uint8_t crossed[32];
+    static bool over[32];
+    static uint32_t endsReported = 0;
     const auto now = GameClock::clock::now();
     for (uint32_t prio = 0; prio < 32; ++prio) {
         if ((bits & (1u << (31u - prio))) == 0) {
+            if (over[prio] && endsReported < 40) {
+                ++endsReported;
+                RT_LOGF(RT_TAG_OS, "runqueue: prio %u waited %lld ms ready\n", prio,
+                        static_cast<long long>(std::chrono::duration_cast<std::chrono::milliseconds>(
+                            now - readySince[prio]).count()));
+            }
+            over[prio] = false;
             readySince[prio] = {};
             continue;
         }
@@ -65,13 +80,17 @@ void OsHleInternal::CheckRunQueue(const CpuContext* cpu)
             drawsAtReady[prio] = OsHleInternal::g_drawDoneCalls.load(std::memory_order_relaxed);
             continue;
         }
-        if (now - readySince[prio] < std::chrono::seconds(2) || (starvedReported & (1u << prio)) != 0) {
+        if (over[prio] || now - readySince[prio] < threshold) {
             continue;
         }
-        starvedReported |= 1u << prio;
-        RT_LOGF(RT_TAG_OS, "runqueue: prio %u ready 2 s without running (head 0x%08X); running 0x%08X, lr 0x%08X, chain:",
-                prio, ::Memory::Read32(kThreadQueueArrayAddr + prio * 8u), ::Memory::Read32(kOSRunningContextAddr),
-                cpu->lr);
+        over[prio] = true;
+        if (crossed[prio] >= 10) {
+            continue;
+        }
+        ++crossed[prio];
+        RT_LOGF(RT_TAG_OS, "runqueue: prio %u ready %lld ms without running (head 0x%08X); running 0x%08X, lr 0x%08X, "
+                "chain:", prio, static_cast<long long>(threshold.count()),
+                ::Memory::Read32(kThreadQueueArrayAddr + prio * 8u), ::Memory::Read32(kOSRunningContextAddr), cpu->lr);
         uint32_t frame = cpu->gpr[1];
         for (int depth = 0; depth < 20 && ::Memory::Contains(frame, 8); ++depth) {
             frame = ::Memory::Read32(frame);
