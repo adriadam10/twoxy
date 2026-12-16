@@ -10,7 +10,11 @@ Reachability, over Garigari's functions (CC0 symbols.txt with sizes):
     thread entry, a callback argument), or it is reached by bl from such a function;
   - "dead": neither (nothing in the DOL calls it or holds its address).
 Indirect calls through registers are not followed, so "boot" is a lower bound and "taken" the rest of what can run.
-Usage: tools/symbols/census.py --smg2 SMG2_SYMBOLS [--dol DOL] [--runtime DIR] [--all]
+Code that is not in the DOL is listed too (kind "module"): the SDK's module loaders (RSO, REL) and the copy of code
+into the exception vectors, whose callers run code the translation never saw; with --disc, the module files the
+disc carries (*.rso, *.rel, *.sel). twoxy 16/12/2026: the first frame came, then the game jumped into
+HomeButtonMenuWrapperRSO.rso, which this census did not list.
+Usage: tools/symbols/census.py --smg2 SMG2_SYMBOLS [--dol DOL] [--runtime DIR] [--disc DIR] [--all]
   Prints one row per function: reach, address, name, kind (gx-stub, mmio), direct callers (up to 4).
   Dead functions are left out unless --all.
 """
@@ -26,6 +30,10 @@ from dol_match import Dol
 
 SIZED = re.compile(r"^(\S+) = \.\w+:0x([0-9A-Fa-f]{8}); // type:function size:0x([0-9A-Fa-f]+)")
 STUB = re.compile(r'GX_FATAL_STUB\(([0-9A-Fa-f]{8}),')
+# The SDK entry points that run code from outside the DOL: RSO and REL module linking, and the copy of the exception
+# handlers to low memory.
+LOADER = re.compile(r"^(RSO(Link\w*|StaticLocateObject|Relocate\w*)|OSLink\w*|__OSInitSystemCall|__OSExceptionInit)$")
+MODULE_FILES = ("*.rso", "*.rel", "*.sel")
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -77,6 +85,7 @@ def main():
     parser.add_argument("--smg2", type=Path, required=True)
     parser.add_argument("--dol", type=Path, default=ROOT / "game/sys/main.dol")
     parser.add_argument("--runtime", type=Path, default=ROOT / "runtime")
+    parser.add_argument("--disc", type=Path, help="the extracted disc (game/), to list its module files")
     parser.add_argument("--all", action="store_true")
     args = parser.parse_args()
 
@@ -99,7 +108,8 @@ def main():
 
     by_address = {f"{a:08X}": name for a, (name, _) in functions.items()}
     mmio = {int(row.split()[0], 16) for row in mmio_without_native(args.dol, by_address, {f"{a:08X}" for a in registered})}
-    targets = {a: "gx-stub" for a in stubs} | {a: "mmio" for a in mmio}
+    loaders = {a for a, (name, _) in functions.items() if LOADER.match(name) and a not in natives}
+    targets = {a: "gx-stub" for a in stubs} | {a: "mmio" for a in mmio} | {a: "module" for a in loaders}
 
     boot = reach([0x80004050], graph, natives)
     taken = reach(address_taken(dol, set(functions)), graph, natives)
@@ -113,6 +123,11 @@ def main():
         shown = ", ".join(n[:40] for n in names[:4]) + (f" +{len(names) - 4}" if len(names) > 4 else "")
         print(f"{level:5} 0x{address:08X} {functions[address][0]:32} {targets[address]:7} {shown}")
     print(f"{len(targets)} functions: " + ", ".join(f"{rows[k]} {k}" for k in ("boot", "taken", "dead")))
+    if args.disc:
+        files = sorted(p for pattern in MODULE_FILES for p in args.disc.rglob(pattern))
+        for path in files:
+            print(f"module file {path.relative_to(args.disc)} ({path.stat().st_size} bytes)")
+        print(f"{len(files)} module files on the disc: code the DOL loads at run time, to translate with it")
 
 
 if __name__ == "__main__":
