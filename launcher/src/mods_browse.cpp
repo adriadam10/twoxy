@@ -1,7 +1,8 @@
-// The Mods page's GameBanana tab: Mario Kart World mods listed and searched on GameBanana, a mod's page (author,
-// license, description, files) and its install. The network is tools/mod/gamebanana.py in the package's Python, one
-// child process at a time whose tab-separated lines a thread of ours reads, as mods.cpp runs import.py. An install
-// downloads the file into <game>/mods/.downloads and hands it to the normal import (mods_pick, mods_import_start).
+// The Mods page's GameBanana tab: Super Mario Galaxy 2 mods listed and searched on GameBanana, a mod's page (author,
+// license, description, files) and its install. Copied from mkw-recomp (runtime/ui/launcher/mods_browse.cpp, MIT,
+// Copyright (c) 2026 Adrià); its settings, paths and install are twoxy's. The network is tools/mod/gamebanana.py, one
+// child process at a time whose tab-separated lines a thread of ours reads, as launcher_import.cpp runs import.py. An
+// install downloads the file into <UserData>/Mods/.downloads and hands it to the normal install (import_start).
 // Nothing is hosted by this project: the mods are their authors', fetched from GameBanana when the player asks. The
 // preview pictures too: a second child process (gamebanana.py images) fetches them into the player's cache as the
 // page shows them, and they are decoded here (stb_image) into textures of the start screen's renderer.
@@ -10,11 +11,19 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "launcher_proc.h"
+#include <fstream>
+#include <string>
+
 #include "imgui.h"
-#include "launcher_setup.h"
-#include "mods.h"
+#include "launcher_cfg.h"
+#include "launcher_import.h"
+#include "launcher_mods.h"
+#include "launcher_proc.h"
+#include "launcher_tool.h"
 #include "mods_browse.h"
+#include "shim/launcher_plat.h"
+#include "shim/launcher_text.h"
+#include "shim/rt_log.h"
 
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_JPEG
@@ -22,11 +31,18 @@
 #define STBI_NO_STDIO
 #include "stb/stb_image.h"
 
-extern "C" {
-#include "cfg.h"
-#include "platform/platform.h"
-#include "ui_text.h"
-void rt_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+// Where gamebanana.py keeps its answers and pictures, and the downloads before their install: dot folders of Mods,
+// which the launcher's scan skips.
+static std::string mods_sub(const char *name) { return RuntimeConfigFile::PathToUtf8(mods_dir() / name); }
+
+// NSFW mods' pictures: "obfuscate" (the default) or "show", in Mods/.gamebanana/mature (mkw-recomp: MKW_GB_MATURE).
+static bool mature_show() {
+    std::ifstream in(mods_dir() / ".gamebanana" / "mature");
+    std::string v;
+    return in >> v && v == "show";
+}
+static void mature_set(bool show) {
+    std::ofstream(mods_dir() / ".gamebanana" / "mature", std::ios::trunc) << (show ? "show" : "obfuscate") << "\n";
 }
 
 enum { JOB_NONE, JOB_LIST, JOB_INFO, JOB_DOWNLOAD };
@@ -93,10 +109,13 @@ static void unescape(char *s) {   // gamebanana.py writes a text's line breaks a
     *w = 0;
 }
 
-// Whether a rated row or page stays blurred (MKW_GB_MATURE): obfuscate blurs every rated mod's pictures,
-// show blurs nothing.
+// Whether a rated row or page stays blurred (mature_show): obfuscate blurs every rated mod's pictures, show blurs
+// nothing.
 static int gb_hidden_row(const char *vis, int rated) {
-    if (!strcmp(cfg_value("MKW_GB_MATURE"), "show")) return 0;
+    static int show = -1;
+    if (show < 0) show = mature_show();
+    if (vis == nullptr) return show = -1;   // (the setting changed: read again)
+    if (show) return 0;
     return rated || (vis && !strcmp(vis, "hide"));
 }
 
@@ -185,17 +204,17 @@ static int SDLCALL reader(void *) {
 }
 
 // gamebanana.py with args after --cache (one job at a time; a new one is refused while one runs)
-static void start(const char *exe_dir, int job, const char *const *rest) {
+static void start(int job, const char *const *rest) {
     if (!G.lock) G.lock = SDL_CreateMutex();
     if (G.running) return;
-    char python[1200], script[1200], cache[PLAT_PATH_MAX];
-    if (!setup_tool(exe_dir, "mod/gamebanana.py", python, script, sizeof python)) {
-        snprintf(G.error, sizeof G.error, "no setup tools");
+    std::string python, script;
+    if (!tool_find("mod/gamebanana.py", python, script)) {
+        snprintf(G.error, sizeof G.error, "Python or tools/mod/gamebanana.py is missing");
         G.finished = -1;
         return;
     }
-    snprintf(cache, sizeof cache, "%s/mods/.gamebanana", cfg_game_dir());
-    const char *args[16] = {python, "-I", script, "--cache", cache};
+    const std::string cache = mods_sub(".gamebanana");
+    const char *args[16] = {python.c_str(), "-I", script.c_str(), "--cache", cache.c_str()};
     int na = 5;
     for (; rest[na - 5] && na < 15; na++) args[na] = rest[na - 5];
     args[na] = nullptr;
@@ -288,7 +307,8 @@ static void pics_redecode(void) {
 }
 
 // Once a frame (UI thread): pictures on disk become textures; the wanted ones go to a new batch.
-static void pic_tick(const char *exe_dir, SDL_Renderer *ren) {    for (int i = 0; i < P.n; i++) {
+static void pic_tick(SDL_Renderer *ren) {
+    for (int i = 0; i < P.n; i++) {
         Pic *p = &P.pics[i];
         if (p->state != 2) continue;
         p->state = 4;
@@ -329,10 +349,10 @@ static void pic_tick(const char *exe_dir, SDL_Renderer *ren) {    for (int i = 0
     int idle = !P.running;
     SDL_UnlockMutex(G.lock);
     if (!idle) return;
-    char python[1200], script[1200], cache[PLAT_PATH_MAX];
-    if (!setup_tool(exe_dir, "mod/gamebanana.py", python, script, sizeof python)) return;
-    snprintf(cache, sizeof cache, "%s/mods/.gamebanana", cfg_game_dir());
-    const char *args[32] = {python, "-I", script, "--cache", cache, "images"};
+    std::string python, script;
+    if (!tool_find("mod/gamebanana.py", python, script)) return;
+    const std::string cache = mods_sub(".gamebanana");
+    const char *args[32] = {python.c_str(), "-I", script.c_str(), "--cache", cache.c_str(), "images"};
     int na = 6;
     SDL_LockMutex(G.lock);
     for (int i = 0; i < P.n && na < 30; i++)
@@ -349,17 +369,17 @@ static void pic_tick(const char *exe_dir, SDL_Renderer *ren) {    for (int i = 0
     SDL_DetachThread(SDL_CreateThread(pic_reader, "mods-pictures", nullptr));
 }
 
-static void list_start(const char *exe_dir) {
+static void list_start() {
     static const char *const kSort[] = {"downloads", "new", "likes"};
     char page[16];
     snprintf(page, sizeof page, "%d", g_page);
     snprintf(g_last_query, sizeof g_last_query, "%s", g_query);
     if (g_query[0]) {
         const char *rest[] = {"search", g_query, "--page", page, nullptr};
-        start(exe_dir, JOB_LIST, rest);
+        start(JOB_LIST, rest);
     } else {
         const char *rest[] = {"browse", "--page", page, "--sort", kSort[g_sort], nullptr};
-        start(exe_dir, JOB_LIST, rest);
+        start(JOB_LIST, rest);
     }
     g_selected = -1;
 }
@@ -445,7 +465,7 @@ static void zoom_draw(void) {
     ImGui::PopStyleColor();
 }
 
-int mods_browse_draw(const char *exe_dir, SDL_Renderer *ren) {
+int mods_browse_draw(SDL_Renderer *ren) {
     if (!G.lock) G.lock = SDL_CreateMutex();
     SDL_LockMutex(G.lock);
     int busy = G.running;
@@ -453,10 +473,10 @@ int mods_browse_draw(const char *exe_dir, SDL_Renderer *ren) {
     // the list once, after a 1-Click link's page has come (its file cleared when its page is shown)
     if (!g_loaded && !g_open_mod && !g_open_file && !busy) {
         int keep = g_selected;   // a 1-Click page stays shown beside the list
-        g_loaded = 1, list_start(exe_dir);
+        g_loaded = 1, list_start();
         g_selected = keep;
     }
-    pic_tick(exe_dir, ren);
+    pic_tick(ren);
     SDL_LockMutex(G.lock);
     int running = G.running, job = G.job, finished = G.finished;
     char error[sizeof G.error], path[sizeof G.dl_path];
@@ -470,27 +490,24 @@ int mods_browse_draw(const char *exe_dir, SDL_Renderer *ren) {
         SDL_LockMutex(G.lock);
         G.dl_path[0] = 0, G.finished = 0;
         SDL_UnlockMutex(G.lock);
-        mods_pick(path, 1);
-        mods_import_start(exe_dir);
+        import_start(path, true);
         return 1;
     }
 
     ImGui::PushTextWrapPos(0);
     ImGui::TextDisabled("%s", menu_text(UI_GB_NOTE));
     ImGui::PopTextWrapPos();
-    {   // NSFW mods (MKW_GB_MATURE): obfuscate blurs every rated mod, show blurs nothing.
-        static const char *const modes[] = {"obfuscate", "show"};
+    {   // NSFW mods (mature_show): obfuscate blurs every rated mod, show blurs nothing.
         static const UiTextId labels[] = {UI_GB_MATURE_OBFUSCATE, UI_GB_MATURE_SHOW};
-        const char *cur = cfg_value("MKW_GB_MATURE");
-        int at = 0;
-        for (int i = 0; i < 2; i++)
-            if (!strcmp(cur, modes[i])) at = i;
+        static int at = -1;
+        if (at < 0) at = mature_show();
         ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x * 0.28f);
         if (ImGui::BeginCombo("##gbmature", menu_text(labels[at]))) {
             for (int i = 0; i < 2; i++)
                 if (ImGui::Selectable(menu_text(labels[i]), at == i) && at != i) {
-                    cfg_set("MKW_GB_MATURE", modes[i]);
-                    cfg_save();
+                    at = i;
+                    mature_set(i == 1);
+                    gb_hidden_row(nullptr, 0);
                     pics_redecode();
                 }
             ImGui::EndCombo();
@@ -514,7 +531,7 @@ int mods_browse_draw(const char *exe_dir, SDL_Renderer *ren) {
             ImGui::EndCombo();
         }
     }
-    if (go && !running) g_page = 1, list_start(exe_dir);
+    if (go && !running) g_page = 1, list_start();
 
     SDL_LockMutex(G.lock);
     int nrows = job == JOB_LIST && running ? 0 : G.nrows, page = G.page, total = G.total;
@@ -529,7 +546,7 @@ int mods_browse_draw(const char *exe_dir, SDL_Renderer *ren) {
         snprintf(id, sizeof id, "%d", wanted);
         SDL_UnlockMutex(G.lock);
         const char *rest[] = {"info", id, nullptr};
-        start(exe_dir, JOB_INFO, rest);
+        start(JOB_INFO, rest);
         SDL_LockMutex(G.lock);
     }
     if (job == JOB_INFO && !running && finished > 0 && G.info.id == wanted && info.id != wanted) {
@@ -568,7 +585,7 @@ int mods_browse_draw(const char *exe_dir, SDL_Renderer *ren) {
                 char id[16];
                 snprintf(id, sizeof id, "%d", rows[i].id);
                 const char *rest[] = {"info", id, nullptr};
-                start(exe_dir, JOB_INFO, rest);
+                start(JOB_INFO, rest);
             }
         }
         ImGui::PopID();
@@ -622,17 +639,13 @@ int mods_browse_draw(const char *exe_dir, SDL_Renderer *ren) {
                 snprintf(ask, sizeof ask, menu_text(UI_GB_CONFIRM), c.name, info.author);
                 ImGui::TextUnformatted(ask);
                 ImGui::Spacing();
-                int may = mods_risk_draw();
-                ImGui::BeginDisabled(!may);
-                bool ok = ImGui::Button(menu_text(UI_MOD_OK));
-                ImGui::EndDisabled();
-                if (ok) {
-                    char mid[16], fid[16], dest[PLAT_PATH_MAX];
+                if (ImGui::Button(menu_text(UI_MOD_OK))) {
+                    char mid[16], fid[16];
                     snprintf(mid, sizeof mid, "%d", info.id);
                     snprintf(fid, sizeof fid, "%d", c.id);
-                    snprintf(dest, sizeof dest, "%s/mods/.downloads", cfg_game_dir());
-                    const char *rest[] = {"download", mid, fid, dest, nullptr};
-                    start(exe_dir, JOB_DOWNLOAD, rest);
+                    const std::string dest = mods_sub(".downloads");
+                    const char *rest[] = {"download", mid, fid, dest.c_str(), nullptr};
+                    start(JOB_DOWNLOAD, rest);
                     ImGui::CloseCurrentPopup();
                 }
                 ImGui::SameLine();
@@ -660,7 +673,7 @@ int mods_browse_draw(const char *exe_dir, SDL_Renderer *ren) {
     } else if (total > 0) {
         int pages = (total + 19) / 20;   // gamebanana.py's PER_PAGE
         ImGui::BeginDisabled(running || page <= 1);
-        if (ImGui::Button("<")) g_page = page - 1, list_start(exe_dir);
+        if (ImGui::Button("<")) g_page = page - 1, list_start();
         ImGui::EndDisabled();
         ImGui::SameLine();
         char p[64];
@@ -668,7 +681,7 @@ int mods_browse_draw(const char *exe_dir, SDL_Renderer *ren) {
         ImGui::TextUnformatted(p);
         ImGui::SameLine();
         ImGui::BeginDisabled(running || page >= pages);
-        if (ImGui::Button(">")) g_page = page + 1, list_start(exe_dir);
+        if (ImGui::Button(">")) g_page = page + 1, list_start();
         ImGui::EndDisabled();
     }
     zoom_draw();

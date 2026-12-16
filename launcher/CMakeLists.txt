@@ -54,6 +54,9 @@ add_executable(twoxy-launcher
     src/launcher_keys.cpp
     src/launcher_mods.cpp
     src/launcher_mods_page.cpp
+    src/launcher_import.cpp
+    src/launcher_tool.cpp
+    src/mods_browse.cpp
     src/launcher_settings.cpp
     src/launcher_renderer.cpp
     src/shim/launcher_plat.cpp

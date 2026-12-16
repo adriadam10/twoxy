@@ -17,6 +17,7 @@
 #include "launcher_brand.h"
 #include "launcher_cfg.h"
 #include "launcher_mods_page.h"
+#include "launcher_tool.h"
 #include "launcher_settings.h"
 #include "launcher_logo.h"
 #include "launcher_proc.h"
@@ -200,6 +201,7 @@ int main(int, char **) {
     ImGui_ImplSDL3_InitForSDLRenderer(L.win, L.ren);
     ImGui_ImplSDLRenderer3_Init(L.ren);
     backdrop_load(L.ren, L.exe_dir);
+    tool_set_exe_dir(L.exe_dir);
     find_game();
     cfg_open(L.game);
     launcher_logo_renderer(L.ren);
@@ -233,7 +235,7 @@ int main(int, char **) {
         if (L.page == Launcher::PAGE_SETTINGS) {
             if (settings_page((float)pw, (float)ph, L.scale, L.head)) L.page = Launcher::PAGE_MAIN;
         } else if (L.page == Launcher::PAGE_MODS) {
-            if (mods_page((float)pw, (float)ph, L.scale, L.head)) L.page = Launcher::PAGE_MAIN;
+            if (mods_page((float)pw, (float)ph, L.scale, L.head, L.win, L.ren)) L.page = Launcher::PAGE_MAIN;
         } else {
             page_main((float)pw, (float)ph);
         }
