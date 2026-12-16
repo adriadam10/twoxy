@@ -24,6 +24,7 @@
 #include "app_icon.h"
 #include "launcher_gpu.h"
 #include "launcher_home.h"
+#include "launcher_lastrun.h"
 #include "launcher_mods_page.h"
 #include "launcher_tool.h"
 #include "launcher_settings.h"
@@ -51,6 +52,7 @@ struct Launcher {
     SDL_Process *running = nullptr;   // the game, while it runs
     char note[256] = "";              // the last game's end, when it was not a normal one
     bool note_log = false;            // ...and it stopped with an error: the home page offers its log
+    std::filesystem::path note_dir;   // ...that run's log folder (launcher_lastrun.h), or empty
     double intro_t0 = 0;              // when the main page was first shown (its intro)
     enum { PAGE_MAIN, PAGE_SETTINGS, PAGE_MODS } page = PAGE_MAIN;
     ImFont *head = nullptr;
@@ -82,6 +84,21 @@ void find_game() {
     rt_log("launcher: game %s", L.game[0] ? L.game : "not found");
 }
 
+// The newest run folder of UserData/Logs (the runtime makes one per run: main.cpp GetDefaultRuntimeLogDirectory), or
+// the Logs folder itself when there is none.
+std::filesystem::path newest_log_dir() {
+    const std::filesystem::path logs = cfg_user_dir() / "Logs";
+    std::filesystem::path newest = logs;
+    std::filesystem::file_time_type when{};
+    std::error_code ec;
+    for (const auto &e : std::filesystem::directory_iterator(logs, ec)) {
+        std::error_code ec2;
+        const auto t = e.last_write_time(ec2);
+        if (e.is_directory(ec2) && !ec2 && t > when) newest = e.path(), when = t;
+    }
+    return newest;
+}
+
 void play() {
     const char *args[] = {L.game, nullptr};
     L.note[0] = 0;
@@ -104,6 +121,8 @@ void watch_game() {
     rt_log("launcher: game ended, code %d", code);
     if (code != 0) snprintf(L.note, sizeof L.note, menu_text(UI_LAUNCH_GAME_ERROR), code);
     L.note_log = code != 0;
+    L.note_dir = newest_log_dir();
+    lastrun_save(code, L.note_dir);   // the note outlives the launcher until the player closes it
     SDL_ShowWindow(L.win);
     SDL_RaiseWindow(L.win);
 }
@@ -152,23 +171,16 @@ void restyle(float scale) {
     L.scale = scale;
 }
 
-// The main page (launcher_home.cpp) and what it asks for: false when Quit was chosen.
-// The newest run folder of UserData/Logs (the runtime makes one per run: main.cpp GetDefaultRuntimeLogDirectory), or
-// the Logs folder itself when there is none.
+// The noted run's log folder, or the newest one when it is gone (Logs keeps four days).
 void open_last_log() {
-    const std::filesystem::path logs = cfg_user_dir() / "Logs";
-    std::filesystem::path newest = logs;
-    std::filesystem::file_time_type when{};
     std::error_code ec;
-    for (const auto &e : std::filesystem::directory_iterator(logs, ec)) {
-        std::error_code ec2;
-        const auto t = e.last_write_time(ec2);
-        if (e.is_directory(ec2) && !ec2 && t > when) newest = e.path(), when = t;
-    }
-    rt_log("launcher: opening %s", RuntimeConfigFile::PathToUtf8(newest).c_str());
-    SDL_OpenURL(("file://" + RuntimeConfigFile::PathToUtf8(newest)).c_str());
+    const std::filesystem::path dir =
+        !L.note_dir.empty() && std::filesystem::is_directory(L.note_dir, ec) ? L.note_dir : newest_log_dir();
+    rt_log("launcher: opening %s", RuntimeConfigFile::PathToUtf8(dir).c_str());
+    SDL_OpenURL(("file://" + RuntimeConfigFile::PathToUtf8(dir)).c_str());
 }
 
+// The main page (launcher_home.cpp) and what it asks for: false when Quit was chosen.
 bool page_main(float w, float h) {
     if (L.intro_t0 <= 0) L.intro_t0 = ImGui::GetTime();
     static const bool intro_shot = getenv("TWOXY_LAUNCHER_SHOT_INTRO") != nullptr;   // (test) a shot mid-intro
@@ -198,6 +210,7 @@ bool page_main(float w, float h) {
     case HOME_MODS: L.page = Launcher::PAGE_MODS; break;
     case HOME_QUIT: return false;
     case HOME_OPEN_LOG: open_last_log(); break;
+    case HOME_DISMISS: lastrun_dismiss(), L.note[0] = 0, L.note_log = false; break;
     case HOME_NONE: break;
     }
     return true;
@@ -240,6 +253,11 @@ int main(int, char **) {
     find_game();
     cfg_open(L.game);
     gpu_start(L.game);
+    if (LastRun r; !L.note[0] && lastrun_load(r)) {   // a game that stopped with an error before this launcher opened
+        snprintf(L.note, sizeof L.note, menu_text(UI_LAUNCH_GAME_ERROR), r.code);
+        L.note_log = true;
+        L.note_dir = r.log;
+    }
     launcher_logo_renderer(L.ren);
     rt_log("launcher: start screen");
     bool quit = false;

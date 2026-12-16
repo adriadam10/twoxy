@@ -48,6 +48,7 @@ typedef enum {
     UI_MOD_OK,
     UI_CANCEL,
     UI_LAUNCH_GAME_ERROR,
+    UI_LAUNCH_LASTRUN_DISMISS,
     UI_ERR_WRITE,
     UI_ERR_DELETE,
     UI_ERR_TOOL,

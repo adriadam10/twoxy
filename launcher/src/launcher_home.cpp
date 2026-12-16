@@ -232,6 +232,8 @@ HomeAction home_page(float w, float h, const HomeView &v) {
             const float tw = std::min(ImGui::CalcTextSize(status).x, w * 0.55f);
             ImGui::SetCursorScreenPos(ImVec2(left + tw + 16 * s, h - 48 * s - lh - 2 * s));
             if (ImGui::SmallButton(menu_text(UI_ADV_OPEN_LOGS))) act = HOME_OPEN_LOG;
+            ImGui::SameLine();
+            if (ImGui::SmallButton(menu_text(UI_LAUNCH_LASTRUN_DISMISS))) act = HOME_DISMISS;
         }
     }
     // the project's GitHub page above the version, as its mark (a brand name: nothing to translate)

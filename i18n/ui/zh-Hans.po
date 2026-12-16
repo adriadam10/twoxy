@@ -143,6 +143,10 @@ msgctxt "UI_CANCEL"
 msgid "Cancel"
 msgstr "取消"
 
+msgctxt "UI_LAUNCH_LASTRUN_DISMISS"
+msgid "Close"
+msgstr "关闭"
+
 msgctxt "UI_LAUNCH_GAME_ERROR"
 msgid "The game closed with an error (code %d): see UserData/Logs."
 msgstr "游戏因错误而关闭（代码 %d）：请查看 UserData/Logs。"

@@ -1,16 +1,20 @@
-// How the last game run ended (ui/launcher/launcher_lastrun.cpp): tools/prepare/lastrun.py reads its log against the
-// known errors the issue bot answers with, so the start screen can say "a known problem, followed in #N" or "fixed in
-// vX" instead of the player opening another issue (14/11/2026: 40-68 issues a day, 15 % known already).
+// How the last game the launcher started ended (launcher_lastrun.cpp), kept in UserData/launcher_lastrun.txt so the
+// main page still says it, with that run's log one click away, after the launcher was closed and opened again.
+// Adapted from mkw-recomp's launcher_lastrun (MIT, same author), which also matches the log against the known errors
+// its issue bot answers; twoxy has no such list yet, so only the end is kept. Only the launcher's own runs: a boot test
+// killed at its time limit (tools/runner/launch.py) is not a player's error. ImGui's thread.
 #pragma once
 
-enum LastRunKind { LASTRUN_NONE, LASTRUN_KNOWN, LASTRUN_FIXED, LASTRUN_CRASH };
+#include <filesystem>
 
-typedef struct {
-    int kind;        // LastRunKind; NONE while it is read, and for a clean or silent end
-    int issue;       // KNOWN, FIXED: the issue that follows it
-    char tag[32];    // FIXED: the release that fixes it, as "v0.1.11"
-} LastRun;
+struct LastRun {
+    int code = 0;                // the game's exit code, never 0 here
+    std::filesystem::path log;   // its run folder in UserData/Logs, or empty
+};
 
-void lastrun_start(const char *exe_dir, const char *game_dir);   // at start; nothing without the package's tools
-LastRun lastrun_state(void);                                      // a copy, any time
-void lastrun_dismiss(void);                                       // the player closed the notice
+// The last run when it ended with an error the player has not closed yet.
+bool lastrun_load(LastRun &r);
+// A run's end: a clean one (code 0) forgets the last error; another one is kept with its log folder.
+void lastrun_save(int code, const std::filesystem::path &log);
+// The player closed the note.
+void lastrun_dismiss();

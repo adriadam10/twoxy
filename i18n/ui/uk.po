@@ -146,6 +146,10 @@ msgctxt "UI_CANCEL"
 msgid "Cancel"
 msgstr "Скасувати"
 
+msgctxt "UI_LAUNCH_LASTRUN_DISMISS"
+msgid "Close"
+msgstr "Закрити"
+
 msgctxt "UI_LAUNCH_GAME_ERROR"
 msgid "The game closed with an error (code %d): see UserData/Logs."
 msgstr "Гра закрилася з помилкою (код %d): див. UserData/Logs."

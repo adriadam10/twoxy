@@ -146,6 +146,10 @@ msgctxt "UI_CANCEL"
 msgid "Cancel"
 msgstr "Annuleren"
 
+msgctxt "UI_LAUNCH_LASTRUN_DISMISS"
+msgid "Close"
+msgstr "Sluiten"
+
 msgctxt "UI_LAUNCH_GAME_ERROR"
 msgid "The game closed with an error (code %d): see UserData/Logs."
 msgstr "Het spel is gesloten met een fout (code %d): zie UserData/Logs."

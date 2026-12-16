@@ -145,6 +145,10 @@ msgctxt "UI_CANCEL"
 msgid "Cancel"
 msgstr "취소"
 
+msgctxt "UI_LAUNCH_LASTRUN_DISMISS"
+msgid "Close"
+msgstr "닫기"
+
 msgctxt "UI_LAUNCH_GAME_ERROR"
 msgid "The game closed with an error (code %d): see UserData/Logs."
 msgstr "게임이 오류로 종료되었습니다(코드 %d): UserData/Logs를 확인하세요."
