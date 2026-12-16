@@ -38,7 +38,7 @@ translator commands.
 | `recomp/translator` | The translator: PowerPC (Broadway) to C++, in C# |
 | `recomp/games` | Per-game manifests (`recomp.yml`) and function maps |
 | `runtime` | The native runtime (C++): memory, OS, GX through Aurora, DVD, NAND, VI, AX audio, Wii Remote |
-| `third_party/aurora` | Aurora (submodule) |
+| `third_party/aurora` | Aurora (submodule: [our fork](https://github.com/adriadam10/aurora-wiicompiled), branch `twoxy`, over patchzyy's) |
 | `tools` | Build and analysis scripts |
 | `docs` | Project docs: [research and sources](docs/project/research.md) |
 

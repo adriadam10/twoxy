@@ -6,7 +6,7 @@ motion tricks, friend codes).
 
 | Folder | What it is |
 |---|---|
-| `src/` | Entry point (`main.cpp`), guest memory (`memory.cpp`, `guest_flat_memory*.cpp`), PowerPC helpers (`ppc_*.cpp`, `fpu_helpers.cpp`), the ABI bridge between translated and host code, audio backend, input, settings overlay |
+| `src/` | Entry point (`main.cpp`), the control FIFO and periodic shots of a boot run (`ctl.cpp`, `TWOXY_CTL`, `TWOXY_SHOT_DIR`), guest memory (`memory.cpp`, `guest_flat_memory*.cpp`), PowerPC helpers (`ppc_*.cpp`, `fpu_helpers.cpp`), the ABI bridge between translated and host code, audio backend, input, settings overlay |
 | `src/hle/` | Host versions of SDK functions (OS and its RSO linker, GX, DVD, NAND, VI, AX, WPAD/KPAD), registered at guest addresses with `REGISTER_NATIVE_FUNCTION` / `PPC_NATIVE_OVERRIDE` |
 | `src/platform/` | OS-specific code (Linux, Windows, macOS) |
 | `src/wiimote/` | Real Wii Remote support over Bluetooth |

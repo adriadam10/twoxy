@@ -11,6 +11,8 @@
 #include <unordered_map>
 #include <vector>
 
+void CtlOnCopyDisp();   // ctl.cpp
+
 namespace {
 // Copy destinations stay GPU-only until an explicit/lazy readback. Track the
 // guest ranges that own those results so a later data-cache flush over a reused
@@ -170,6 +172,7 @@ extern "C" void GX__CopyDisp_8016fc38(uint32_t da, uint32_t c) {
     if (copy == 1 || copy == 60 || copy % 600 == 0) {
         RT_LOGF(RT_TAG_GX, "GXCopyDisp #%u to 0x%08X\n", copy, da);
     }
+    CtlOnCopyDisp();
     EnsureAuroraFrameActive();
     if (GxWorker::ShouldDefer()) {
         // The copy is ordered with draws in Aurora's FIFO; frame end drains it.

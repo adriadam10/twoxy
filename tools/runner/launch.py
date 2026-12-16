@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""A boot run of the translated game: headless, with a wall-clock limit, its control FIFO and a shot every N frames,
+and NAME.json at the end saying how it ended (report.py), so a boot is read in one line instead of its log.
+
+Why: a boot run costs a minute and its log is hundreds of lines; the milestones, the end and the screens it reached
+are what decides the next step (dev projects: herramientas-mkw). Reduced from mkw-recomp's tools/runner/launch.py
+(MIT, same author): no perf, A/B nor input scripts.
+
+Usage (heavy: under job, one run at a time):
+  job run boot13 python3 tools/runner/launch.py boot13 --seconds 60 --why "what is expected and what each side means"
+  python3 tools/runner/ctl.py boot13 shot build/run/boot13/now.png   # while it runs
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import report
+from paths import NATIVE, Run
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("name")
+    ap.add_argument("--seconds", type=float, default=60, help="wall-clock limit (60)")
+    ap.add_argument("--shot-every", type=int, default=600, help="a shot every N frames, 0 for none (600: 10 s at 60)")
+    ap.add_argument("--why", default="", help="what the run is expected to show, written before it starts")
+    ap.add_argument("--binary", default=str(NATIVE / "WiiCompiled"))
+    ap.add_argument("--force", action="store_true", help="replace the files of a previous run with this name")
+    a = ap.parse_args()
+
+    run = Run(a.name)
+    run.dir.mkdir(parents=True, exist_ok=True)
+    if run.log.exists() and not a.force:
+        print(f"launch: {run.log} exists; another name, or --force", file=sys.stderr)
+        return 2
+    for p in (run.log, run.json, run.stopped, run.fifo):
+        p.unlink(missing_ok=True)
+    if run.shots.is_dir():
+        for p in run.shots.glob("*.png"):
+            p.unlink()
+
+    env = dict(os.environ)
+    env["TWOXY_CTL"] = str(run.fifo)
+    if a.shot_every:
+        run.shots.mkdir(exist_ok=True)
+        env["TWOXY_SHOT_DIR"] = str(run.shots)
+        env["TWOXY_SHOT_EVERY"] = str(a.shot_every)
+    started = time.time()
+    meta = {
+        "name": a.name,
+        "why": a.why,
+        "binary": report.binary(Path(a.binary)),
+        "env": {k: v for k, v in sorted(env.items()) if k.startswith("TWOXY_")},
+        "seconds": a.seconds,
+        "started": time.strftime("%F %T", time.localtime(started)),
+        "started_unix": started,
+    }
+    report.write(run, meta, outcome="running")
+    print(f"launch: {a.name} for {a.seconds:g} s, log {run.log}", flush=True)
+
+    with run.log.open("wb") as log:
+        proc = subprocess.Popen([a.binary, "--headless"], cwd=NATIVE, env=env, stdout=log, stderr=subprocess.STDOUT,
+                                stdin=subprocess.DEVNULL, start_new_session=True)
+        timed_out = False
+        try:
+            rc = proc.wait(timeout=a.seconds)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            os.killpg(proc.pid, signal.SIGTERM)
+            try:
+                rc = proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                os.killpg(proc.pid, signal.SIGKILL)
+                rc = proc.wait()
+        except KeyboardInterrupt:
+            os.killpg(proc.pid, signal.SIGTERM)
+            rc = proc.wait()
+    time.sleep(0.5)   # a shot mapped in the last frame still lands
+    sig = -rc if rc < 0 else None
+    doc = report.write(run, meta, rc=rc, signal=sig, timed_out=timed_out, ended=time.time())
+    print("\n".join(report.lines(doc)))
+    return 0 if doc["outcome"] in ("exit", "killed_timeout", "stopped") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,4 +1,4 @@
 [submodule "third_party/aurora"]
 	path = third_party/aurora
-	url = https://github.com/patchzyy/aurora-wiicompiled.git
-	branch = main
+	url = https://github.com/adriadam10/aurora-wiicompiled.git
+	branch = twoxy

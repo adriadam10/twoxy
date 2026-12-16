@@ -777,6 +777,16 @@ void SetRuntimeExitCodeImpl(int code) {
 
 } // namespace
 
+// A requested end of the run (ctl.cpp `exit`): the exit code set and the log flushed, the guest threads left as they
+// are, since a boot run only needs its log and shots.
+void CtlInit();   // ctl.cpp
+
+void RuntimeExitNow(int code) {
+    SetRuntimeExitCodeImpl(code);
+    ShutdownProcessTranscript();
+    std::_Exit(code);
+}
+
 namespace {
 
 void DumpHostStackTrace() {
@@ -1618,6 +1628,7 @@ int RuntimeMain(int argc, char** argv) {
                       << std::endl;
         }
         aurora_set_frame_worker_wait_callback(ServiceGuestTimingDuringAuroraFrameWait);
+        CtlInit();
         Wiimote::Initialize();
         GxGuestWrite::InstallAuroraHooks();
         UpdateMkwDynamicAspectSurface(auroraInfo.windowSize.native_fb_width,
