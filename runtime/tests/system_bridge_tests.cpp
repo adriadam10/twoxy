@@ -61,7 +61,7 @@ extern const uint32_t kGuestMapSymbolCount = 0;
 extern const uint32_t kGuestMapSymbolAddresses[] = {0};
 extern const char* const kGuestMapSymbolNames[] = {""};
 void InitializeDataSections() {
-    for (const uint32_t start : {MKW_GADDR(80244DE0), MKW_GADDR(8088f400)}) {
+    for (const uint32_t start : {MKW_GADDR(80643D20)}) {   // SB4E01's .ctors
         for (uint32_t i = 0; i < 6; ++i) g_words[start + 4 * i] = kCtorBase + 4 * i;
         g_words[start + 24] = 0;
         g_words[start + 28] = 0xffffffff;
@@ -233,14 +233,13 @@ int main() {
         g_currentCpuContext = &caller;
         SystemBridge::Initialize();
         Require(!g_invalidContext, "constructor context or recovery target was not prepared");
-        Require(g_calls.size() == 12, "a constructor failure skipped later constructors");
+        Require(g_calls.size() == 6, "a constructor failure skipped later constructors");
         for (size_t i = 0; i < g_calls.size(); ++i)
             Require(g_calls[i] == kCtorBase + 4 * (i % 6), "constructor ordering changed");
-        Require(g_unwound == 10 && g_caught == 2, "C++ exceptions did not unwind or remain locally catchable");
+        Require(g_unwound == 5 && g_caught == 1, "C++ exceptions did not unwind or remain locally catchable");
         Require(!g_suppressSehReporting && g_sehJumpTarget == nullptr, "constructor recovery state leaked");
         Require(g_currentCpuContext == &caller, "constructor scope did not restore the caller context");
-        Require(log.str().find("Executed 2 main DOL static constructors.") != std::string::npos &&
-                log.str().find("Executed 2 static constructors.") != std::string::npos,
+        Require(log.str().find("Executed 2 main DOL static constructors.") != std::string::npos,
                 "failed constructors were counted as successful");
         g_currentCpuContext = nullptr;
     } catch (const std::exception& error) {

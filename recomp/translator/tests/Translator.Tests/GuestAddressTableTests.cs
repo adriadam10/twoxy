@@ -76,19 +76,6 @@ public sealed class GuestAddressTableTests
             });
     }
 
-    // Every address the runtime registers must have a counterpart, or a regional build cannot place it.
-    [Fact]
-    public void RepositoryMapCoversEveryRuntimeRegistration()
-    {
-        var root = ProjectPathsForTests.FindRepositoryRoot();
-        var sources = Path.Combine(root, "runtime", "src");
-        var table = GuestAddressTable.Load(GuestAddressTable.DefaultPath(sources));
-        var index = RuntimeNativeIndexBuilder.Build(sources);
-        Assert.NotEmpty(index.Registrations);
-        foreach (var region in Enum.GetValues<GuestRegion>())
-            Assert.Equal(index.Registrations.Length, index.ForRegion(table, region).Registrations.Length);
-    }
-
     // Every function both MAPs name uniquely, and every verified data address, must port exactly.
     [Theory]
     [InlineData(GuestRegion.NtscU, "mkwii-ntsc-u")]
@@ -119,12 +106,11 @@ public sealed class GuestAddressTableTests
         }
     }
 
-    // Guest functions the runtime calls directly must be real functions in every region.
+    // Guest functions the runtime calls directly must be real SB4E01 functions (the runtime's addresses are SMG2's).
     [Fact]
-    public void RuntimeGuestCallsAreFunctionEntriesInEveryRegion()
+    public void RuntimeGuestCallsAreSmg2FunctionEntries()
     {
         var root = ProjectPathsForTests.FindRepositoryRoot();
-        var table = GuestAddressTable.Load(GuestAddressTable.DefaultPath(Path.Combine(root, "runtime", "src")));
         var thirdParty = $"{Path.DirectorySeparatorChar}third_party{Path.DirectorySeparatorChar}";
         var calls = Directory.EnumerateFiles(Path.Combine(root, "runtime"), "*.*", SearchOption.AllDirectories)
             .Where(path => (path.EndsWith(".cpp", StringComparison.Ordinal) || path.EndsWith(".h", StringComparison.Ordinal)) &&
@@ -134,20 +120,9 @@ public sealed class GuestAddressTableTests
             .Distinct()
             .ToArray();
         Assert.NotEmpty(calls);
-        var entries = new Dictionary<GuestRegion, HashSet<uint>>
-        {
-            [GuestRegion.Pal] = MapEntries(Path.Combine(root, "recomp", "games", "mkwii", "MAP.txt")),
-            [GuestRegion.NtscU] = MapEntries(Path.Combine(root, "recomp", "games", "mkwii-ntsc-u", "MAP.txt")),
-            [GuestRegion.NtscJ] = MapEntries(Path.Combine(root, "recomp", "games", "mkwii-ntsc-j", "MAP.txt")),
-        };
-        foreach (var pal in calls)
-        {
-            foreach (var (region, starts) in entries)
-            {
-                var address = table.Map(pal, region);
-                Assert.True(starts.Contains(address), $"MKW_GUEST_FUNC/NEXT({pal:X8}) is not a {region} function entry (0x{address:X8})");
-            }
-        }
+        var starts = MapEntries(Path.Combine(root, "recomp", "games", "smg2", "MAP.txt"));
+        var missing = calls.Where(address => !starts.Contains(address)).Select(static address => $"{address:X8}").ToArray();
+        Assert.True(missing.Length == 0, $"MKW_GUEST_FUNC/NEXT not at an SB4E01 function entry: {string.Join(' ', missing)}");
     }
 
     private static HashSet<uint> MapEntries(string mapPath) =>

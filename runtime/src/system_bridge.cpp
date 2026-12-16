@@ -561,6 +561,7 @@ void SystemBridge::Initialize() {
             g_sehJumpTarget = nullptr;
         }
     }
+    g_suppressSehReporting = false;
     RT_LOG(RT_TAG_RUNTIME) << "Executed " << dolCount << " main DOL static constructors." << std::endl;
 }
 

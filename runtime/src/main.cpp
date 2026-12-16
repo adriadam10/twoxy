@@ -59,7 +59,6 @@
 
 #include "abi_bridge.h"
 #include "audio_backend.h"
-#include "boot_race.h"
 #include "guest_abi/guest_region.h"
 #include "guest_flat_memory.h"
 #include "gx_guest_write.h"
@@ -1510,9 +1509,9 @@ int RuntimeMain(int argc, char** argv) {
 
     try {
         for (int i = 1; i < argc; ++i) {
-            if (std::string_view(argv[i]) != "--headless" && !BootRace::ParseArgument(argv[i])) {
+            if (std::string_view(argv[i]) != "--headless") {
                 throw std::invalid_argument(std::string("Unknown command-line option '") + argv[i] +
-                                            "'; the game runtime only accepts --race[=<course id>], --race-cpu and --headless, use Config.toml through the installed host.");
+                                            "'; the game runtime only accepts --headless, use Config.toml through the installed host.");
             }
         }
         if (g_headless) {
@@ -1639,9 +1638,6 @@ int RuntimeMain(int argc, char** argv) {
         if (!g_headless) {
             SteamInputLayout::Initialize(RuntimeConfigFile::SteamInputOverrideEnabled(),
                                          RuntimeConfigFile::SteamInputAppId());
-        }
-        if (BootRace::Requested()) {
-            aurora_set_skip_unready_pipelines(false);
         }
         RT_LOG(RT_TAG_CONFIG) << "video.widescreen=" << (configWidescreen ? "true" : "false")
                   << " force_aspect=" << (forceAspect ? "true" : "false")

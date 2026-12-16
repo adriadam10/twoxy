@@ -2,7 +2,7 @@
 
 The native runtime (C++) that the translated game links against: it stands in for the Wii. Inherited from
 Wiicompiled; the Mario Kart Wii parts are being removed (`hle/` overrides keyed to its addresses, Retro Rewind,
-motion tricks, friend codes).
+motion tricks).
 
 | Folder | What it is |
 |---|---|

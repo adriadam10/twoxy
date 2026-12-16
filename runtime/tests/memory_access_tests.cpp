@@ -1,5 +1,6 @@
 #include "memory.h"
 #include "guest_flat_memory.h"
+#include "hle/dsp_regs.h"
 #include "hle/hollywood_gpio.h"
 #include "isa/ppc_isa_float.h"
 #include "isa/ppc_isa_fpenv.h"
@@ -30,6 +31,8 @@ void SystemBridge::DumpCpuState(const CpuContext*) {}
 void ShowRuntimeFatalPopup(std::string_view, std::string_view) noexcept { std::abort(); }
 bool HollywoodGpio_Read32(uint32_t, uint32_t&) { return false; }
 bool HollywoodGpio_Write32(uint32_t, uint32_t) { return false; }
+bool DspRegs_Read16(uint32_t, uint16_t&) { return false; }
+bool DspRegs_Write16(uint32_t, uint16_t) { return false; }
 static std::vector<uint32_t>* fifoFloats;
 extern "C" void GX_HLE_FIFO_WriteFloat(float value) {
     if (!fifoFloats) std::abort();

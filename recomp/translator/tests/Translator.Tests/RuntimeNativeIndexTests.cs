@@ -161,20 +161,16 @@ public sealed class RuntimeNativeIndexTests
         var sources = Path.Combine(ProjectPathsForTests.FindRepositoryRoot(), "runtime", "src");
         var built = RuntimeNativeIndexBuilder.Build(sources);
         Assert.NotEmpty(built.Registrations);
-        Assert.Contains(built.Registrations, static entry => entry.ModOverlay == NativeModOverlay.Wrapper);
         Assert.Contains(built.Registrations, static entry => entry.ModOverlay == NativeModOverlay.Replacement);
         Assert.NotEmpty(built.VoidStubAbis);
         Assert.NotEmpty(built.Effects);
 
         var refined = built.WithKnownPureTypedCalls(sources);
-        var table = GuestAddressTable.Load(GuestAddressTable.DefaultPath(sources));
-        foreach (var region in new[] { GuestRegion.Pal, GuestRegion.NtscU, GuestRegion.NtscJ })
-        {
-            var contracts = refined.ForRegion(table, region).ToGuestEffectSet().Contracts;
-            Assert.True(contracts[table.Map(0x8017315C, region)].IsCallbackFreeLeaf);
-            Assert.True(contracts[table.Map(0x801A65D4, region)].IsCallbackFreeLeaf);
-            Assert.False(contracts[table.Map(0x80172F64, region)].IsCallbackFreeLeaf);
-        }
+        // SB4E01: GXLoadPosMtxImm and OSRestoreInterrupts are leaves; GXCallDisplayList can call back.
+        var contracts = refined.ToGuestEffectSet().Contracts;
+        Assert.True(contracts[0x805D05B0].IsCallbackFreeLeaf);
+        Assert.True(contracts[0x805B9A10].IsCallbackFreeLeaf);
+        Assert.False(contracts[0x805D0250].IsCallbackFreeLeaf);
 
         var path = Path.Combine(Path.GetTempPath(), $"mkw-native-index-{Guid.NewGuid():N}.json");
         try
@@ -199,7 +195,7 @@ public sealed class RuntimeNativeIndexTests
         var wrappers = RuntimeNativeIndexBuilder.Build(sources).Registrations
             .Where(static entry => entry.ModOverlay == NativeModOverlay.Wrapper)
             .ToArray();
-        Assert.NotEmpty(wrappers);
+        // None today (the MKWii wrappers went with its hooks); the rule holds for any added later.
         foreach (var wrapper in wrappers)
         {
             var source = File.ReadAllText(Path.Combine(sources, wrapper.SourceFile));

@@ -39,7 +39,7 @@ void Check(bool condition, const char* expression, int line)
 std::unordered_set<void*> g_liveStacks;
 size_t g_created = 0;
 size_t g_destroyed = 0;
-std::array<uint8_t, 4 * 1024 * 1024> g_memory{};
+std::array<uint8_t, 8 * 1024 * 1024> g_memory{};
 CpuContext g_cpu{};
 std::unordered_map<uint32_t, TranslatedFunctionInfo> g_entries;
 int g_unlockCalls = 0;
@@ -87,7 +87,7 @@ void SeedThread(uint32_t thread, uint32_t priority, uint32_t srr1 = 0x9032)
     Memory::Write32(thread + 4, 0x80100000 - thread % 0x10000);
     Memory::Write32(thread + 8, 0x8038efa0);
     Memory::Write32(thread + 0x34, 0x8038cc00);
-    Memory::Write32(thread + 0x84, 0x801aa0f0);
+    Memory::Write32(thread + 0x84, 0x805bd060);
     Memory::Write32(thread + 0x19c, srr1);
     Memory::Write32(thread + kThreadPriorityOffset, priority);
     Memory::Write32(thread + kThreadBasePriorityOffset, priority);
@@ -151,7 +151,7 @@ struct Fixture {
         g_cpu.gpr[29] = 0x29292929;
         g_cpu.gpr[31] = 0x31313131;
         g_entries.clear();
-        Register(0x801a8088, UnlockAll);
+        Register(0x805baf00, UnlockAll);
         g_unlockCalls = 0;
         g_stage = 0;
         g_currentCpuContext = &g_cpu;
@@ -616,39 +616,6 @@ void TestActiveReuse(bool returnFromEntry)
     CHECK(g_liveStacks.empty());
 }
 
-void DeferredEntry(CpuContext* cpu)
-{
-    CHECK(cpu == &GetPersistentCpuContext());
-    CHECK(TryGetCpuContext() == cpu);
-    CHECK(cpu->gpr[3] == kObject);
-    CHECK(OS_HLE_InterruptsEnabled());
-    g_stage = 1;
-    cpu->gpr[3] = kExitValue;
-}
-
-void TestDirectSchedulerYield()
-{
-    Fixture fixture;
-    Register(0x8024373c, DeferredEntry);
-    Create(kWorker, 0x8024373c, kObject, 3);
-    OS__DisableInterrupts_801a65ac();
-    Switch(kWorker, &g_cpu);
-    CHECK(g_stage == 0);
-    CHECK(TryGetCpuContext() == &g_cpu);
-    CHECK(g_cpu.gpr[29] == 0x29292929);
-    CHECK(!OS_HLE_InterruptsEnabled());
-    CHECK((Memory::Read16(kWorker + 0x1a2) & 2) != 0);
-    Memory::Write32(kObject, kVtable);
-    Memory::Write32(kVtable + 0xc, kEntry);
-    SetIdentity(kMain);
-    Enqueue(kMain);
-    Switch(kWorker, &g_cpu);
-    CHECK(g_stage == 1);
-    CHECK(!OS_HLE_InterruptsEnabled());
-    CHECK(TryGetCpuContext() == &g_cpu);
-    CHECK(g_liveStacks.empty());
-}
-
 void DisabledSchedulerEntry(CpuContext* cpu)
 {
     Memory::Write32(kSchedulerIdleFlagAddr, 1);
@@ -819,7 +786,7 @@ extern "C" void OSSleepThread_HLE_801aa9b8(CpuContext*) { std::abort(); }
 namespace GuestFunctions {
 Entry BaseTranslation(uint32_t address)
 {
-    CHECK(address == 0x801a1ed8);
+    CHECK(address == 0x805b5af0);
     return +[](CpuContext* cpu) { cpu->gpr[3] = 0; };
 }
 } // namespace GuestFunctions
@@ -828,6 +795,8 @@ void VI_HLE_PollRetrace(CpuContext*) {}
 void VI_HLE_WaitForNextRetracePoll() { std::abort(); }
 bool VI_HLE_IsAdvancingRetrace() { return false; }
 void Audio_HLE_Poll(CpuContext*) {}
+void Audio_HLE_PollAtYield() {}
+void DspRegs_DeliverInterruptsAtSwitch() {}
 
 int main()
 {
@@ -844,7 +813,6 @@ int main()
     TestYieldingNandCallback();
     TestActiveReuse(false);
     TestActiveReuse(true);
-    TestDirectSchedulerYield();
     TestDisabledSchedulerFallback(false);
     TestDisabledSchedulerFallback(true);
     TestNullAmbientAndSameFiber();
