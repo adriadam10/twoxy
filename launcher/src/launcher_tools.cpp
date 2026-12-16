@@ -4,10 +4,10 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "ui/launcher/launcher_browse.h"
-#include "ui/launcher/launcher_proc.h"
-#include "ui/launcher/launcher_setup.h"
-#include "ui/launcher/launcher_tools.h"
+#include "launcher_browse.h"
+#include "launcher_proc.h"
+#include "launcher_setup.h"
+#include "launcher_tools.h"
 
 extern "C" {
 #include "ui_text.h"

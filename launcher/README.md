@@ -8,8 +8,13 @@ Copied from [mkw-recomp](https://github.com/adriadam10/mkw-recomp)'s `runtime/ui
 and upscaler libraries) goes, and Wii's comes in (a disc checked by its `main.dol`, Riivolution mods for
 `runtime/src/hle/storage/riivolution.cpp`).
 
-Status: copied as it was, not built yet; it is adapted file by file.
+Status: builds (`tools/build/launcher.sh`) with its window and an empty main page whose Play does nothing yet; the
+rest of `src/` is the copy as it was, added to `CMakeLists.txt` file by file as it is adapted. Test hook:
+`TWOXY_LAUNCHER_SHOT=<frame>` saves that frame to `TWOXY_LAUNCHER_SHOT_OUT` and quits.
 
-| Folder | What it is |
+| Path | What it is |
 |---|---|
-| `src/` | The launcher's sources: window and pages (`launcher*.cpp`), game files (`launcher_setup`, `launcher_finddumps`), mods (`mods*`, `mod_page`), updates (`launcher_update`) |
+| `CMakeLists.txt` | The program: SDL3 from the system, Dear ImGui fetched (Aurora's tag), the sources built so far |
+| `src/` | The launcher's sources: entry point and main page (`main.cpp`), window and look (`launcher_renderer`, `launcher_look`, `launcher_backdrop`, `launcher_logo`, `launcher_brand`, `menu_look`), and, not built yet, the pages (`launcher.cpp`), game files (`launcher_setup`, `launcher_finddumps`), mods (`mods*`, `mod_page`) and updates (`launcher_update`) |
+| `src/shim/` | What the copied sources asked of mkw-recomp's runtime, written small for this program: `rt_log`, `launcher_plat` (files, the program's folder), `launcher_text` (the English strings) |
+| `third_party/` | nanosvg, stb_image and the Roboto font (`third_party/README.md`) |

@@ -1,0 +1,11 @@
+// launcher_text.h: the English table.
+#include "shim/launcher_text.h"
+
+static const char *const kEnglish[UI_TEXT_COUNT] = {
+    /* UI_LAUNCH_PLAY */ "Play",
+    /* UI_LAUNCH_TITLE */ "Super Mario Galaxy 2",
+};
+
+const char *menu_text(UiTextId id) { return id >= 0 && id < UI_TEXT_COUNT ? kEnglish[id] : "?"; }
+
+const char *menu_lang(void) { return "en"; }

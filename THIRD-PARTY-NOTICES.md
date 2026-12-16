@@ -73,8 +73,16 @@ Source: <https://github.com/dolphin-emu/dolphin>
 
 ### mkw-recomp - MIT
 
-`launcher/src/` (from its `runtime/ui/launcher/`), `tools/runner/` and `tools/imagen/` start from
-[mkw-recomp](https://github.com/adriadam10/mkw-recomp), Copyright (c) 2026 Adrià, MIT License.
+`launcher/src/` (from its `runtime/ui/launcher/` and `runtime/ui/menu/menu_look`), `tools/runner/` and
+`tools/imagen/` start from [mkw-recomp](https://github.com/adriadam10/mkw-recomp), Copyright (c) 2026 Adrià, MIT License.
+
+### Launcher libraries - zlib, MIT or public domain, Apache-2.0
+
+Vendored in `launcher/third_party/` (its `README.md`), unchanged, from mkw-recomp's copies:
+[nanosvg](https://github.com/memononen/nanosvg) @ 239e102e (zlib, Copyright (c) 2013-14 Mikko Mononen),
+[stb_image](https://github.com/nothings/stb) v2.30 (MIT or public domain, Copyright (c) 2017 Sean Barrett), and the
+Roboto Medium font (Apache-2.0, `launcher/third_party/fonts/LICENSE-Roboto.txt`). Dear ImGui (MIT) is fetched at
+build time, the tag Aurora pins.
 
 ### pugixml - MIT
 

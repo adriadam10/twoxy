@@ -19,10 +19,10 @@
 #include <unistd.h>
 #endif
 
-#include "ui/launcher/launcher_players.h"
-#include "ui/launcher/launcher_proc.h"
-#include "ui/launcher/launcher_update.h"
-#include "ui/launcher/launcher_setup.h"
+#include "launcher_players.h"
+#include "launcher_proc.h"
+#include "launcher_update.h"
+#include "launcher_setup.h"
 
 extern "C" {
 #include "cfg.h"

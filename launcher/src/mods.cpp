@@ -9,10 +9,10 @@
 #include <sys/stat.h>
 #endif
 
-#include "ui/launcher/launcher_proc.h"
+#include "launcher_proc.h"
 #include "imgui.h"
-#include "ui/launcher/launcher_setup.h"
-#include "ui/launcher/mods.h"
+#include "launcher_setup.h"
+#include "mods.h"
 #include "ui/menu/menu_look.h"
 
 extern "C" {

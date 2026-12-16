@@ -1,7 +1,7 @@
 // The start screen's logo and motion (launcher_logo.h), split from launcher.cpp, which keeps the pages.
 #include <math.h>
 
-#include "ui/launcher/launcher_logo.h"
+#include "launcher_logo.h"
 
 // The same shapes as the .svg: a chequered flag on a pole, on a blue rounded square; each check a quad strip whose edges
 // follow the wave.

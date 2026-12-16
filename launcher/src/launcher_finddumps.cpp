@@ -4,9 +4,9 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "ui/launcher/launcher_proc.h"
-#include "ui/launcher/launcher_finddumps.h"
-#include "ui/launcher/launcher_setup.h"
+#include "launcher_proc.h"
+#include "launcher_finddumps.h"
+#include "launcher_setup.h"
 
 extern "C" {
 void rt_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));

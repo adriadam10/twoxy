@@ -8,9 +8,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "ui/launcher/launcher_proc.h"
-#include "ui/launcher/libs_fetch.h"
-#include "ui/launcher/launcher_setup.h"
+#include "launcher_proc.h"
+#include "libs_fetch.h"
+#include "launcher_setup.h"
 
 extern "C" {
 #include "cfg.h"

@@ -10,17 +10,17 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "ui/launcher/launcher_proc.h"
+#include "launcher_proc.h"
 #include "imgui.h"
-#include "ui/launcher/launcher_setup.h"
-#include "ui/launcher/mods.h"
-#include "ui/launcher/mods_browse.h"
+#include "launcher_setup.h"
+#include "mods.h"
+#include "mods_browse.h"
 
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_JPEG
 #define STBI_ONLY_PNG
 #define STBI_NO_STDIO
-#include "../../third_party/stb/stb_image.h"
+#include "stb/stb_image.h"
 
 extern "C" {
 #include "cfg.h"

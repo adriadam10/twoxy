@@ -6,9 +6,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "ui/launcher/launcher_proc.h"
-#include "ui/launcher/launcher_lastrun.h"
-#include "ui/launcher/launcher_setup.h"
+#include "launcher_proc.h"
+#include "launcher_lastrun.h"
+#include "launcher_setup.h"
 
 extern "C" {
 void rt_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));

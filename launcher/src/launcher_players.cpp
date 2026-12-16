@@ -2,16 +2,16 @@
 // and the name the main page's profile row shows. Discussion #288 asked for a name other than "Local"; a player is a
 // console user here, with its own save (core/base/players.h).
 //
-// Test hooks (with MKW_LAUNCHER_SHOT=<frame>:players): MKW_LAUNCHER_PLAYER_NEW=<name> makes that player once, as the
-// New profile button does; MKW_LAUNCHER_PLAYER_PICK=<id> picks it once, as its Play as button does.
+// Test hooks (with TWOXY_LAUNCHER_SHOT=<frame>:players): TWOXY_LAUNCHER_PLAYER_NEW=<name> makes that player once, as the
+// New profile button does; TWOXY_LAUNCHER_PLAYER_PICK=<id> picks it once, as its Play as button does.
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "imgui.h"
-#include "ui/launcher/launcher_look.h"
-#include "ui/launcher/launcher_players.h"
+#include "launcher_look.h"
+#include "launcher_players.h"
 
 extern "C" {
 #include "cfg.h"
@@ -137,11 +137,11 @@ void launcher_players_page(float scale, float bottom) {
     if (!tested) {
         tested = 1;
         char id[sizeof(Player::id)];
-        if (const char *t = getenv("MKW_LAUNCHER_PLAYER_NEW"); t && player_create(P.base, t, id, sizeof id)) {
+        if (const char *t = getenv("TWOXY_LAUNCHER_PLAYER_NEW"); t && player_create(P.base, t, id, sizeof id)) {
             pick(id);
             refresh();
         }
-        if (const char *t = getenv("MKW_LAUNCHER_PLAYER_PICK")) pick(t);
+        if (const char *t = getenv("TWOXY_LAUNCHER_PLAYER_PICK")) pick(t);
     }
     ImGui::BeginChild("##players_body", ImVec2(0, -bottom), ImGuiChildFlags_NavFlattened);
     ImGui::PushTextWrapPos(0);

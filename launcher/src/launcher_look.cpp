@@ -1,6 +1,5 @@
-// The start screen's look (launcher_look.h): its ImGui style and the colours of the settings rows on its Settings page.
-// Only the start screen uses it; the in-game menu keeps menu_look_style and the rows' own colours.
-#include "ui/launcher/launcher_look.h"
+// The start screen's look (launcher_look.h): its ImGui style. Only the start screen uses it.
+#include "launcher_look.h"
 
 // Every colour ImGui draws by itself is set here, the scrollbar, the text selection and the progress bar too: a default
 // left in one corner reads as unfinished.
@@ -49,28 +48,3 @@ void launcher_look_style(ImGuiStyle &s) {
     c[ImGuiCol_Separator] = rgb(LOOK_LINE);
     c[ImGuiCol_ModalWindowDimBg] = ImVec4(0, 0, 0, 0.60f);
 }
-
-// The selection is a white border: the blue stays for the one main action and for progress.
-const OptLook launcher_look_rows = {
-    /* select */ LOOK_FOCUS,
-    /* select_off */ IM_COL32(255, 255, 255, 110),
-    /* divider */ LOOK_LINE,
-    /* dim */ LOOK_DIM,
-    /* off */ LOOK_OFF,
-    /* arrow */ LOOK_DIM,
-    /* label */ LOOK_TEXT,
-    /* value */ LOOK_TEXT,
-    /* value_default */ LOOK_HEADING,
-    /* note */ LOOK_WARN,
-    /* note_off */ LOOK_WARN,
-    /* fill */ LOOK_ROW,
-    /* fill_hot */ LOOK_ROW_HOT,
-    /* border */ IM_COL32(255, 255, 255, 24),
-    /* border_off */ IM_COL32(255, 255, 255, 10),
-    /* cell_off */ IM_COL32(255, 255, 255, 10),
-    /* group */ LOOK_HEADING,
-    /* warn */ LOOK_WARN,
-    /* radius */ 3,
-    /* quiet */ true,
-    /* changed */ LOOK_ACCENT_HOT,
-};

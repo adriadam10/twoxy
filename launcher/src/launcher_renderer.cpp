@@ -1,8 +1,8 @@
-#include "ui/launcher/launcher_renderer.h"
+#include "launcher_renderer.h"
 
 #include <SDL3/SDL_hints.h>
 
-extern "C" void rt_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+#include "shim/rt_log.h"
 
 SDL_Renderer *launcher_create_renderer(SDL_Window *win) {
     const char *requested = SDL_GetHint(SDL_HINT_RENDER_DRIVER);

@@ -11,29 +11,29 @@
 // and the page set follow SavageWindRecomp's runtime/ui/launcher.mm (https://github.com/Revivedx/SavageWindRecomp @
 // 5173d27, MIT, Copyright (c) 2026 Revivedx and the Savage Wind Recomp contributors).
 //
-// Test hooks: MKW_LAUNCHER_SHOT=<frame>[:<page>[:<tab>[:<scroll 0..1>]]] saves that frame as MKW_LAUNCHER_SHOT_OUT (default
+// Test hooks: TWOXY_LAUNCHER_SHOT=<frame>[:<page>[:<tab>[:<scroll 0..1>]]] saves that frame as TWOXY_LAUNCHER_SHOT_OUT (default
 // launcher.png) and quits; page main, settings (tab 0..6), files, mods, players or tools. The user's input is ignored while it
 // runs.
-// MKW_LAUNCHER_SETUP=<folder>[:link] starts the setup from that folder at once, on the game files page.
-// MKW_LAUNCHER_MODS_PICK=<zip|folder> picks it on the Mods page, as its dialogs do; MKW_LAUNCHER_MODS_TOGGLE=<mod>
-// toggles that mod once, as its checkbox does; MKW_LAUNCHER_MODS_PICKWINNER=<archive> cycles the first conflict of
-// that archive once, as its winner button does; MKW_LAUNCHER_MODS_DELETE=<mod> deletes it once, as its confirmed
-// modal does; MKW_LAUNCHER_MODS_CONFLICT_OK=1 presses the picker's OK, MKW_LAUNCHER_MODS_MODAL=1 opens it;
-// MKW_LAUNCHER_MODS_IMPORT=1 runs the import of the picked zip or folder; MKW_LAUNCHER_NO_MERGE=1
+// TWOXY_LAUNCHER_SETUP=<folder>[:link] starts the setup from that folder at once, on the game files page.
+// TWOXY_LAUNCHER_MODS_PICK=<zip|folder> picks it on the Mods page, as its dialogs do; TWOXY_LAUNCHER_MODS_TOGGLE=<mod>
+// toggles that mod once, as its checkbox does; TWOXY_LAUNCHER_MODS_PICKWINNER=<archive> cycles the first conflict of
+// that archive once, as its winner button does; TWOXY_LAUNCHER_MODS_DELETE=<mod> deletes it once, as its confirmed
+// modal does; TWOXY_LAUNCHER_MODS_CONFLICT_OK=1 presses the picker's OK, TWOXY_LAUNCHER_MODS_MODAL=1 opens it;
+// TWOXY_LAUNCHER_MODS_IMPORT=1 runs the import of the picked zip or folder; TWOXY_LAUNCHER_NO_MERGE=1
 // skips the page-entry merge (pre-merged shots).
-// MKW_LAUNCHER_SHOT_EVERY=<frames> saves <shot out>-<frame>.png every that many frames while the input still works: a
+// TWOXY_LAUNCHER_SHOT_EVERY=<frames> saves <shot out>-<frame>.png every that many frames while the input still works: a
 // run driven by a virtual pad (tools/run/vpad.py) inside gamescope, where nobody watches the window.
-// MKW_LAUNCHER_BROWSE=folder|file[:<dir>] opens the start screen's own browser (launcher_browse.h) for step 1 at once,
+// TWOXY_LAUNCHER_BROWSE=folder|file[:<dir>] opens the start screen's own browser (launcher_browse.h) for step 1 at once,
 // as its buttons do; what it picks becomes the copy.
-// MKW_LAUNCHER_SHORTCUT=1 makes the desktop shortcut at start, as its button does. MKW_LAUNCHER_PLAY=1 presses Play once
+// TWOXY_LAUNCHER_SHORTCUT=1 makes the desktop shortcut at start, as its button does. TWOXY_LAUNCHER_PLAY=1 presses Play once
 // the game files are there (with MKW_GPU=x the game's process then stops at once: the save copy before mods, alone).
-// MKW_LAUNCHER_EXIT_AFTER_SETUP=1 quits when that setup ends, after saving the page as <shot out>-end.png (its result
-// is in the log); MKW_LAUNCHER_SHOT then takes its shot without quitting. During a shot the update check runs only
-// with MKW_UPDATE_AS (tools/prepare/update.py: compare as that version). MKW_LAUNCHER_UPDATE=1 takes the update offered
-// at once, as its button does, and MKW_LAUNCHER_RESTART=1 its Restart with it once it is set up beside;
-// MKW_LAUNCHER_BACKUP=1 and MKW_LAUNCHER_UNDO=1 press the Tools page's Back up and Undo
-// update once (Undo confirmed too; MKW_LAUNCHER_UNDO=ask leaves its dialog open, for a shot). The last run's notice (launcher_lastrun.h) is read during a shot only with
-// MKW_LAUNCHER_LASTRUN=1.
+// TWOXY_LAUNCHER_EXIT_AFTER_SETUP=1 quits when that setup ends, after saving the page as <shot out>-end.png (its result
+// is in the log); TWOXY_LAUNCHER_SHOT then takes its shot without quitting. During a shot the update check runs only
+// with MKW_UPDATE_AS (tools/prepare/update.py: compare as that version). TWOXY_LAUNCHER_UPDATE=1 takes the update offered
+// at once, as its button does, and TWOXY_LAUNCHER_RESTART=1 its Restart with it once it is set up beside;
+// TWOXY_LAUNCHER_BACKUP=1 and TWOXY_LAUNCHER_UNDO=1 press the Tools page's Back up and Undo
+// update once (Undo confirmed too; TWOXY_LAUNCHER_UNDO=ask leaves its dialog open, for a shot). The last run's notice (launcher_lastrun.h) is read during a shot only with
+// TWOXY_LAUNCHER_LASTRUN=1.
 #include <SDL3/SDL.h>
 #include <ctype.h>
 #include <math.h>
@@ -46,22 +46,22 @@
 #include "imgui.h"
 #include "ui/menu/id_check.h"
 #include "imgui_internal.h"   // RenderTextEllipsis
-#include "ui/launcher/launcher.h"
-#include "ui/launcher/launcher_backdrop.h"
-#include "ui/launcher/launcher_brand.h"
-#include "ui/launcher/launcher_logo.h"
-#include "ui/launcher/launcher_look.h"
-#include "ui/launcher/launcher_players.h"
-#include "ui/launcher/launcher_renderer.h"
-#include "ui/launcher/launcher_setup.h"
-#include "ui/launcher/launcher_tools.h"
-#include "ui/launcher/launcher_browse.h"
-#include "ui/launcher/launcher_finddumps.h"
-#include "ui/launcher/launcher_lastrun.h"
-#include "ui/launcher/launcher_update.h"
-#include "ui/launcher/mods.h"
-#include "ui/launcher/mods_browse.h"
-#include "ui/launcher/mod_page.h"
+#include "launcher.h"
+#include "launcher_backdrop.h"
+#include "launcher_brand.h"
+#include "launcher_logo.h"
+#include "launcher_look.h"
+#include "launcher_players.h"
+#include "launcher_renderer.h"
+#include "launcher_setup.h"
+#include "launcher_tools.h"
+#include "launcher_browse.h"
+#include "launcher_finddumps.h"
+#include "launcher_lastrun.h"
+#include "launcher_update.h"
+#include "mods.h"
+#include "mods_browse.h"
+#include "mod_page.h"
 #include "ui/menu/menu_look.h"
 #include "ui/menu/option_rows.h"
 #include "ui/menu/settings_tabs.h"
@@ -291,7 +291,7 @@ static bool gpu_bad(void) {
 }
 
 static void parse_test(void) {
-    const char *e = getenv("MKW_LAUNCHER_SHOT");
+    const char *e = getenv("TWOXY_LAUNCHER_SHOT");
     if (!e || !*e) return;
     L.shot_at = atol(e);
     const char *p = strchr(e, ':');
@@ -579,7 +579,7 @@ static void update_card(float w) {
         snprintf(text, sizeof text, menu_text(UI_LAUNCH_UPDATE_DETAIL), rt_port_version,
                  (int)((u.bytes + (1 << 19)) >> 20));
         ImGui::TextColored(col4(LOOK_HEADING), "%s", text);
-        if (ImGui::Button(menu_text(UI_LAUNCH_UPDATE_NOW)) || getenv("MKW_LAUNCHER_UPDATE")) update_fetch_start(L.exe_dir);
+        if (ImGui::Button(menu_text(UI_LAUNCH_UPDATE_NOW)) || getenv("TWOXY_LAUNCHER_UPDATE")) update_fetch_start(L.exe_dir);
         ImGui::SameLine();
         if (ImGui::Button(menu_text(UI_LAUNCH_WHATS_NEW))) {
             snprintf(text, sizeof text, "https://github.com/%s/releases/tag/%s", repo(), u.tag);
@@ -597,7 +597,7 @@ static void update_card(float w) {
             snprintf(text, sizeof text, menu_text(UI_LAUNCH_UPDATE_PREPARE_FAILED), u.error);
             ImGui::TextColored(col4(LOOK_HEADING), "%s", text);
         }
-        bool press = ImGui::Button(menu_text(UI_LAUNCH_UPDATE_RESTART)) || getenv("MKW_LAUNCHER_RESTART");
+        bool press = ImGui::Button(menu_text(UI_LAUNCH_UPDATE_RESTART)) || getenv("TWOXY_LAUNCHER_RESTART");
         if (press && update_apply(L.exe_dir))
             L.relaunch = 1, L.result = LAUNCHER_QUIT;
     } else {
@@ -981,7 +981,7 @@ static void page_main(float w, float h) {
         L.focus_main = 0;
     }
     v0 = dl->VtxBuffer.Size;
-    static bool play_test = getenv("MKW_LAUNCHER_PLAY") != nullptr;   // (test) once, as the button does
+    static bool play_test = getenv("TWOXY_LAUNCHER_PLAY") != nullptr;   // (test) once, as the button does
     float chip_w = fminf(170 * s, cw * 0.4f);
     bool play = play_button(menu_text(UI_LAUNCH_PLAY), ImVec2(cw - chip_w - gap, play_h), ready);
     ImGui::SameLine(0, gap);
@@ -1505,7 +1505,7 @@ static void page_files(float w, float h) {
         ImGui::TextWrapped("%s", menu_text(UI_LAUNCH_NO_TOOLS));
     } else if (ready) {
         ImGui::Dummy(ImVec2(0, 8 * L.scale));
-        static bool open_test = getenv("MKW_LAUNCHER_SETUP_OPEN") != nullptr;   // (test) unfolded, for a shot
+        static bool open_test = getenv("TWOXY_LAUNCHER_SETUP_OPEN") != nullptr;   // (test) unfolded, for a shot
         if (st.running || st.finished || open_test) ImGui::SetNextItemOpen(true, ImGuiCond_Always);   // its steps stay in view
         if (ImGui::CollapsingHeader(menu_text(UI_LAUNCH_SETUP_AGAIN))) {
             ImGui::TextColored(col4(LOOK_HEADING), "%s", menu_text(UI_LAUNCH_SETUP_AGAIN_HINT));
@@ -1598,12 +1598,12 @@ static bool confirm_modal(const char *id, char *subject, size_t cap, UiTextId as
 }
 
 // A mod's options page (mod_page.cpp), in the Mods panel: the mod's title at the right of the heading, what its
-// plugin draws, Back to the list. MKW_LAUNCHER_MOD_PAGE=<mod> opens it once (tests, shots).
+// plugin draws, Back to the list. TWOXY_LAUNCHER_MOD_PAGE=<mod> opens it once (tests, shots).
 static bool page_mod_options(float w, float h) {
     static int test_opened = 0;
     if (!test_opened) {
         test_opened = 1;
-        if (const char *t = getenv("MKW_LAUNCHER_MOD_PAGE")) {
+        if (const char *t = getenv("TWOXY_LAUNCHER_MOD_PAGE")) {
             mods_refresh(L.exe_dir);
             const char *title = t;
             for (int i = 0; i < mods_count(); i++)
@@ -1631,10 +1631,10 @@ static void page_mods(float w, float h) {
     if (strcmp(shown, L.exe_dir)) {   // entered (buttons and the shot hook both land here)
         mods_refresh(L.exe_dir);
         snprintf(shown, sizeof shown, "%s", L.exe_dir);
-        if (!getenv("MKW_LAUNCHER_NO_MERGE")) mods_merge_start(L.exe_dir);   // (test) skip: pre-merged shots
+        if (!getenv("TWOXY_LAUNCHER_NO_MERGE")) mods_merge_start(L.exe_dir);   // (test) skip: pre-merged shots
     }
-    // two tabs: the player's mods, and GameBanana's (MKW_LAUNCHER_MODS_FIND=1 opens the second, for shots)
-    static int find_tab = getenv("MKW_LAUNCHER_MODS_FIND") ? 1 : 0;
+    // two tabs: the player's mods, and GameBanana's (TWOXY_LAUNCHER_MODS_FIND=1 opens the second, for shots)
+    static int find_tab = getenv("TWOXY_LAUNCHER_MODS_FIND") ? 1 : 0;
     if (L.gb_open) find_tab = 1, L.gb_open = 0;
     if (ImGui::RadioButton(menu_text(UI_MOD_TAB_INSTALLED), find_tab == 0)) find_tab = 0;
     ImGui::SameLine();
@@ -1652,7 +1652,7 @@ static void page_mods(float w, float h) {
         go_main();
         return;
     }
-    if (const char *t = getenv("MKW_LAUNCHER_MODS_PICK")) {   // (test) the picked zip or folder, as its dialog does
+    if (const char *t = getenv("TWOXY_LAUNCHER_MODS_PICK")) {   // (test) the picked zip or folder, as its dialog does
         if (!mods_has_pick()) {
             size_t n = strlen(t);
             mods_pick(t, n > 4 && t[n - 4] == '.' && (t[n - 3] == 'z' || t[n - 3] == 'Z'));
@@ -1660,14 +1660,14 @@ static void page_mods(float w, float h) {
     }
     static int toggled = 0;   // (test) toggle one mod once, as its checkbox does
     if (!toggled) {
-        if (const char *t = getenv("MKW_LAUNCHER_MODS_TOGGLE")) {
+        if (const char *t = getenv("TWOXY_LAUNCHER_MODS_TOGGLE")) {
             toggled = 1;
             mods_toggle(t, !mods_is_enabled(t));
         }
     }
     static int picked_winner = 0;   // (test) cycle the first conflict of an archive once, as its button does
     if (!picked_winner) {
-        if (const char *t = getenv("MKW_LAUNCHER_MODS_PICKWINNER")) {
+        if (const char *t = getenv("TWOXY_LAUNCHER_MODS_PICKWINNER")) {
             for (int i = 0; i < mods_conflict_count(); i++) {
                 const ModConflict *c = mods_conflict_at(i);
             if (c->resolved) continue;   // picked: it leaves the list until the mods around it change
@@ -1680,13 +1680,13 @@ static void page_mods(float w, float h) {
         }
     }
     static int imported_one = 0;   // (test) run the import once, as its Import button does
-    if (!imported_one && getenv("MKW_LAUNCHER_MODS_IMPORT") && mods_has_pick()) {
+    if (!imported_one && getenv("TWOXY_LAUNCHER_MODS_IMPORT") && mods_has_pick()) {
         imported_one = 1;
         mods_import_start(L.exe_dir);
     }
     static int deleted_one = 0;   // (test) delete one mod once, as its confirmed modal does
     if (!deleted_one) {
-        if (const char *t = getenv("MKW_LAUNCHER_MODS_DELETE")) {
+        if (const char *t = getenv("TWOXY_LAUNCHER_MODS_DELETE")) {
             deleted_one = 1;
             mods_delete(t);
         }
@@ -1819,12 +1819,12 @@ static void page_mods(float w, float h) {
     // heading per archive, then its inner files: the archive is the file the mods ship, the inner file
     // is what actually clashes.
     static int ok_forced = 0;   // (test) press the modal's OK once conflicts exist
-    if (!ok_forced && getenv("MKW_LAUNCHER_MODS_CONFLICT_OK") && mods_conflict_unresolved() > 0) {
+    if (!ok_forced && getenv("TWOXY_LAUNCHER_MODS_CONFLICT_OK") && mods_conflict_unresolved() > 0) {
         ok_forced = 1;
         mods_conflict_commit();
     }
     static int modal_forced = 0;   // (test) open the picker once conflicts exist, as its button does
-    if (!modal_forced && getenv("MKW_LAUNCHER_MODS_MODAL") && mods_conflict_unresolved() > 0) {
+    if (!modal_forced && getenv("TWOXY_LAUNCHER_MODS_MODAL") && mods_conflict_unresolved() > 0) {
         modal_forced = 1;
         ImGui::OpenPopup("##conflicts");
     }
@@ -1932,7 +1932,7 @@ static void page_tools(float w, float h) {
     launcher_player_dir(player, sizeof player);
     snprintf(backups, sizeof backups, "%s/backups", cfg_game_dir());
     static char report_note[200], undo_tag[96], undo_why[400];
-    static bool undo_test = getenv("MKW_LAUNCHER_UNDO") != nullptr;   // (test) once, as the button does
+    static bool undo_test = getenv("TWOXY_LAUNCHER_UNDO") != nullptr;   // (test) once, as the button does
     ImGui::PushTextWrapPos(0);
     ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(8 * s, 6 * s));   // rows apart, as the settings rows are
     if (ImGui::BeginTable("##tools", 2, ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_PadOuterX)) {
@@ -1950,7 +1950,7 @@ static void page_tools(float w, float h) {
         else snprintf(note, sizeof note, menu_text(UI_TOOLS_BACKUP_NOTE), launcher_player_name());
         tools_row(menu_text(UI_TOOLS_BACKUP), note, failed);
         ImGui::BeginDisabled(busy || !player[0]);
-        static bool backup_test = getenv("MKW_LAUNCHER_BACKUP") != nullptr;   // (test) once, as the button does
+        static bool backup_test = getenv("TWOXY_LAUNCHER_BACKUP") != nullptr;   // (test) once, as the button does
         if (ImGui::Button(menu_text(UI_TOOLS_BACKUP_BUTTON), ImVec2(0, act_h)) || (backup_test && player[0])) {
             backup_test = false;
             const char *args[] = {"backup", "--profile", player, "--dest", backups, "--name", launcher_player_name(), nullptr};
@@ -2041,8 +2041,8 @@ static void page_tools(float w, float h) {
     ImGui::SetNextWindowPos(ImVec2(vp.x + vs.x * 0.5f, vp.y + vs.y * 0.5f), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
     // opened here, in the window's ID scope where confirm_modal looks for it: inside the table it named another popup
     if (undo_tag[0] && !ImGui::IsPopupOpen("##undo")) ImGui::OpenPopup("##undo");
-    bool undo_confirmed = undo_test && undo_tag[0];   // (test) MKW_LAUNCHER_UNDO=1 confirms too; =ask leaves it open
-    if (undo_confirmed && !strcmp(getenv("MKW_LAUNCHER_UNDO"), "ask")) undo_confirmed = false;
+    bool undo_confirmed = undo_test && undo_tag[0];   // (test) TWOXY_LAUNCHER_UNDO=1 confirms too; =ask leaves it open
+    if (undo_confirmed && !strcmp(getenv("TWOXY_LAUNCHER_UNDO"), "ask")) undo_confirmed = false;
     undo_test = false;
     if (confirm_modal("##undo", undo_tag, sizeof undo_tag, UI_TOOLS_UNDO_ASK, UI_TOOLS_UNDO) || undo_confirmed) {
         if (update_revert(L.exe_dir, undo_why, sizeof undo_why)) L.relaunch = 1, L.result = LAUNCHER_QUIT;
@@ -2138,7 +2138,7 @@ static bool open_window(void) {
 
 static void save_shot(const char *suffix) {
     SDL_Surface *s = SDL_RenderReadPixels(L.ren, nullptr);
-    const char *base = getenv("MKW_LAUNCHER_SHOT_OUT");
+    const char *base = getenv("TWOXY_LAUNCHER_SHOT_OUT");
     char out[1100];
     snprintf(out, sizeof out, "%s%s", base && *base ? base : "launcher.png", suffix);
     bool ok = s && SDL_SavePNG(s, out);
@@ -2322,18 +2322,18 @@ extern "C" int launcher_run(void) {
     } else if (!L.shot_at || getenv("MKW_UPDATE_AS")) {
         update_check_start(L.exe_dir, false);
     }
-    if (!L.shot_at || getenv("MKW_LAUNCHER_LASTRUN")) lastrun_start(L.exe_dir, cfg_game_dir());
-    // MKW_LAUNCHER_FIND=1 (test): the search in a shot too, as at a plain start
-    if (L.tools && (!L.shot_at || getenv("MKW_LAUNCHER_FIND"))) finddumps_start(L.exe_dir, cfg_game_dir());
-    if (getenv("MKW_LAUNCHER_SHORTCUT")) make_shortcut();   // (test) as the button does
-    if (const char *t = getenv("MKW_LAUNCHER_BROWSE")) {   // (test) step 1's browser, as its buttons open it
+    if (!L.shot_at || getenv("TWOXY_LAUNCHER_LASTRUN")) lastrun_start(L.exe_dir, cfg_game_dir());
+    // TWOXY_LAUNCHER_FIND=1 (test): the search in a shot too, as at a plain start
+    if (L.tools && (!L.shot_at || getenv("TWOXY_LAUNCHER_FIND"))) finddumps_start(L.exe_dir, cfg_game_dir());
+    if (getenv("TWOXY_LAUNCHER_SHORTCUT")) make_shortcut();   // (test) as the button does
+    if (const char *t = getenv("TWOXY_LAUNCHER_BROWSE")) {   // (test) step 1's browser, as its buttons open it
         bool file = !strncmp(t, "file", 4);
         const char *at = strchr(t, ':');
         L.page = PAGE_FILES;
         browse_dialog(L.win, file ? BROWSE_FILE : BROWSE_FOLDER, menu_text(file ? UI_LAUNCH_PICK_NUP : UI_LAUNCH_PICK),
                       at ? at + 1 : nullptr, "Switch 2 package (.nup, .nx)", file ? "nup;nx" : nullptr, picked, nullptr);
     }
-    if (const char *t = getenv("MKW_LAUNCHER_SETUP")) {   // (test) the setup started from that folder, as Set up does
+    if (const char *t = getenv("TWOXY_LAUNCHER_SETUP")) {   // (test) the setup started from that folder, as Set up does
         snprintf(L.source, sizeof L.source, "%s", t);
         char *link = strstr(L.source, ":link");
         if (link) *link = 0, L.link_romfs = 1;
@@ -2390,7 +2390,7 @@ extern "C" int launcher_run(void) {
         int pw, ph;
         SDL_GetCurrentRenderOutputSize(L.ren, &pw, &ph);
         restyle(menu_look_scale((uint32_t)ph));
-        if (L.steam_art || (frame == 2 && getenv("MKW_LAUNCHER_STEAM_ART"))) steam_art_draw();   // (test) as Add to Steam
+        if (L.steam_art || (frame == 2 && getenv("TWOXY_LAUNCHER_STEAM_ART"))) steam_art_draw();   // (test) as Add to Steam
         ImGui_ImplSDLRenderer3_NewFrame();
         ImGui_ImplSDL3_NewFrame();
         io.DisplaySize = ImVec2((float)pw, (float)ph);   // pixels: the style and fonts follow the height
@@ -2432,14 +2432,14 @@ extern "C" int launcher_run(void) {
         SDL_SetRenderDrawColor(L.ren, 0, 0, 0, 255);
         SDL_RenderClear(L.ren);
         ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), L.ren);
-        bool setup_test = getenv("MKW_LAUNCHER_EXIT_AFTER_SETUP") && L.source[0];
+        bool setup_test = getenv("TWOXY_LAUNCHER_EXIT_AFTER_SETUP") && L.source[0];
         if (setup_test && setup_state().finished) {   // the page as the setup left it, then out
             save_shot("-end.png");
             L.result = LAUNCHER_QUIT;
         }
-        // (test) MKW_LAUNCHER_SHOT_EVERY=<frames>: <shot out>-<frame>.png every that many frames, input still taken, to
+        // (test) TWOXY_LAUNCHER_SHOT_EVERY=<frames>: <shot out>-<frame>.png every that many frames, input still taken, to
         // follow a run driven by a virtual pad (tools/run/vpad.py) where nobody watches the window
-        static long shot_every = getenv("MKW_LAUNCHER_SHOT_EVERY") ? atol(getenv("MKW_LAUNCHER_SHOT_EVERY")) : 0;
+        static long shot_every = getenv("TWOXY_LAUNCHER_SHOT_EVERY") ? atol(getenv("TWOXY_LAUNCHER_SHOT_EVERY")) : 0;
         if (shot_every > 0 && frame % shot_every == 0) {
             char suffix[32];
             snprintf(suffix, sizeof suffix, "-%06ld.png", frame);

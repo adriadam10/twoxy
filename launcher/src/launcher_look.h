@@ -1,9 +1,6 @@
-// The start screen's own look (ui/launcher/launcher_look.cpp): its palette, its ImGui style and the colours it gives the
-// settings rows it shares with the in-game menu (ui/menu/option_rows.h). The in-game menu keeps its own (menu_look.h).
-// ImGui's thread only.
+// The start screen's own look (launcher_look.cpp): its palette and its ImGui style. ImGui's thread only.
 #pragma once
 #include "imgui.h"
-#include "ui/menu/option_rows.h"
 
 // A dark application (blue-grey surfaces, flat, square corners) with one blue, the blue of the port's logo
 // (tools/build/icon.py). The blue is for the one main action of a page, the selected tab and progress; the selection is
@@ -29,4 +26,3 @@
 #define LOOK_BAD IM_COL32(240, 118, 107, 255)
 
 void launcher_look_style(ImGuiStyle &s);   // at scale 1: the caller ScaleAllSizes
-extern const OptLook launcher_look_rows;   // for opt_look: the settings rows in this palette

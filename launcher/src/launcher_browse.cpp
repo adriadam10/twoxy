@@ -8,8 +8,8 @@
 #include <string.h>
 
 #include "imgui.h"
-#include "ui/launcher/launcher_browse.h"
-#include "ui/launcher/launcher_look.h"
+#include "launcher_browse.h"
+#include "launcher_look.h"
 
 extern "C" {
 #include "cfg.h"
@@ -183,11 +183,11 @@ static void SDLCALL relay(void *, const char *const *files, int filter) {
     g_req.cb(g_req.ud, files, filter);
 }
 
-// MKW_LAUNCHER_BROWSER=1 (0) always (never) takes the start screen's own; MKW_LAUNCHER_BROWSE, its test hook, too
+// TWOXY_LAUNCHER_BROWSER=1 (0) always (never) takes the start screen's own; TWOXY_LAUNCHER_BROWSE, its test hook, too
 static bool own_browser(void) {
-    const char *e = cfg_get("MKW_LAUNCHER_BROWSER");   // the environment or mkw.ini
+    const char *e = cfg_get("TWOXY_LAUNCHER_BROWSER");   // the environment or mkw.ini
     if (e && *e) return strcmp(e, "0") != 0;
-    return cfg_steam_console() != 0 || getenv("MKW_LAUNCHER_BROWSE") != nullptr;
+    return cfg_steam_console() != 0 || getenv("TWOXY_LAUNCHER_BROWSE") != nullptr;
 }
 
 void browse_dialog(SDL_Window *win, int mode, const char *title, const char *start, const char *filter_name,

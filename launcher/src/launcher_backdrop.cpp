@@ -6,12 +6,9 @@
 #include <stdlib.h>
 
 #include "imgui.h"
-#include "ui/launcher/launcher_backdrop.h"
-#include "ui/launcher/launcher_look.h"
-
-extern "C" {
-#include "platform/platform.h"
-}
+#include "launcher_backdrop.h"
+#include "launcher_look.h"
+#include "shim/launcher_plat.h"
 
 static SDL_Texture *g_splash;   // splash.png next to the executable, the player's own picture
 static int g_splash_w, g_splash_h;
@@ -40,7 +37,7 @@ bool backdrop_has_picture(void) { return g_splash != nullptr; }
 static void flag(ImDrawList *dl, float w, float h) {
     // The wave's phase goes on only while the window has the focus: in the background the picture holds still (no
     // motion the player is not looking at, and no work for it). A shot: the same picture every run.
-    static const bool still = getenv("MKW_LAUNCHER_SHOT") != nullptr;
+    static const bool still = getenv("TWOXY_LAUNCHER_SHOT") != nullptr;
     static float phase = 1.2f;
     if (!still && !ImGui::GetIO().AppFocusLost) phase += ImGui::GetIO().DeltaTime * 0.55f;
     float t = phase;

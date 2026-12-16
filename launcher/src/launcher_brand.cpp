@@ -5,12 +5,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "ui/launcher/launcher_brand.h"
+#include "launcher_brand.h"
 
 #define NANOSVG_IMPLEMENTATION
 #define NANOSVGRAST_IMPLEMENTATION
-#include "../../third_party/nanosvg/nanosvg.h"
-#include "../../third_party/nanosvg/nanosvgrast.h"
+#include "nanosvg/nanosvg.h"
+#include "nanosvg/nanosvgrast.h"
 
 static const char *const kSvg[BRAND_COUNT] = {
     // github.svg

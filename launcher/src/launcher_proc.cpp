@@ -3,7 +3,7 @@
 // and report exit code 0. So a background process here gets our own stdout and stderr handed over explicitly, and
 // keeps a handle of its own to read the real exit code (SDL holds the process open until SDL_DestroyProcess, so its
 // id cannot be reused before OpenProcess).
-#include "ui/launcher/launcher_proc.h"
+#include "launcher_proc.h"
 
 #ifdef _WIN32
 #include <windows.h>
