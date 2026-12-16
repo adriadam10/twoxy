@@ -2077,8 +2077,12 @@ void InitializeRuntimeSettings() noexcept {
     aurora_set_skip_unready_pipelines(g_skipUnreadyPipelines);
     VI_HLE_SetLateTickStart(g_lateTickStart);
     aurora_set_vblank_paced_presents(g_vblankPacedPresents);
-    g_strapInputAccepted.store(false, std::memory_order_relaxed);
-    g_startupDismissFrame.store(UINT64_MAX, std::memory_order_relaxed);
+    // Mario Kart Wii's startup screen waited for its strap scene (hle/strap_scene.cpp, hooked on the PAL DOL); Super
+    // Mario Galaxy 2 has no such hook and shows its own strap screen, which waits for A by itself. Left waiting, the
+    // screen never went away and blocked the PAD input, keyboard and gamepad, for the whole game: here only the boot
+    // shaders keep it up.
+    g_strapInputAccepted.store(true, std::memory_order_relaxed);
+    g_startupDismissFrame.store(0, std::memory_order_relaxed);
     g_bootShadersReady.store(false, std::memory_order_relaxed);
     g_bootShaderNotice = false;
     g_bootShaderWaitStart = {};
