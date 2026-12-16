@@ -97,6 +97,10 @@ struct RuntimeUserConfig {
     // Texture packs (Dolphin's file names) loaded after texture_replacements/, first one wins; the launcher's Mods page
     // writes it. Relative paths resolve against this file, as overlay_roots.
     std::vector<std::string> textureRoots;
+    // [launcher] language: the launcher's catalog language ("" or absent: the system's); [game] language: "en", "fr"
+    // or "es", the disc's (absent: the launcher's when the disc has it). ui_language.h resolves both.
+    std::optional<std::string> launcherLanguage;
+    std::optional<std::string> gameLanguage;
     // Controller mappings use Wii/GameCube button names as keys and up to two
     // comma-separated SDL-style physical button names ("south", or
     // "dpad_up,left_shoulder") as values; pressing either bound button counts.
@@ -552,6 +556,8 @@ inline RuntimeUserConfig ParseConfigDocument(const toml::value& document) {
     } else if (auto roots = FindConfigValue<std::string>(document, "paths", "overlay_roots")) {
         AppendOverlayRoots(config, *roots);
     }
+    config.launcherLanguage = FindConfigValue<std::string>(document, "launcher", "language");
+    config.gameLanguage = FindConfigValue<std::string>(document, "game", "language");
     if (auto roots = FindConfigValue<std::vector<std::string>>(document, "paths", "texture_roots")) {
         for (auto& root : *roots) {
             root = Trim(root);
@@ -1179,6 +1185,9 @@ inline const std::vector<std::string>& OverlayRoots() {
 inline const std::vector<std::string>& TextureRoots() {
     return Get().textureRoots;
 }
+
+inline std::string LauncherLanguage() { return Get().launcherLanguage.value_or(""); }
+inline std::string GameLanguage() { return Get().gameLanguage.value_or(""); }
 
 inline void LogLoadedConfig() {
     static const bool logged = [] {

@@ -1,0 +1,4 @@
+# Each Hindi syllable our texts use and its private-use code point (tools/i18n/devanagari_font.py writes it)
+दी	F100
+न्	F101
+हि	F102

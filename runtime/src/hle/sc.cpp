@@ -9,6 +9,7 @@
 #include <cstring>
 #include "memory.h"
 #include "runtime_config.h"
+#include "ui_language.h"
 #include "aurora_events.h"
 #include "runtime_log.h"
 
@@ -57,6 +58,18 @@ extern "C" uint32_t SCGetAspectRatio_HLE()
 }
 
 PPC_NATIVE_OVERRIDE(805E2780, SCGetAspectRatio_HLE, uint32_t, (), ());
+
+// 0x805E28D0 -> SCGetLanguage()
+// Returns the SYSCONF language code (1 English, 3 French, 4 Spanish: the USA disc's three, LocalizeData/Us*): Config.toml's
+// [game] language, or the launcher's language when the disc has it (ui_language.h).
+extern "C" uint32_t SCGetLanguage_HLE()
+{
+    static const uint32_t code = UiLanguage::WiiCode(
+        UiLanguage::Game(RuntimeConfigFile::GameLanguage(), RuntimeConfigFile::LauncherLanguage()));
+    return code;
+}
+
+PPC_NATIVE_OVERRIDE(805E28D0, SCGetLanguage_HLE, uint32_t, (), ());
 
 // 0x805E2860 -> SCGetEuRgb60Mode()
 // Returns: 0 = PAL50, 1 = PAL60/RGB60

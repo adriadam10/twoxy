@@ -1,0 +1,63 @@
+--- a/imgui_draw.cpp	2026-12-16 17:15:23.830707992 +0100
++++ b/imgui_draw.cpp	2026-12-16 17:15:23.873912831 +0100
+@@ -3694,6 +3694,9 @@
+ // [SECTION] ImFont
+ //-----------------------------------------------------------------------------
+ 
++// twoxy (from mkw-recomp, MIT): set by launcher/src/ui_bidi.cpp; see ImFont::RenderText
++int (*GImFontVisualLine)(const char* s, const char* e, char* out, int cap) = NULL;
++
+ ImFont::ImFont()
+ {
+     memset(this, 0, sizeof(*this));
+@@ -4013,6 +4016,9 @@
+ 
+             // Allow wrapping after punctuation.
+             inside_word = (c != '.' && c != ',' && c != ';' && c != '!' && c != '?' && c != '\"');
++            // twoxy (from mkw-recomp): not inside a number ("1.8.0" wrapped as "1.8." and "0")
++            if (!inside_word && next_s < text_end && *next_s >= '0' && *next_s <= '9')
++                inside_word = true;
+         }
+ 
+         // We ignore blank width at the end of the line (they can be skipped)
+@@ -4144,6 +4150,40 @@
+     const float origin_x = x;
+     const bool word_wrap_enabled = (wrap_width > 0.0f);
+ 
++    // twoxy (from mkw-recomp, MIT): a line holding right-to-left text (Arabic) is drawn in visual order, each wrapped
++    // line on its own (GImFontVisualLine, launcher/src/ui_bidi.cpp: -1 for a line to draw as it is)
++    static thread_local bool in_visual_line = false;
++    if (GImFontVisualLine && !in_visual_line)
++    {
++        in_visual_line = true;
++        char buf[2048];
++        bool any = false;
++        for (const char* s = text_begin; s < text_end && !any; )
++        {
++            const char* nl = (const char*)ImMemchr(s, '\n', text_end - s);
++            const char* le = nl ? nl : text_end;
++            any = GImFontVisualLine(s, le, buf, sizeof(buf)) >= 0;
++            s = nl ? nl + 1 : text_end;
++        }
++        for (const char* s = text_begin; any && s < text_end && y <= clip_rect.w; y += line_height)
++        {
++            const char* nl = (const char*)ImMemchr(s, '\n', text_end - s);
++            const char* le = nl ? nl : text_end;
++            const char* eol = word_wrap_enabled ? CalcWordWrapPositionA(scale, s, le, wrap_width) : le;
++            if (eol <= s)
++                eol = le;
++            int n = GImFontVisualLine(s, eol, buf, sizeof(buf));
++            if (n < 0)
++                RenderText(draw_list, size, ImVec2(x, y), col, clip_rect, s, eol, 0.0f, cpu_fine_clip);
++            else
++                RenderText(draw_list, size, ImVec2(x, y), col, clip_rect, buf, buf + n, 0.0f, cpu_fine_clip);
++            s = eol < le ? CalcWordWrapNextLineStartA(eol, text_end) : (nl ? nl + 1 : text_end);
++        }
++        in_visual_line = false;
++        if (any)
++            return;
++    }
++
+     // Fast-forward to first visible line
+     const char* s = text_begin;
+     if (y + line_height < clip_rect.y)
