@@ -1540,8 +1540,6 @@ uint32_t ReadMailFromDSP() {
 uint32_t AssertTask(uint32_t taskPtr) {
     if (taskPtr != 0) {
         g_axTaskPtr = taskPtr;
-        Memory::TryWrite32(kDspAssertPendingAddr, 1);
-        Memory::TryWrite32(kDspAssertTaskAddr, taskPtr);
         Memory::TryWrite32(kDspRunningTaskAddr, taskPtr);
         Memory::Write32(taskPtr, 1);
         Instance().QueueResumeCallback();

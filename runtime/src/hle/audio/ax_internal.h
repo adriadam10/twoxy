@@ -34,8 +34,8 @@ constexpr uint32_t kMailContinue = kTaskMailToDsp | 0x0003u;
 constexpr uint32_t kAxSamplesPerFrame = 96u;
 const uint32_t kAxDspTaskAddr = MKW_UNMAPPED(802F81A0);
 const uint32_t kDspInitializedAddr = MKW_GADDR(807D6A20);
-const uint32_t kDspAssertPendingAddr = MKW_UNMAPPED(80386610);
-const uint32_t kDspAssertTaskAddr = MKW_UNMAPPED(80386614);
+// SMG2's dsp_task.c (SDK of 2009) keeps four words in .sbss, 0x807D6A28-0x807D6A38; Mario Kart Wii's had two more
+// in front for the "rude" task (pending flag and task), which SMG2 does not have, so nothing writes them.
 const uint32_t kDspCurrentTaskAddr = MKW_GADDR(807D6A2C);
 const uint32_t kDspFirstTaskAddr = MKW_GADDR(807D6A30);
 const uint32_t kDspRunningTaskAddr = MKW_GADDR(807D6A34);
