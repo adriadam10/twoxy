@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "launcher_cfg.h"
+#include "launcher_gpu.h"
 #include "launcher_look.h"
 #include "launcher_rows.h"
 
@@ -48,6 +49,29 @@ void graphics_api(const RuntimeUserConfig &c) {
     for (int i = 0; i < count; i++)
         if (api == kValue[i]) current = i;
     choice(menu_text(UI_ADV_API), "video", "graphics_api", kApi, count, current, nullptr, menu_text(UI_ADV_API_DESC));
+}
+
+// The graphics card the game takes with each API (launcher_gpu.h), one line each, in the right half; "..." until the
+// game has answered, nothing when it could not be asked.
+void gpu_row() {
+    const std::vector<GpuApi> &report = gpu_report();
+    label(menu_text(UI_ADV_GPU), menu_text(UI_ADV_GPU_DESC));
+    const float x = ImGui::GetWindowContentRegionMax().x * 0.45f;
+    if (report.empty()) {
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_DIM), "...");
+        return;
+    }
+    for (size_t i = 0; i < report.size(); i++) {
+        const GpuApi &g = report[i];
+        if (i) ImGui::SetCursorPosX(x);
+        const char *api = g.api == "vulkan" ? "Vulkan" : g.api == "d3d12" ? "Direct3D 12" : g.api == "metal" ? "Metal"
+                                                                                                          : g.api.c_str();
+        if (g.type == "none")
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_WARN), "%s: %s", api, menu_text(UI_ADV_GPU_NONE));
+        else
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(gpu_usable(g) ? LOOK_TEXT : LOOK_WARN), "%s: %s (%s)", api,
+                               g.device.c_str(), g.driver.c_str());
+    }
 }
 
 // What a bug report needs to start with, as plain text for the clipboard.
@@ -126,6 +150,7 @@ const std::vector<std::string> &galaxies(const std::string &dvd_root) {
 void tab_advanced(const RuntimeUserConfig &c) {
     heading(menu_text(UI_ADV_GRAPHICS));
     graphics_api(c);
+    gpu_row();
     toggle(menu_text(UI_ADV_GX_WORKER), "video", "gx_worker", c.gxWorker.value_or(true),
            menu_text(UI_ADV_GX_WORKER_DESC));
     toggle(menu_text(UI_ADV_SKIP_PIPELINES), "video", "skip_unready_pipelines", c.skipUnreadyPipelines.value_or(true),

@@ -624,6 +624,46 @@ msgctxt "UI_ADV_API_DESC"
 msgid "Automatic: the best one this PC has. Takes effect the next time the game starts."
 msgstr "Automatisch: die beste, die dieser PC bietet. Gilt ab dem nächsten Spielstart."
 
+msgctxt "UI_ADV_GPU"
+msgid "Graphics card"
+msgstr "Grafikkarte"
+
+msgctxt "UI_ADV_GPU_DESC"
+msgid ""
+"The one the game takes with each graphics API, as the game itself answers when the launcher opens."
+msgstr ""
+"Die Grafikkarte, die das Spiel mit jeder Grafik-API nimmt, wie das Spiel selbst beim Öffnen des "
+"Launchers antwortet."
+
+msgctxt "UI_ADV_GPU_NONE"
+msgid "none found"
+msgstr "keine gefunden"
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "Keine Grafikkarte in diesem Rechner kann das Spiel ausführen"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_GPU_SOFTWARE"
+msgid "%s draws on the processor, not on a graphics card: far too slow to play"
+msgstr "%s zeichnet mit dem Prozessor, nicht mit einer Grafikkarte: viel zu langsam zum Spielen"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"Install or update your graphics card's Vulkan driver (Mesa for AMD and Intel, NVIDIA's own for "
+"NVIDIA), then open the launcher again."
+msgstr ""
+"Installiere oder aktualisiere den Vulkan-Treiber deiner Grafikkarte (Mesa für AMD und Intel, den "
+"eigenen von NVIDIA für NVIDIA) und öffne den Launcher erneut."
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"Install the latest driver from your graphics card's maker (AMD, Intel or NVIDIA), then open the "
+"launcher again."
+msgstr ""
+"Installiere den neuesten Treiber vom Hersteller deiner Grafikkarte (AMD, Intel oder NVIDIA) und "
+"öffne den Launcher erneut."
+
 msgctxt "UI_ADV_GX_WORKER"
 msgid "Draw on a thread of its own"
 msgstr "In einem eigenen Thread zeichnen"

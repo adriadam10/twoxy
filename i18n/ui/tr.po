@@ -622,6 +622,46 @@ msgid "Automatic: the best one this PC has. Takes effect the next time the game 
 msgstr ""
 "Otomatik: bu bilgisayardaki en iyisi. Oyun bir sonraki açılışta başlatıldığında geçerli olur."
 
+msgctxt "UI_ADV_GPU"
+msgid "Graphics card"
+msgstr "Ekran kartı"
+
+msgctxt "UI_ADV_GPU_DESC"
+msgid ""
+"The one the game takes with each graphics API, as the game itself answers when the launcher opens."
+msgstr ""
+"Oyunun her grafik API'siyle kullandığı kart; başlatıcı açılırken oyunun kendisinin verdiği yanıta "
+"göre."
+
+msgctxt "UI_ADV_GPU_NONE"
+msgid "none found"
+msgstr "bulunamadı"
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "Bu bilgisayardaki hiçbir ekran kartı oyunu çalıştıramıyor"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_GPU_SOFTWARE"
+msgid "%s draws on the processor, not on a graphics card: far too slow to play"
+msgstr "%s ekran kartıyla değil işlemciyle çiziyor: oynamak için çok yavaş"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"Install or update your graphics card's Vulkan driver (Mesa for AMD and Intel, NVIDIA's own for "
+"NVIDIA), then open the launcher again."
+msgstr ""
+"Ekran kartınızın Vulkan sürücüsünü kurun veya güncelleyin (AMD ve Intel için Mesa, NVIDIA için "
+"NVIDIA'nın kendi sürücüsü), sonra başlatıcıyı yeniden açın."
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"Install the latest driver from your graphics card's maker (AMD, Intel or NVIDIA), then open the "
+"launcher again."
+msgstr ""
+"Ekran kartınızın üreticisinden (AMD, Intel veya NVIDIA) en son sürücüyü kurun, sonra başlatıcıyı "
+"yeniden açın."
+
 msgctxt "UI_ADV_GX_WORKER"
 msgid "Draw on a thread of its own"
 msgstr "Ayrı bir iş parçacığında çiz"

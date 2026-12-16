@@ -16,6 +16,8 @@ struct HomeView {
     bool game_found;       // WiiCompiled was found: Play works
     const char *note;      // the last game's end when it was not a normal one, or ""
     bool note_log;         // the note is a game that stopped with an error: a button to its log beside it
+    const char *gpu_warn;  // no graphics card can run the game (launcher_gpu.h): the line, or nullptr
+    const char *gpu_help;  // and what to install, under it
 };
 
 // The page over the whole w x h window; what was chosen this frame.

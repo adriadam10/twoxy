@@ -62,6 +62,7 @@
 #include "guest_abi/guest_region.h"
 #include "guest_flat_memory.h"
 #include "gx_guest_write.h"
+#include "gpu_report.h"
 #include "memory.h"
 #include "system_bridge.h"
 #include "os_exit.h"
@@ -1528,6 +1529,10 @@ int RuntimeMain(int argc, char** argv) {
     // Must run before the transcript duplicates stdout/stderr: it decides what
     // those descriptors are mirrored to now that the products are GUI-subsystem.
     AttachParentConsoleForDiagnostics();
+    // `--gpu-report` alone: the launcher's question, answered before any log folder, window or guest memory
+    if (argc == 2 && std::string_view(argv[1]) == "--gpu-report") {
+        return GpuReportMain();
+    }
 #if defined(_WIN32)
     ConfigureWindowsFatalDialogBehavior();
     InstallSehLogger();
@@ -1552,7 +1557,7 @@ int RuntimeMain(int argc, char** argv) {
         for (int i = 1; i < argc; ++i) {
             if (std::string_view(argv[i]) != "--headless") {
                 throw std::invalid_argument(std::string("Unknown command-line option '") + argv[i] +
-                                            "'; the game runtime only accepts --headless, use Config.toml through the installed host.");
+                                            "'; the game runtime only accepts --headless (and --gpu-report alone), use Config.toml through the installed host.");
             }
         }
         if (g_headless) {

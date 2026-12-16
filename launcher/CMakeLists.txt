@@ -97,6 +97,7 @@ add_executable(twoxy-launcher
     src/launcher_rows.cpp
     src/launcher_more_tabs.cpp
     src/launcher_home.cpp
+    src/launcher_gpu.cpp
     src/launcher_renderer.cpp
     src/ui_text.cpp
     src/ui_bidi.cpp

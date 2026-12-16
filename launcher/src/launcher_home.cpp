@@ -210,13 +210,25 @@ HomeAction home_page(float w, float h, const HomeView &v) {
     ImGui::PopStyleVar();
     ImGui::EndGroup();
 
-    // the status line at the lower left: the game missing, or how the last game ended
+    // the status line at the lower left: the game missing, no graphics card for it, or how the last game ended
     v0 = dl->VtxBuffer.Size;
-    const char *status = !v.game_found ? menu_text(UI_LAUNCH_NO_GAME) : v.note[0] ? v.note : nullptr;
+    const bool gpu = v.game_found && v.gpu_warn;
+    const char *status = !v.game_found ? menu_text(UI_LAUNCH_NO_GAME) : gpu ? v.gpu_warn : v.note[0] ? v.note : nullptr;
     if (status) {
-        ImU32 c = !v.game_found ? LOOK_WARN : LOOK_BAD;
-        text_fit(dl, ImVec2(left, h - 48 * s - lh), w * 0.55f, c, status);
-        if (v.game_found && v.note_log) {   // the stopped game's log, one click away
+        ImU32 c = !v.game_found || gpu ? LOOK_WARN : LOOK_BAD;
+        if (gpu) {   // the warning wrapped, ending on the status line, and what to install above it
+            const float ww = w * 0.55f;
+            const float sh = ImGui::CalcTextSize(status, nullptr, false, ww).y;
+            const float top = h - 48 * s - sh;
+            dl->AddText(nullptr, 0.0f, ImVec2(left, top), c, status, nullptr, ww);
+            if (v.gpu_help) {
+                const float hh = ImGui::CalcTextSize(v.gpu_help, nullptr, false, ww).y;
+                dl->AddText(nullptr, 0.0f, ImVec2(left, top - 8 * s - hh), LOOK_DIM, v.gpu_help, nullptr, ww);
+            }
+        } else {
+            text_fit(dl, ImVec2(left, h - 48 * s - lh), w * 0.55f, c, status);
+        }
+        if (v.game_found && !gpu && v.note_log) {   // the stopped game's log, one click away
             const float tw = std::min(ImGui::CalcTextSize(status).x, w * 0.55f);
             ImGui::SetCursorScreenPos(ImVec2(left + tw + 16 * s, h - 48 * s - lh - 2 * s));
             if (ImGui::SmallButton(menu_text(UI_ADV_OPEN_LOGS))) act = HOME_OPEN_LOG;

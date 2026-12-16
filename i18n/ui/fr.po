@@ -626,6 +626,46 @@ msgid "Automatic: the best one this PC has. Takes effect the next time the game 
 msgstr ""
 "Automatique : la meilleure disponible sur ce PC. Pris en compte au prochain lancement du jeu."
 
+msgctxt "UI_ADV_GPU"
+msgid "Graphics card"
+msgstr "Carte graphique"
+
+msgctxt "UI_ADV_GPU_DESC"
+msgid ""
+"The one the game takes with each graphics API, as the game itself answers when the launcher opens."
+msgstr ""
+"Celle que le jeu utilise avec chaque API graphique, d'après la réponse du jeu lui-même à "
+"l'ouverture du lanceur."
+
+msgctxt "UI_ADV_GPU_NONE"
+msgid "none found"
+msgstr "aucune trouvée"
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "Aucune carte graphique de cet ordinateur ne peut faire tourner le jeu"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_GPU_SOFTWARE"
+msgid "%s draws on the processor, not on a graphics card: far too slow to play"
+msgstr "%s dessine avec le processeur, pas avec une carte graphique : bien trop lent pour jouer"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"Install or update your graphics card's Vulkan driver (Mesa for AMD and Intel, NVIDIA's own for "
+"NVIDIA), then open the launcher again."
+msgstr ""
+"Installez ou mettez à jour le pilote Vulkan de votre carte graphique (Mesa pour AMD et Intel, "
+"celui de NVIDIA pour NVIDIA), puis rouvrez le lanceur."
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"Install the latest driver from your graphics card's maker (AMD, Intel or NVIDIA), then open the "
+"launcher again."
+msgstr ""
+"Installez le dernier pilote du fabricant de votre carte graphique (AMD, Intel ou NVIDIA), puis "
+"rouvrez le lanceur."
+
 msgctxt "UI_ADV_GX_WORKER"
 msgid "Draw on a thread of its own"
 msgstr "Dessiner sur un thread dédié"

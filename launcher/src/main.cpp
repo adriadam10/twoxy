@@ -21,6 +21,7 @@
 #include "launcher_backdrop.h"
 #include "launcher_brand.h"
 #include "launcher_cfg.h"
+#include "launcher_gpu.h"
 #include "launcher_home.h"
 #include "launcher_mods_page.h"
 #include "launcher_tool.h"
@@ -169,8 +170,22 @@ void open_last_log() {
 bool page_main(float w, float h) {
     if (L.intro_t0 <= 0) L.intro_t0 = ImGui::GetTime();
     static const bool intro_shot = getenv("TWOXY_LAUNCHER_SHOT_INTRO") != nullptr;   // (test) a shot mid-intro
+    // no graphics card for the game (launcher_gpu.h): a software renderer by its name, else none at all
+    static char gpu_warn[400];
+    const char *warn = nullptr;
+    if (gpu_bad()) {
+        snprintf(gpu_warn, sizeof gpu_warn, "%s", menu_text(UI_LAUNCH_GPU_NONE));
+        for (const GpuApi &g : gpu_report())
+            if (g.type == "CPU") snprintf(gpu_warn, sizeof gpu_warn, menu_text(UI_LAUNCH_GPU_SOFTWARE), g.device.c_str());
+        warn = gpu_warn;
+    }
+#ifdef _WIN32
+    const char *help = menu_text(UI_LAUNCH_GPU_HELP_WIN);
+#else
+    const char *help = menu_text(UI_LAUNCH_GPU_HELP);
+#endif
     const HomeView view{L.ren,        L.scale,    L.big,          L.head, L.item, L.shot_at != 0 && !intro_shot,
-                        L.intro_t0,   L.game[0] != 0, L.note, L.note_log};
+                        L.intro_t0,   L.game[0] != 0, L.note, L.note_log, warn, help};
     static bool play_test = getenv("TWOXY_LAUNCHER_PLAY") != nullptr;   // (test) once, as the button does
     HomeAction act = home_page(w, h, view);
     if (play_test && L.game[0]) act = HOME_PLAY, play_test = false;
@@ -222,6 +237,7 @@ int main(int, char **) {
     tool_set_exe_dir(L.exe_dir);
     find_game();
     cfg_open(L.game);
+    gpu_start(L.game);
     launcher_logo_renderer(L.ren);
     rt_log("launcher: start screen");
     bool quit = false;

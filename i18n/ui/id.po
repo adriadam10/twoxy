@@ -625,6 +625,46 @@ msgctxt "UI_ADV_API_DESC"
 msgid "Automatic: the best one this PC has. Takes effect the next time the game starts."
 msgstr "Otomatis: yang terbaik di PC ini. Berlaku saat game dimulai berikutnya."
 
+msgctxt "UI_ADV_GPU"
+msgid "Graphics card"
+msgstr "Kartu grafis"
+
+msgctxt "UI_ADV_GPU_DESC"
+msgid ""
+"The one the game takes with each graphics API, as the game itself answers when the launcher opens."
+msgstr ""
+"Kartu grafis yang dipakai game untuk setiap API grafis, sesuai jawaban game itu sendiri saat "
+"launcher dibuka."
+
+msgctxt "UI_ADV_GPU_NONE"
+msgid "none found"
+msgstr "tidak ditemukan"
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "Tidak ada kartu grafis di sini yang bisa menjalankan game"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_GPU_SOFTWARE"
+msgid "%s draws on the processor, not on a graphics card: far too slow to play"
+msgstr "%s menggambar di prosesor, bukan di kartu grafis: terlalu lambat untuk bermain"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"Install or update your graphics card's Vulkan driver (Mesa for AMD and Intel, NVIDIA's own for "
+"NVIDIA), then open the launcher again."
+msgstr ""
+"Pasang atau perbarui driver Vulkan kartu grafismu (Mesa untuk AMD dan Intel, driver NVIDIA "
+"sendiri untuk NVIDIA), lalu buka launcher lagi."
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"Install the latest driver from your graphics card's maker (AMD, Intel or NVIDIA), then open the "
+"launcher again."
+msgstr ""
+"Pasang driver terbaru dari pembuat kartu grafismu (AMD, Intel, atau NVIDIA), lalu buka launcher "
+"lagi."
+
 msgctxt "UI_ADV_GX_WORKER"
 msgid "Draw on a thread of its own"
 msgstr "Gambar di thread tersendiri"

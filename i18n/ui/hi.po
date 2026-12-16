@@ -624,6 +624,44 @@ msgctxt "UI_ADV_API_DESC"
 msgid "Automatic: the best one this PC has. Takes effect the next time the game starts."
 msgstr "स्वचालित: इस पीसी पर मौजूद सबसे अच्छा। गेम अगली बार शुरू होने पर लागू होगा।"
 
+msgctxt "UI_ADV_GPU"
+msgid "Graphics card"
+msgstr "ग्राफ़िक्स कार्ड"
+
+msgctxt "UI_ADV_GPU_DESC"
+msgid ""
+"The one the game takes with each graphics API, as the game itself answers when the launcher opens."
+msgstr "हर ग्राफ़िक्स API के साथ गेम जो कार्ड लेता है, जैसा लॉन्चर खुलने पर गेम खुद बताता है।"
+
+msgctxt "UI_ADV_GPU_NONE"
+msgid "none found"
+msgstr "कोई नहीं मिला"
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "यहाँ कोई ग्राफ़िक्स कार्ड गेम नहीं चला सकता"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_GPU_SOFTWARE"
+msgid "%s draws on the processor, not on a graphics card: far too slow to play"
+msgstr "%s प्रोसेसर पर ड्रॉ करता है, ग्राफ़िक्स कार्ड पर नहीं: खेलने के लिए बहुत धीमा"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"Install or update your graphics card's Vulkan driver (Mesa for AMD and Intel, NVIDIA's own for "
+"NVIDIA), then open the launcher again."
+msgstr ""
+"अपने ग्राफ़िक्स कार्ड का Vulkan ड्राइवर इंस्टॉल या अपडेट करें (AMD और Intel के लिए Mesa, NVIDIA "
+"के लिए NVIDIA का अपना), फिर लॉन्चर दोबारा खोलें।"
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"Install the latest driver from your graphics card's maker (AMD, Intel or NVIDIA), then open the "
+"launcher again."
+msgstr ""
+"अपने ग्राफ़िक्स कार्ड के निर्माता (AMD, Intel या NVIDIA) का नया ड्राइवर इंस्टॉल करें, फिर लॉन्चर "
+"दोबारा खोलें।"
+
 msgctxt "UI_ADV_GX_WORKER"
 msgid "Draw on a thread of its own"
 msgstr "अलग थ्रेड पर ड्रॉ करें"
