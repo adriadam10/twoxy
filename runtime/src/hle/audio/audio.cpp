@@ -4,6 +4,7 @@
 #include "ppc_runtime.h"
 #include "audio_backend.h"
 #include "ax_dsp.h"
+#include "hle/dsp_regs.h"
 #include "music_attenuation.h"
 #include "runtime_log.h"
 
@@ -544,6 +545,8 @@ int64_t ConsumeAudioPollDeltaMicros()
 void Audio_HLE_Poll(CpuContext* ctx)
 {
     MusicAttenuation::TickGuest();
+    // Before the AI block: the DSP replies of the last commands drive the next ones (JAudio2).
+    DspRegs_DeliverInterrupts();
     Audio_HLE_Tick(ctx, static_cast<uint32_t>(ConsumeAudioPollDeltaMicros()));
 }
 
@@ -557,6 +560,7 @@ void Audio_HLE_PollDeferred()
     GuestInterruptCallbackContext interrupt;
     CpuContext* cpu = interrupt.get();
 
+    DspRegs_DeliverInterrupts();
     OS_HLE_BeginDeferredGuestCallbacks();
     try {
         Audio_HLE_Tick(cpu, static_cast<uint32_t>(ConsumeAudioPollDeltaMicros()));

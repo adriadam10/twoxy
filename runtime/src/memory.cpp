@@ -1,4 +1,5 @@
 #include "memory.h"
+#include "hle/dsp_regs.h"
 #include "hle/hollywood_gpio.h"
 
 #include <algorithm>
@@ -651,6 +652,9 @@ uint8_t MemoryInline::Read8Slow(uint32_t addr) {
 
 uint16_t MemoryInline::Read16Slow(uint32_t addr) {
     if (IsMmioAddress(addr)) {
+        if (uint16_t value = 0; DspRegs_Read16(addr, value)) {
+            return value;
+        }
         ThrowMmioReadBlocked(addr, sizeof(uint16_t));
     }
     ResolveDeferredReads(addr, sizeof(uint16_t));
@@ -716,6 +720,9 @@ void MemoryInline::Write16Slow(uint32_t addr, uint16_t val) {
         return;
     }
     if (IsMmioAddress(addr)) {
+        if (DspRegs_Write16(addr, val)) {
+            return;
+        }
         throw Memory::AccessViolation(addr, sizeof(val), "MMIO write blocked (non-GPU)");
     }
     WriteScalar(addr, val);

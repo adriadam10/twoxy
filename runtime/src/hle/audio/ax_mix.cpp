@@ -6,6 +6,8 @@
 #include "perf_stats.h"
 #include "audio_backend.h"
 #include "ax_mix_kernels.h"
+#include "hle/dsp_regs.h"
+#include "jaudio_dsp.h"
 #include "isa/big_endian.h"
 #include "memory.h"
 #include "ppc_runtime.h"
@@ -76,6 +78,7 @@ public:
         m_mailState = MailState::WaitingForCmdListSize;
         m_cmdListSize = 0;
         m_toDspBusy = false;
+        m_jaudio = false;
         m_cpuMails.clear();
         m_compressorPos = 0;
         m_deferredResumeCallbacks = 0;
@@ -149,8 +152,31 @@ public:
 
     void SendMail(uint32_t mail) {
         std::lock_guard<std::mutex> lock(m_mutex);
-        HandleMail(mail);
+        if (m_jaudio) {
+            JAudioDsp::Receive(mail);
+        } else {
+            HandleMail(mail);
+        }
         m_toDspBusy = false;
+    }
+
+    // The booted task is JAudio2's micro-code, not AX: from here on every mail goes to JAudioDsp, and its
+    // replies raise the DSP interrupt instead of AX's deferred resume callback.
+    void StartJAudio() {
+        JoinMix();
+        std::lock_guard<std::mutex> lock(m_mutex);
+        m_jaudio = true;
+        m_mailState = MailState::WaitingForCmdListSize;
+        m_cmdListSize = 0;
+        m_cpuMails.clear();
+        m_deferredResumeCallbacks = 0;
+        s_jaudioOwner = this;
+        JAudioDsp::Start(&JAudioSend);
+    }
+
+    bool JAudioRunning() const {
+        std::lock_guard<std::mutex> lock(m_mutex);
+        return m_jaudio;
     }
 
     void QueueResumeCallback() {
@@ -252,6 +278,14 @@ private:
     // two addresses; Old and NewNoOutputVolume both imply 0x8000.
     static bool OutputCarriesVolume(AXCommandLayout layout) {
         return layout != AXCommandLayout::Old && layout != AXCommandLayout::NewNoOutputVolume;
+    }
+
+    // JAudioDsp's send: always called inside SendMail or StartJAudio, with m_mutex held.
+    static void JAudioSend(uint32_t mail, bool irq) {
+        s_jaudioOwner->PushMail(mail);
+        if (irq) {
+            DspRegs_RaiseInterrupt();
+        }
     }
 
     void PushMail(uint32_t mail) {
@@ -1407,6 +1441,8 @@ private:
     mutable std::mutex m_mutex;
     MailState m_mailState = MailState::WaitingForCmdListSize;
     bool m_toDspBusy = false;
+    bool m_jaudio = false;
+    static inline AXWii* s_jaudioOwner = nullptr;
     uint32_t m_cmdListSize = 0;
     std::array<uint16_t, 512> m_cmdList{};
     std::deque<uint32_t> m_cpuMails;
@@ -1542,7 +1578,20 @@ uint32_t AssertTask(uint32_t taskPtr) {
         g_axTaskPtr = taskPtr;
         Memory::TryWrite32(kDspRunningTaskAddr, taskPtr);
         Memory::Write32(taskPtr, 1);
-        Instance().QueueResumeCallback();
+        const uint32_t iramAddr = ReadGuestU32OrZero(taskPtr + 0x0cu);
+        const uint32_t iramLength = ReadGuestU32OrZero(taskPtr + 0x10u);
+        if (JAudioDsp::IsUcode(iramAddr, iramLength)) {
+            // JAudio2 (dsptask.cpp's DspBoot) boots through __DSP_boot_task, and its own DSPInit would
+            // have installed this handler for interrupt 7 (osdsp_task.cpp; the runtime replaces DSPInit).
+            DspRegs_SetInterruptHandler(MKW_GADDR(80592FE0));
+            if (!Instance().JAudioRunning()) {
+                RT_LOG(RT_TAG_AUDIO) << "DSP task 0x" << std::hex << taskPtr << " runs JAudio2's micro-code"
+                                     << std::dec << std::endl;
+            }
+            Instance().StartJAudio();
+        } else {
+            Instance().QueueResumeCallback();
+        }
     }
     return taskPtr;
 }
