@@ -5,6 +5,7 @@
 // (launcher_logo.h) and a controller moves a cursor over the rows (ImGui's gamepad navigation, SDL's gamepads).
 #include "launcher_home.h"
 
+#include <algorithm>
 #include <math.h>
 #include <stdio.h>
 
@@ -215,6 +216,11 @@ HomeAction home_page(float w, float h, const HomeView &v) {
     if (status) {
         ImU32 c = !v.game_found ? LOOK_WARN : LOOK_BAD;
         text_fit(dl, ImVec2(left, h - 48 * s - lh), w * 0.55f, c, status);
+        if (v.game_found && v.note_log) {   // the stopped game's log, one click away
+            const float tw = std::min(ImGui::CalcTextSize(status).x, w * 0.55f);
+            ImGui::SetCursorScreenPos(ImVec2(left + tw + 16 * s, h - 48 * s - lh - 2 * s));
+            if (ImGui::SmallButton(menu_text(UI_ADV_OPEN_LOGS))) act = HOME_OPEN_LOG;
+        }
     }
     // the project's GitHub page above the version, as its mark (a brand name: nothing to translate)
     {

@@ -5,7 +5,7 @@
 
 #include "imgui.h"
 
-enum HomeAction { HOME_NONE, HOME_PLAY, HOME_SETTINGS, HOME_CONTROLS, HOME_MODS, HOME_QUIT };
+enum HomeAction { HOME_NONE, HOME_PLAY, HOME_SETTINGS, HOME_CONTROLS, HOME_MODS, HOME_QUIT, HOME_OPEN_LOG };
 
 struct HomeView {
     SDL_Renderer *ren;     // for the GitHub mark (launcher_brand.h)
@@ -15,6 +15,7 @@ struct HomeView {
     double intro_t0;       // ImGui time the page was first shown (launcher_intro), 0 for none
     bool game_found;       // WiiCompiled was found: Play works
     const char *note;      // the last game's end when it was not a normal one, or ""
+    bool note_log;         // the note is a game that stopped with an error: a button to its log beside it
 };
 
 // The page over the whole w x h window; what was chosen this frame.

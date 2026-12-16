@@ -6,11 +6,14 @@
 // Test hooks: TWOXY_LAUNCHER_SHOT=<frame> saves that frame as TWOXY_LAUNCHER_SHOT_OUT (default launcher.png) and quits;
 // the user's input is ignored while it runs. TWOXY_LAUNCHER_PLAY=1 presses Play once; TWOXY_GAME_EXE picks the game;
 // TWOXY_LAUNCHER_PAGE=settings opens that page, TWOXY_LAUNCHER_TAB=<n> its tab, TWOXY_LAUNCHER_SCROLL=<0..1> how far
-// down it is scrolled.
+// down it is scrolled; TWOXY_LAUNCHER_GAME_ERROR=<code> shows the home page as after a game that stopped with that code.
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include <filesystem>
+#include <system_error>
 
 #include "backends/imgui_impl_sdl3.h"
 #include "backends/imgui_impl_sdlrenderer3.h"
@@ -45,6 +48,7 @@ struct Launcher {
     char game[PLAT_PATH_MAX] = "";   // WiiCompiled's path, empty when it is not found
     SDL_Process *running = nullptr;   // the game, while it runs
     char note[256] = "";              // the last game's end, when it was not a normal one
+    bool note_log = false;            // ...and it stopped with an error: the home page offers its log
     double intro_t0 = 0;              // when the main page was first shown (its intro)
     enum { PAGE_MAIN, PAGE_SETTINGS, PAGE_MODS } page = PAGE_MAIN;
     ImFont *head = nullptr;
@@ -97,6 +101,7 @@ void watch_game() {
     L.running = nullptr;
     rt_log("launcher: game ended, code %d", code);
     if (code != 0) snprintf(L.note, sizeof L.note, menu_text(UI_LAUNCH_GAME_ERROR), code);
+    L.note_log = code != 0;
     SDL_ShowWindow(L.win);
     SDL_RaiseWindow(L.win);
 }
@@ -145,11 +150,27 @@ void restyle(float scale) {
 }
 
 // The main page (launcher_home.cpp) and what it asks for: false when Quit was chosen.
+// The newest run folder of UserData/Logs (the runtime makes one per run: main.cpp GetDefaultRuntimeLogDirectory), or
+// the Logs folder itself when there is none.
+void open_last_log() {
+    const std::filesystem::path logs = cfg_user_dir() / "Logs";
+    std::filesystem::path newest = logs;
+    std::filesystem::file_time_type when{};
+    std::error_code ec;
+    for (const auto &e : std::filesystem::directory_iterator(logs, ec)) {
+        std::error_code ec2;
+        const auto t = e.last_write_time(ec2);
+        if (e.is_directory(ec2) && !ec2 && t > when) newest = e.path(), when = t;
+    }
+    rt_log("launcher: opening %s", RuntimeConfigFile::PathToUtf8(newest).c_str());
+    SDL_OpenURL(("file://" + RuntimeConfigFile::PathToUtf8(newest)).c_str());
+}
+
 bool page_main(float w, float h) {
     if (L.intro_t0 <= 0) L.intro_t0 = ImGui::GetTime();
     static const bool intro_shot = getenv("TWOXY_LAUNCHER_SHOT_INTRO") != nullptr;   // (test) a shot mid-intro
     const HomeView view{L.ren,        L.scale,    L.big,          L.head, L.item, L.shot_at != 0 && !intro_shot,
-                        L.intro_t0,   L.game[0] != 0, L.note};
+                        L.intro_t0,   L.game[0] != 0, L.note, L.note_log};
     static bool play_test = getenv("TWOXY_LAUNCHER_PLAY") != nullptr;   // (test) once, as the button does
     HomeAction act = home_page(w, h, view);
     if (play_test && L.game[0]) act = HOME_PLAY, play_test = false;
@@ -159,6 +180,7 @@ bool page_main(float w, float h) {
     case HOME_SETTINGS: L.page = Launcher::PAGE_SETTINGS; break;
     case HOME_MODS: L.page = Launcher::PAGE_MODS; break;
     case HOME_QUIT: return false;
+    case HOME_OPEN_LOG: open_last_log(); break;
     case HOME_NONE: break;
     }
     return true;
@@ -178,6 +200,10 @@ void save_shot() {
 int main(int, char **) {
     plat_exe_dir(L.exe_dir, sizeof L.exe_dir);
     if (const char *e = getenv("TWOXY_LAUNCHER_SHOT")) L.shot_at = atol(e);
+    if (const char *e = getenv("TWOXY_LAUNCHER_GAME_ERROR")) {
+        snprintf(L.note, sizeof L.note, menu_text(UI_LAUNCH_GAME_ERROR), atoi(e));
+        L.note_log = true;
+    }
     if (const char *e = getenv("TWOXY_LAUNCHER_PAGE"); e && !strcmp(e, "settings")) L.page = Launcher::PAGE_SETTINGS;
     if (const char *e = getenv("TWOXY_LAUNCHER_PAGE"); e && !strcmp(e, "mods")) L.page = Launcher::PAGE_MODS;
     if (!open_window()) {
