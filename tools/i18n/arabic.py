@@ -57,7 +57,11 @@ def _transparent(ch: str) -> bool:
 
 
 def shape(text: str) -> str:
-    """Each Arabic letter as its joined form (logical order kept); lam + alef as their ligature."""
+    """Each Arabic letter as its joined form (logical order kept); lam + alef as their ligature. Arabic's marks
+    (shadda, the short vowels: Unicode's Mn in U+0610-U+065F and U+0670) are dropped: the launcher's font keeps only the
+    joined forms (arabic_font.py) and ImGui cannot place a mark over its letter, so each one showed as a "?" (30 of
+    ar.po's texts, 16/12/2026). Arabic reads the same without them."""
+    text = "".join(c for c in text if not (_transparent(c) and ("ؐ" <= c <= "ٟ" or c == "ٰ")))
     out = []
     chars = list(text)
     i = 0
