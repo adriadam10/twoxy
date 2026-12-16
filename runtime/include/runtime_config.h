@@ -37,6 +37,8 @@
 struct RuntimeUserConfig {
     std::optional<bool> widescreen;
     std::optional<bool> forceAspect;
+    // "16:9", "window" (the window's shape) or "W:H" wider than 16:9 (21:9, 32:9, 48:9): dynamic_aspect.cpp.
+    std::optional<std::string> aspect;
     bool legacyForceAspect = false;
     std::optional<int32_t> windowPosX;
     std::optional<int32_t> windowPosY;
@@ -300,6 +302,7 @@ inline void EnsureConfigFile() {
               "[video]\n"
               "widescreen = true\n"
               "force_aspect = false\n"
+              "aspect = \"16:9\"\n"
               "resolution_multiplier = 1.0\n"
               "frame_interpolation_fps = 0\n"
               "display_mode = \"windowed\"\n"
@@ -456,6 +459,7 @@ inline RuntimeUserConfig ParseConfigDocument(const toml::value& document) {
 
     config.widescreen = FindConfigValue<bool>(document, "video", "widescreen");
     config.forceAspect = FindConfigValue<bool>(document, "video", "force_aspect");
+    config.aspect = FindConfigValue<std::string>(document, "video", "aspect");
     if (!config.forceAspect) {
         // Legacy key; it always forced a 16:9 game.
         config.forceAspect = FindConfigValue<bool>(document, "video", "force_16_9");
@@ -918,6 +922,13 @@ inline bool ForceAspectEnabled(bool fallback = false) {
 inline bool SetForceAspect(bool value) {
     Mutable().forceAspect = value;
     return WriteSetting("video", "force_aspect", value ? "true" : "false");
+}
+
+// [video] aspect, as booted: the game's layouts take their width when they are built.
+inline std::string VideoAspect() { return Get().aspect.value_or("16:9"); }
+
+inline bool SetVideoAspect(const std::string& value) {
+    return WriteSetting("video", "aspect", "\"" + value + "\"");
 }
 
 // The in-memory value stays as booted; SCGetAspectRatio must not change mid-session.

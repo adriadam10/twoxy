@@ -210,6 +210,22 @@ msgctxt "UI_SET_ASPECT_DESC"
 msgid "The game's own widescreen setting, as on the console"
 msgstr "L'ajust panoràmic propi del joc, com a la consola"
 
+msgctxt "UI_SET_ULTRAWIDE"
+msgid "Ultrawide"
+msgstr "Ultrapanoràmic"
+
+msgctxt "UI_SET_ULTRAWIDE_DESC"
+msgid ""
+"Wider than 16:9 shows more of the world at the sides; menus stay 16:9 in the middle. Takes effect "
+"at the next start"
+msgstr ""
+"Més ample que 16:9 mostra més món pels costats; els menús es queden en 16:9 al mig. S'aplica en "
+"la propera arrencada"
+
+msgctxt "UI_SET_ULTRAWIDE_WINDOW"
+msgid "Window"
+msgstr "Finestra"
+
 msgctxt "UI_SET_RES_AUTO"
 msgid "Auto (the window's size)"
 msgstr "Auto (mida de la finestra)"

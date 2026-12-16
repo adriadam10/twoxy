@@ -210,6 +210,22 @@ msgctxt "UI_SET_ASPECT_DESC"
 msgid "The game's own widescreen setting, as on the console"
 msgstr "O axuste panorámico propio do xogo, como na consola"
 
+msgctxt "UI_SET_ULTRAWIDE"
+msgid "Ultrawide"
+msgstr "Ultrapanorámico"
+
+msgctxt "UI_SET_ULTRAWIDE_DESC"
+msgid ""
+"Wider than 16:9 shows more of the world at the sides; menus stay 16:9 in the middle. Takes effect "
+"at the next start"
+msgstr ""
+"Máis ancho ca 16:9 mostra máis mundo polos lados; os menús quedan en 16:9 no centro. Aplícase no "
+"seguinte arranque"
+
+msgctxt "UI_SET_ULTRAWIDE_WINDOW"
+msgid "Window"
+msgstr "Xanela"
+
 msgctxt "UI_SET_RES_AUTO"
 msgid "Auto (the window's size)"
 msgstr "Auto (tamaño da xanela)"

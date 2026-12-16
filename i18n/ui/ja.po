@@ -208,6 +208,20 @@ msgctxt "UI_SET_ASPECT_DESC"
 msgid "The game's own widescreen setting, as on the console"
 msgstr "本体と同じ、ゲーム自体のワイド画面設定"
 
+msgctxt "UI_SET_ULTRAWIDE"
+msgid "Ultrawide"
+msgstr "ウルトラワイド"
+
+msgctxt "UI_SET_ULTRAWIDE_DESC"
+msgid ""
+"Wider than 16:9 shows more of the world at the sides; menus stay 16:9 in the middle. Takes effect "
+"at the next start"
+msgstr "16:9より横長にすると左右に世界がより多く見えます。メニューは中央の16:9のままです。次回起動時に反映されます"
+
+msgctxt "UI_SET_ULTRAWIDE_WINDOW"
+msgid "Window"
+msgstr "ウィンドウ"
+
 msgctxt "UI_SET_RES_AUTO"
 msgid "Auto (the window's size)"
 msgstr "自動（ウィンドウサイズに合わせる）"

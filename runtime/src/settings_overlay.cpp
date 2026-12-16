@@ -1172,6 +1172,25 @@ void DrawGraphicsSettings() {
         }
         ImGui::EndCombo();
     }
+    if (g_widescreen) {   // wider than 16:9: dynamic_aspect.cpp
+        static std::string aspect = RuntimeConfigFile::VideoAspect();
+        static constexpr const char* kUltra[][2] = {
+            {"16:9", "16:9"}, {"window", "Window"}, {"21:9", "21:9"}, {"32:9", "32:9"}, {"48:9", "48:9"}};
+        const char* shown = aspect.c_str();
+        for (const auto& u : kUltra) {
+            if (aspect == u[0]) shown = u[1];
+        }
+        if (ImGui::BeginCombo("Ultrawide (restart required)", shown)) {
+            for (const auto& u : kUltra) {
+                if (ImGui::Selectable(u[1], aspect == u[0])) {
+                    aspect = u[0];
+                    RuntimeConfigFile::SetVideoAspect(aspect);
+                }
+            }
+            ImGui::EndCombo();
+        }
+        ImGui::TextDisabled("Wider than 16:9 shows more of the world at the sides; menus stay 16:9 in the middle.");
+    }
     if (ImGui::Checkbox("Force aspect ratio", &g_forceAspect)) {
         SetMkwForceAspect(g_forceAspect);
         RuntimeConfigFile::SetForceAspect(g_forceAspect);

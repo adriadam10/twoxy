@@ -38,6 +38,12 @@
 #include <optional>
 #include <thread>
 #include <chrono>
+
+// GXSetProjection from the host: a row-major 4x4 and its GXProjectionType (gx_transform.cpp), for natives that
+// build the guest's projection themselves (dynamic_aspect.cpp's layout projection).
+void GxHleSetProjection(const std::array<float, 16>& mtx, uint32_t projectionType);
+extern "C" void GX__SetCullMode_8016f3b8(uint32_t mode);
+extern "C" void GX__SetZMode_80172824(uint32_t compareEnable, uint32_t func, uint32_t updateEnable);
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>

@@ -113,10 +113,13 @@ PPC_NATIVE_OVERRIDE_VOID(805D0910, GX__GetScissor_805d0910, (uint32_t l, uint32_
 // Projection
 // ============================================================================
 
-extern "C" void GX__SetProjection_8017301c(uint32_t ma, uint32_t pt) {
-    const auto mtx = GxStream::ReadBEF32Array<16>(GuestToHostPtr(ma, 64));
+void GxHleSetProjection(const std::array<float, 16>& mtx, uint32_t pt) {
     GxWorker::Run([mtx, pt] { GXSetProjection(mtx.data(), static_cast<GXProjectionType>(pt)); });
     UpdateProjectionVectorFromMatrix(mtx.data(), static_cast<GXProjectionType>(pt));
+}
+
+extern "C" void GX__SetProjection_8017301c(uint32_t ma, uint32_t pt) {
+    GxHleSetProjection(GxStream::ReadBEF32Array<16>(GuestToHostPtr(ma, 64)), pt);
 }
 PPC_NATIVE_OVERRIDE_VOID(805D04B0, GX__SetProjection_8017301c, (uint32_t ma, uint32_t pt), (ma, pt));
 

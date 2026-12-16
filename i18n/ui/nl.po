@@ -210,6 +210,22 @@ msgctxt "UI_SET_ASPECT_DESC"
 msgid "The game's own widescreen setting, as on the console"
 msgstr "De eigen breedbeeldinstelling van het spel, zoals op de console"
 
+msgctxt "UI_SET_ULTRAWIDE"
+msgid "Ultrawide"
+msgstr "Ultrabreed"
+
+msgctxt "UI_SET_ULTRAWIDE_DESC"
+msgid ""
+"Wider than 16:9 shows more of the world at the sides; menus stay 16:9 in the middle. Takes effect "
+"at the next start"
+msgstr ""
+"Breder dan 16:9 toont meer van de wereld aan de zijkanten; menu's blijven 16:9 in het midden. "
+"Geldt bij de volgende start"
+
+msgctxt "UI_SET_ULTRAWIDE_WINDOW"
+msgid "Window"
+msgstr "Venster"
+
 msgctxt "UI_SET_RES_AUTO"
 msgid "Auto (the window's size)"
 msgstr "Auto (grootte van het venster)"

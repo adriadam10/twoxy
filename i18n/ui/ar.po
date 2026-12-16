@@ -209,6 +209,22 @@ msgctxt "UI_SET_ASPECT_DESC"
 msgid "The game's own widescreen setting, as on the console"
 msgstr "إعداد الشاشة العريضة الخاص باللعبة، كما في الجهاز الأصلي"
 
+msgctxt "UI_SET_ULTRAWIDE"
+msgid "Ultrawide"
+msgstr "شاشة فائقة العرض"
+
+msgctxt "UI_SET_ULTRAWIDE_DESC"
+msgid ""
+"Wider than 16:9 shows more of the world at the sides; menus stay 16:9 in the middle. Takes effect "
+"at the next start"
+msgstr ""
+"الأعرض من 16:9 يُظهر المزيد من العالم على الجانبين؛ وتبقى القوائم 16:9 في الوسط. يسري عند التشغيل "
+"التالي"
+
+msgctxt "UI_SET_ULTRAWIDE_WINDOW"
+msgid "Window"
+msgstr "النافذة"
+
 msgctxt "UI_SET_RES_AUTO"
 msgid "Auto (the window's size)"
 msgstr "تلقائي (حجم النافذة)"

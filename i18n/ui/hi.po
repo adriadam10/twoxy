@@ -210,6 +210,22 @@ msgctxt "UI_SET_ASPECT_DESC"
 msgid "The game's own widescreen setting, as on the console"
 msgstr "गेम की अपनी वाइडस्क्रीन सेटिंग, जैसी कंसोल पर होती है"
 
+msgctxt "UI_SET_ULTRAWIDE"
+msgid "Ultrawide"
+msgstr "अल्ट्रावाइड"
+
+msgctxt "UI_SET_ULTRAWIDE_DESC"
+msgid ""
+"Wider than 16:9 shows more of the world at the sides; menus stay 16:9 in the middle. Takes effect "
+"at the next start"
+msgstr ""
+"16:9 से चौड़ा होने पर किनारों पर दुनिया का ज़्यादा हिस्सा दिखता है; मेनू बीच में 16:9 ही रहते "
+"हैं। अगली बार शुरू करने पर लागू होगा"
+
+msgctxt "UI_SET_ULTRAWIDE_WINDOW"
+msgid "Window"
+msgstr "विंडो"
+
 msgctxt "UI_SET_RES_AUTO"
 msgid "Auto (the window's size)"
 msgstr "ऑटो (विंडो का आकार)"

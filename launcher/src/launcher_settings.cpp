@@ -123,6 +123,17 @@ void tab_screen(const RuntimeUserConfig &c) {
     static const Option kWide[] = {{"4:3", "false"}, {"16:9", "true"}};
     choice(menu_text(UI_SET_ASPECT), "video", "widescreen", kWide, 2, wide ? 1 : 0, nullptr,
            menu_text(UI_SET_ASPECT_DESC));
+    if (wide) {   // wider than 16:9 (runtime/src/dynamic_aspect.cpp), mkw-recomp's values
+        static const Option kUltra[] = {{"16:9", "\"16:9\""}, {nullptr, "\"window\"", UI_SET_ULTRAWIDE_WINDOW},
+                                        {"21:9", "\"21:9\""}, {"32:9", "\"32:9\""}, {"48:9", "\"48:9\""}};
+        static const char *const kUltraValue[] = {"16:9", "window", "21:9", "32:9", "48:9"};
+        const std::string aspect = c.aspect.value_or("16:9");
+        int u = -1;
+        for (int i = 0; i < 5; i++)
+            if (aspect == kUltraValue[i]) u = i;
+        choice(menu_text(UI_SET_ULTRAWIDE), "video", "aspect", kUltra, 5, u, aspect.c_str(),
+               menu_text(UI_SET_ULTRAWIDE_DESC));
+    }
     static const Option kRes[] = {{nullptr, "0", UI_SET_RES_AUTO}, {nullptr, "1", UI_SET_RES_NATIVE},
                                   {"1.5x", "1.5"}, {"2x", "2"}, {"3x", "3"}, {"4x", "4"}, {"6x", "6"}, {"8x", "8"}};
     static const float kResValue[] = {0, 1, 1.5f, 2, 3, 4, 6, 8};

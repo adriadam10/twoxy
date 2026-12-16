@@ -145,6 +145,9 @@ flowchart LR
   (`HomeButtonMenuWrapperRSO.rso`), translated prelinked at the address the game loads it in English. French and
   Spanish load it 0x40 or 0x80 higher: its translated code adds the distance (`rso_delta.h`) to the addresses it
   builds of itself, and its calls into itself are looked up at the prelinked address.
+- Ultrawide (`[video] aspect`, `runtime/src/dynamic_aspect.cpp`): `MR::getScreenWidth` gives the camera its aspect,
+  so its native widens the 3D (Hor+); the NW4R layouts have their own 608-unit projection
+  (`MR::setupDrawForNW4RLayout`), widened by the same factor so menus and HUD keep their 16:9 shape in the middle.
 - The runtime comes from Wiicompiled (a Mario Kart Wii recompilation); its replacements moved to SB4E01 addresses by
   symbol name, and the SDK structure offsets they read are checked against SB4E01's code
   (`tools/symbols/struct_offsets.py`).
