@@ -7,6 +7,8 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include "guest_abi/rso_delta.h"
+
 #include <iterator>
 #include <string_view>
 
@@ -16,6 +18,9 @@ namespace GuestSmallData {
 extern const uint32_t kSda1Base = 0;
 extern const uint32_t kSda2Base = 0;
 } // namespace GuestSmallData
+// The relocated Home Menu RSO's ranges (hle/os/os_rso.cpp): none here, so indirect calls keep their address.
+GuestRsoMovedRange g_guestRsoMoved[kGuestRsoMaxMoved] = {};
+uint32_t g_guestRsoMovedCount = 0;
 extern "C" void DumpHostStackTraceForRuntimeHelper() {}
 void MarkFatalErrorReported() {}
 void SetRuntimeExitCode(int) {}
