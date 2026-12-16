@@ -339,6 +339,28 @@ msgctxt "UI_SET_RUMBLE_DESC"
 msgid "The Remote's rumble, on the gamepad"
 msgstr "Độ rung của Wii Remote, phát qua tay cầm"
 
+msgctxt "UI_SET_ICONS"
+msgid "Button icons"
+msgstr "Biểu tượng nút"
+
+msgctxt "UI_SET_ICONS_DESC"
+msgid ""
+"Which buttons the game's prompts show. Automatic follows the device you used last: the "
+"controller's own buttons (Xbox or PlayStation), or your keys and mouse. The icons follow your "
+"remapped buttons."
+msgstr ""
+"Game hiển thị nút nào trong các gợi ý của nó. Tự động theo thiết bị bạn dùng gần nhất: các nút "
+"của chính tay cầm (Xbox hoặc PlayStation), hoặc phím và chuột của bạn. Các biểu tượng theo các "
+"nút bạn đã gán lại."
+
+msgctxt "UI_SET_ICONS_AUTO"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "UI_SET_ICONS_KEYBOARD"
+msgid "Keyboard"
+msgstr "Bàn phím"
+
 msgctxt "UI_SET_PAD_RUMBLE"
 msgid "Gamepad rumble"
 msgstr "Rung của tay cầm"

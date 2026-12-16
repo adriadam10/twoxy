@@ -3,6 +3,7 @@
 #include "settings_overlay.h"
 #include "steam_input_layout.h"
 #include "runtime_config.h"
+#include "glyphs.h"
 #include "gx_worker.h"
 #include "nand_commit.h"
 #include "perf_stats.h"
@@ -169,6 +170,7 @@ inline bool BeginAuroraFrame() {
         return false;
     }
     SetAuroraFrameGxBegun(true);
+    Glyphs::Tick();
     ApplyPendingMkwDynamicAspectSurface();
     return true;
 }

@@ -1,4 +1,5 @@
 #include "gx_internal.h"
+#include "glyphs.h"
 #include "runtime_log.h"
 
 #include <cstdio>
@@ -135,6 +136,7 @@ void GxWorkerBeginFrame() {
     if (!g_frameGxBegun) {
         RT_LOGF(RT_TAG_GX, "GX worker could not begin an aurora frame\n");
     }
+    Glyphs::Tick();
 }
 
 void GxWorkerEndFrame(AuroraImguiFrame* imgui) {

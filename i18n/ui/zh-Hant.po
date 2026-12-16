@@ -334,6 +334,25 @@ msgctxt "UI_SET_RUMBLE_DESC"
 msgid "The Remote's rumble, on the gamepad"
 msgstr "遙控器的震動，由遊戲控制器來呈現"
 
+msgctxt "UI_SET_ICONS"
+msgid "Button icons"
+msgstr "按鍵圖示"
+
+msgctxt "UI_SET_ICONS_DESC"
+msgid ""
+"Which buttons the game's prompts show. Automatic follows the device you used last: the "
+"controller's own buttons (Xbox or PlayStation), or your keys and mouse. The icons follow your "
+"remapped buttons."
+msgstr "遊戲提示中顯示哪種按鍵。「自動」會跟隨你最後使用的裝置：控制器自身的按鍵（Xbox 或 PlayStation），或鍵盤和滑鼠。圖示會反映你重新分配後的按鍵。"
+
+msgctxt "UI_SET_ICONS_AUTO"
+msgid "Automatic"
+msgstr "自動"
+
+msgctxt "UI_SET_ICONS_KEYBOARD"
+msgid "Keyboard"
+msgstr "鍵盤"
+
 msgctxt "UI_SET_PAD_RUMBLE"
 msgid "Gamepad rumble"
 msgstr "遊戲控制器震動"

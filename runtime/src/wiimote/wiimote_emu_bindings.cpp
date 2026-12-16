@@ -3,6 +3,7 @@
 // player set nothing, evaluated over the gamepad Aurora puts on PAD port 1 (InputBindings::ReadGamepadInput).
 #include "wiimote_emu_remote.h"
 
+#include "glyphs.h"
 #include "input_bindings.h"
 #include "input_expr.h"
 #include "remote_mapping.h"
@@ -61,10 +62,12 @@ void ReadGamepad(Input& input) {
         return InputBindings::ReadGamepadInput(gamepad, name);
     };
     std::array<double, 4> stick{};   // up, down, left, right
+    bool used = false;               // anything pressed or pushed: the button icons follow this gamepad
     for (size_t i = 0; i < kControls.size(); ++i) {
         if (exprs[i].Empty()) continue;
         const double value = exprs[i].Evaluate(source);
         const bool on = value > InputExpr::kConditionThreshold;
+        used |= on;
         switch (kControls[i].kind) {
         case Kind::Button:
             if (on) input.buttons |= kBits[i];
@@ -85,6 +88,7 @@ void ReadGamepad(Input& input) {
     const auto lean = [](float current, double v) {
         return std::abs(v) > std::abs(current) ? static_cast<float>(v) : current;
     };
+    if (used) Glyphs::NoteGamepad(gamepad);
     input.stickX = lean(input.stickX, stick[3] - stick[2]);
     input.stickY = lean(input.stickY, stick[0] - stick[1]);
 }

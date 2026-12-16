@@ -94,6 +94,13 @@ function(mkw_add_runtime_library target type)
         SDL_MAIN_HANDLED
         _DISABLE_STRING_ANNOTATION _DISABLE_VECTOR_ANNOTATION)
     mkw_runtime_link_dependencies(${target} PRIVATE)
+    # The button icons' labels (src/glyphs) are set in the Roboto Medium Dear ImGui ships (misc/fonts, Apache-2.0),
+    # #embed'ed: Aurora fetches ImGui already, so no font is downloaded or kept for them.
+    if(TARGET imgui_headers)
+        get_target_property(_imgui_dirs imgui_headers INTERFACE_INCLUDE_DIRECTORIES)
+        list(GET _imgui_dirs 0 _imgui_dir)
+        target_compile_definitions(${target} PRIVATE TWOXY_GLYPH_FONT_TTF="${_imgui_dir}/misc/fonts/Roboto-Medium.ttf")
+    endif()
 
     if(MKW_CPPWINRT_INCLUDE_DIR)
         if(NOT EXISTS "${MKW_CPPWINRT_INCLUDE_DIR}/winrt/base.h")
@@ -123,6 +130,11 @@ function(mkw_add_runtime_library target type)
             set(runtime_group "runtime_${runtime_bucket}")
         endif()
         set_source_files_properties("${source}" PROPERTIES UNITY_GROUP "${runtime_group}")
+        # glyph_draw.cpp's file-static shape helpers (circle, box, fill...) and its stb_truetype would collide
+        # with a unity neighbour's names
+        if(source_normalized MATCHES "/glyphs/")
+            set_source_files_properties("${source}" PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
+        endif()
     endforeach()
     # PPC semantic sources are excluded from unity/PCH and configured in CMakeLists.txt.
     set_target_properties(${target} PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE GROUP)

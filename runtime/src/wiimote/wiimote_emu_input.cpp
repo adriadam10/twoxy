@@ -2,11 +2,15 @@
 #include "wiimote_emu.h"
 #include "wiimote_emu_remote.h"
 
+#include "glyphs.h"
+#include "keyboard_preset.h"
+
 #include <dolphin/pad.h>
 
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <cstdlib>
 #include <mutex>
 #include <utility>
 #include <vector>
@@ -62,8 +66,25 @@ Input detail::CurrentInput() {
 // goes through the same button map as Aurora's own WPAD (lib/revolution/wpad/wpad.cpp remote_buttons), with R as
 // Shake (keyboard_preset.h). The gamepad is read apart, through the player's mapping (wiimote_emu_bindings.cpp), so
 // both work at once; PAD port 1 is not read when it carries the gamepad, which the mapping already covers.
+// TWOXY_KEYBOARD=1 (a test run's): the keyboard on port 1 with the starting keys for this run, whatever the player's
+// keyboard file says, and without writing it (the F10 bar's switch saves; this does not).
+void KeyboardForRun() {
+    const char* env = std::getenv("TWOXY_KEYBOARD");
+    if (env == nullptr || *env != '1') return;
+    static const PADButton kOrder[KeyboardPreset::kButtonCount] = {
+        PAD_BUTTON_A, PAD_BUTTON_B, PAD_BUTTON_X, PAD_BUTTON_Y, PAD_BUTTON_START, PAD_TRIGGER_Z,
+        PAD_TRIGGER_L, PAD_TRIGGER_R, PAD_BUTTON_UP, PAD_BUTTON_DOWN, PAD_BUTTON_LEFT, PAD_BUTTON_RIGHT,
+    };
+    PADSetKeyboardActive(0, TRUE);
+    for (int i = 0; i < KeyboardPreset::kButtonCount; ++i) PADSetKeyButtonBinding(0, {KeyboardPreset::kButtons[i], kOrder[i]});
+    for (int i = 0; i < KeyboardPreset::kAxisCount; ++i) {
+        const int key = KeyboardPreset::kAxes[i];
+        PADSetKeyAxisBinding(0, {key, static_cast<PADAxis>(i), static_cast<s16>(key == KeyboardPreset::kUnbound ? 0 : 1)});
+    }
+}
+
 void SampleInput() {
-    static const bool ready = PADInit() != 0;
+    static const bool ready = PADInit() != 0 && (KeyboardForRun(), true);
     if (!ready) return;
     PADStatus pads[PAD_CHANMAX]{};
     PADRead(pads);
@@ -87,6 +108,11 @@ void SampleInput() {
         if (pad.button & PAD_TRIGGER_R) input.shake = true;
         input.stickX = pad.stickX / 127.f;
         input.stickY = pad.stickY / 127.f;
+        // a key or mouse button down, or the stick's keys: the button icons follow the keyboard
+        if (pad.button != 0 || pad.extButton != 0 || pad.stickX > 64 || pad.stickX < -64 || pad.stickY > 64 ||
+            pad.stickY < -64) {
+            Glyphs::NoteKeyboard();
+        }
     }
     ReadGamepad(input);
     SampleMousePointer();

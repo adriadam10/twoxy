@@ -107,6 +107,15 @@ void tab_controls(const RuntimeUserConfig &c) {
     heading(menu_text(UI_SET_WIIMOTE));
     toggle(menu_text(UI_SET_RUMBLE), "controller", "wii_rumble", c.wiiRumble.value_or(true), menu_text(UI_SET_RUMBLE_DESC));
     toggle(menu_text(UI_SET_PAD_RUMBLE), "controller", "rumble", c.rumbleEnabled.value_or(true));
+    static const Option kIcons[] = {{nullptr, "\"auto\"", UI_SET_ICONS_AUTO}, {"Wii", "\"wii\""},
+                                    {"Xbox", "\"xbox\""}, {"PlayStation", "\"playstation\""},
+                                    {"Nintendo Switch", "\"nintendo\""}, {nullptr, "\"keyboard\"", UI_SET_ICONS_KEYBOARD}};
+    static const char *const kIconsValue[] = {"auto", "wii", "xbox", "playstation", "nintendo", "keyboard"};
+    const std::string icons = c.buttonIcons.value_or("auto");
+    int ic = 0;
+    for (int i = 0; i < 6; i++)
+        if (icons == kIconsValue[i]) ic = i;
+    choice(menu_text(UI_SET_ICONS), "controller", "button_icons", kIcons, 6, ic, nullptr, menu_text(UI_SET_ICONS_DESC));
     int_slider(menu_text(UI_SET_IR), "controller", "wii_ir_sensitivity", c.wiiIrSensitivity.value_or(3), 1, 5, "%d",
                menu_text(UI_SET_IR_DESC));
     static const Option kBar[] = {{nullptr, "\"below\"", UI_SET_BAR_BELOW}, {nullptr, "\"above\"", UI_SET_BAR_ABOVE}};
@@ -215,9 +224,12 @@ bool settings_page(float w, float h, float scale, ImFont *head) {
     // Each tab's rows scroll above the line that says where they are saved.
     const float body = ImGui::GetWindowHeight() - ImGui::GetCursorPosY() - ImGui::GetTextLineHeightWithSpacing() * 2 -
                        40 * scale;
+    // (test) TWOXY_LAUNCHER_SCROLL=<0..1> scrolls the tab that far down, for a shot of its lower rows
+    static const char *scroll_env = getenv("TWOXY_LAUNCHER_SCROLL");
     auto tab = [&](void (*draw)(const RuntimeUserConfig &)) {
         ImGui::BeginChild("##body", ImVec2(0, body));
         draw(c);
+        if (scroll_env) ImGui::SetScrollY(ImGui::GetScrollMaxY() * (float)atof(scroll_env));
         ImGui::EndChild();
         ImGui::EndTabItem();
     };

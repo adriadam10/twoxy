@@ -80,6 +80,7 @@ struct RuntimeUserConfig {
     std::optional<int32_t> wiiIrSensitivity;
     std::optional<int32_t> wiiSpeakerVolume;
     std::optional<bool> wiiRumble;
+    std::optional<std::string> buttonIcons;   // [controller] button_icons: auto, wii, xbox, playstation, nintendo, keyboard
     // Outside a Steam launch, ask a running Steam client for a game controller layout while
     // the window has focus instead of its desktop one (buttons bound to mouse and keyboard).
     std::optional<bool> steamInputOverride;
@@ -544,6 +545,7 @@ inline RuntimeUserConfig ParseConfigDocument(const toml::value& document) {
         config.wiiSpeakerVolume = *value;
     }
     config.wiiRumble = FindConfigValue<bool>(document, "controller", "wii_rumble");
+    config.buttonIcons = FindConfigValue<std::string>(document, "controller", "button_icons");
     config.steamInputOverride = FindConfigValue<bool>(document, "controller", "steam_input_override");
     if (const auto value = FindConfigUint(document, "controller", "steam_input_app_id"); value && *value != 0) {
         config.steamInputAppId = *value;
@@ -1079,6 +1081,9 @@ inline bool SetWiiSpeakerVolume(int32_t value) {
 inline bool WiiRumbleEnabled(bool fallback = true) {
     return Get().wiiRumble.value_or(fallback);
 }
+
+// The button icons in the game's texts (runtime/src/glyphs): "auto" follows the device used last.
+inline std::string ButtonIcons() { return Get().buttonIcons.value_or("auto"); }
 
 inline bool SetWiiRumbleEnabled(bool value) {
     Mutable().wiiRumble = value;

@@ -5,7 +5,8 @@
 //
 // Test hooks: TWOXY_LAUNCHER_SHOT=<frame> saves that frame as TWOXY_LAUNCHER_SHOT_OUT (default launcher.png) and quits;
 // the user's input is ignored while it runs. TWOXY_LAUNCHER_PLAY=1 presses Play once; TWOXY_GAME_EXE picks the game;
-// TWOXY_LAUNCHER_PAGE=settings opens that page, TWOXY_LAUNCHER_TAB=<n> its tab.
+// TWOXY_LAUNCHER_PAGE=settings opens that page, TWOXY_LAUNCHER_TAB=<n> its tab, TWOXY_LAUNCHER_SCROLL=<0..1> how far
+// down it is scrolled.
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <stdlib.h>

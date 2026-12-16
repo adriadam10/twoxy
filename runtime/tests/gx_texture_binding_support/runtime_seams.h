@@ -32,6 +32,9 @@ struct Command {
 std::deque<Command> commands;
 } // namespace TextureBindingTest
 
+// The button icons (runtime/src/glyphs) are not under test here.
+void Glyphs::OnTexObj(const void*, uint32_t, uint32_t, uint32_t) {}
+
 Memory::AccessViolation::AccessViolation(uint32_t address, size_t length, std::string_view reason)
     : std::runtime_error(std::string(reason)), address_(address), length_(length), reason_(reason) {}
 

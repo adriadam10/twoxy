@@ -339,6 +339,28 @@ msgctxt "UI_SET_RUMBLE_DESC"
 msgid "The Remote's rumble, on the gamepad"
 msgstr "Wibracje pilota Wii Remote, na gamepadzie"
 
+msgctxt "UI_SET_ICONS"
+msgid "Button icons"
+msgstr "Ikony przycisków"
+
+msgctxt "UI_SET_ICONS_DESC"
+msgid ""
+"Which buttons the game's prompts show. Automatic follows the device you used last: the "
+"controller's own buttons (Xbox or PlayStation), or your keys and mouse. The icons follow your "
+"remapped buttons."
+msgstr ""
+"Jakie przyciski pokazują podpowiedzi gry. Automatycznie podąża za ostatnio użytym urządzeniem: "
+"własnymi przyciskami kontrolera (Xbox lub PlayStation) albo klawiszami i myszą. Ikony "
+"uwzględniają przypisane przez ciebie przyciski."
+
+msgctxt "UI_SET_ICONS_AUTO"
+msgid "Automatic"
+msgstr "Automatycznie"
+
+msgctxt "UI_SET_ICONS_KEYBOARD"
+msgid "Keyboard"
+msgstr "Klawiatura"
+
 msgctxt "UI_SET_PAD_RUMBLE"
 msgid "Gamepad rumble"
 msgstr "Wibracje gamepada"

@@ -338,6 +338,27 @@ msgctxt "UI_SET_RUMBLE_DESC"
 msgid "The Remote's rumble, on the gamepad"
 msgstr "اهتزاز Wii Remote على وحدة التحكم"
 
+msgctxt "UI_SET_ICONS"
+msgid "Button icons"
+msgstr "أيقونات الأزرار"
+
+msgctxt "UI_SET_ICONS_DESC"
+msgid ""
+"Which buttons the game's prompts show. Automatic follows the device you used last: the "
+"controller's own buttons (Xbox or PlayStation), or your keys and mouse. The icons follow your "
+"remapped buttons."
+msgstr ""
+"أي أزرار تعرضها إرشادات اللعبة. «تلقائي» يتبع الجهاز الذي استخدمته آخر مرة: أزرار الذراع نفسه "
+"(Xbox أو PlayStation)، أو مفاتيحك والماوس. تتبع الأيقونات الأزرار التي أعدت تعيينها."
+
+msgctxt "UI_SET_ICONS_AUTO"
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgctxt "UI_SET_ICONS_KEYBOARD"
+msgid "Keyboard"
+msgstr "لوحة المفاتيح"
+
 msgctxt "UI_SET_PAD_RUMBLE"
 msgid "Gamepad rumble"
 msgstr "اهتزاز وحدة التحكم"

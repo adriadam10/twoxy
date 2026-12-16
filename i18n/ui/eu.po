@@ -342,6 +342,28 @@ msgctxt "UI_SET_RUMBLE_DESC"
 msgid "The Remote's rumble, on the gamepad"
 msgstr "Wii Remote-aren dardara, gamepad-ean"
 
+msgctxt "UI_SET_ICONS"
+msgid "Button icons"
+msgstr "Botoien ikonoak"
+
+msgctxt "UI_SET_ICONS_DESC"
+msgid ""
+"Which buttons the game's prompts show. Automatic follows the device you used last: the "
+"controller's own buttons (Xbox or PlayStation), or your keys and mouse. The icons follow your "
+"remapped buttons."
+msgstr ""
+"Jokoaren aholkuek zein botoi erakusten dituzten. Automatikoak azkenekoz erabilitako gailua "
+"jarraitzen du: aginteko botoiak (Xbox edo PlayStation), edo zure teklak eta sagua. Ikonoek "
+"birdoitutako botoiak jarraitzen dituzte."
+
+msgctxt "UI_SET_ICONS_AUTO"
+msgid "Automatic"
+msgstr "Automatikoa"
+
+msgctxt "UI_SET_ICONS_KEYBOARD"
+msgid "Keyboard"
+msgstr "Teklatua"
+
 msgctxt "UI_SET_PAD_RUMBLE"
 msgid "Gamepad rumble"
 msgstr "Gamepad-aren dardara"
