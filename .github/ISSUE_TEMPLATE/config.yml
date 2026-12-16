@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help wiki
+    url: https://github.com/adriadam10/twoxy/wiki
+    about: Building from source, what boots so far, a FAQ and how to report a bug
+  - name: Question
+    url: https://github.com/adriadam10/twoxy/discussions/categories/q-a
+    about: Building, setting up and running

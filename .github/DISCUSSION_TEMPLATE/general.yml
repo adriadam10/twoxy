@@ -1,0 +1,10 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **A crash, an error, a glitch or a slowdown?** Open an issue with the [bug report](https://github.com/adriadam10/twoxy/issues/new?template=bug_report.yml) or [performance](https://github.com/adriadam10/twoxy/issues/new?template=performance.yml) form and attach `Logs/console.log`.
+  - type: textarea
+    attributes:
+      label: Message
+    validations:
+      required: true

@@ -1,0 +1,22 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **A crash, an error or a glitch?** Open an [issue with the bug report form](https://github.com/adriadam10/twoxy/issues/new?template=bug_report.yml) and attach `Logs/console.log`.
+        Many questions are already answered in the [FAQ](https://github.com/adriadam10/twoxy/wiki/FAQ) (how far it boots, which disc, building from source) and on the [Status](https://github.com/adriadam10/twoxy/wiki/Status) page.
+  - type: checkboxes
+    attributes:
+      label: Before asking
+      options:
+        - label: I read the FAQ and searched the earlier discussions
+          required: true
+  - type: input
+    attributes:
+      label: Version
+      description: The commit you built, or the release you use, if it matters
+      placeholder: 1a2b3c4
+  - type: textarea
+    attributes:
+      label: Question
+    validations:
+      required: true

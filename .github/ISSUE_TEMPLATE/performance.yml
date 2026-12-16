@@ -1,0 +1,59 @@
+name: Performance report
+description: A scene that does not hold 60 fps on your machine.
+title: "perf: "
+labels: [performance]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Play the scene once and restart the game, so the shader and pipeline caches are warm. Use the default settings unless you say otherwise below.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The commit you built, or the release you downloaded.
+      placeholder: 1a2b3c4
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and driver
+      placeholder: Radeon 660M (Mesa 26.2 RADV), RTX 3060 (NVIDIA 580.95)
+    validations:
+      required: true
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU and OS
+      placeholder: Ryzen 5 5600, Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: scene
+    attributes:
+      label: Scene
+      description: Where it happens (galaxy and star, menu, cutscene).
+      placeholder: Sky Station Galaxy, first star, at the start
+    validations:
+      required: true
+  - type: input
+    id: fps
+    attributes:
+      label: Frame rate
+      description: What you see there, and what it drops to.
+      placeholder: 60 fps, drops to 40 when the camera turns
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Settings and notes
+      description: Resolution, settings you changed, anything else that matters.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Attach `Logs/console.log` from that run.
+    validations:
+      required: true

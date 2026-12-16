@@ -1,0 +1,72 @@
+name: Bug report
+description: The build fails, or the game stops, crashes, renders wrongly or sounds wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        twoxy is early: check the wiki's [Status](https://github.com/adriadam10/twoxy/wiki/Status) page for how far the game boots, and search open and closed issues for the error text first; comment there if it is already reported.
+        Only the USA disc (`SB4E01`, revision 0) dumped from your own console is supported; issues about obtaining the game are closed.
+        A slow scene goes into the [Performance report](https://github.com/adriadam10/twoxy/issues/new?template=performance.yml) form.
+  - type: input
+    id: summary
+    attributes:
+      label: What happens
+      description: One sentence, with the exact error text if there is one.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The commit you built (`git rev-parse --short HEAD`), or the release you downloaded.
+      placeholder: 1a2b3c4
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: OS, CPU, GPU and driver version.
+      placeholder: Arch Linux, Ryzen 5 5600, RX 6600 (Mesa 26.2 RADV)
+    validations:
+      required: true
+  - type: dropdown
+    id: gpu
+    attributes:
+      label: GPU
+      description: The GPU the game runs on. It labels the issue, so reports from the same hardware end up together.
+      options:
+        - AMD (Radeon, Ryzen APU, Steam Deck, ROG Ally)
+        - NVIDIA (GeForce, RTX)
+        - Intel (Arc, Iris Xe, UHD)
+        - Apple (M series)
+        - Other or not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Building from source
+        - Boot or title screen
+        - Menus or file select
+        - In a galaxy
+        - Cutscene
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you did, settings you changed, and whether it happens every time.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Attach `Logs/console.log` (next to the executable with `portable.txt`, otherwise in the app data folder) and, after a crash, the folder of the same run in `Logs/`. A build failure needs the full build output. Screenshots help with rendering bugs.
+    validations:
+      required: true

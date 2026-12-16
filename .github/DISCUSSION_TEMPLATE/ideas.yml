@@ -1,0 +1,18 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One idea per discussion, please. Search the [earlier ideas](https://github.com/adriadam10/twoxy/discussions/categories/ideas) first and add to one if it is already there.
+        Not here: Nintendo's online services, and game versions other than the USA disc (`SB4E01`, revision 0) while the game does not boot ([FAQ](https://github.com/adriadam10/twoxy/wiki/FAQ)).
+  - type: checkboxes
+    attributes:
+      label: Before posting
+      options:
+        - label: I searched the earlier ideas and the FAQ
+          required: true
+  - type: textarea
+    attributes:
+      label: Idea
+      description: What it would do, and where (settings, in a galaxy, menus)
+    validations:
+      required: true
