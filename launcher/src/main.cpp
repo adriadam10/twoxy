@@ -237,6 +237,9 @@ int main(int, char **) {
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT) quit = true;
             if (L.shot_at) continue;
+            // F11 toggles fullscreen, as in mkw-recomp's launcher (runtime/ui/launcher/launcher.cpp)
+            if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_F11 && !e.key.repeat)
+                SDL_SetWindowFullscreen(L.win, !(SDL_GetWindowFlags(L.win) & SDL_WINDOW_FULLSCREEN));
             // The mouse comes in window units, the interface is laid out in pixels (DisplaySize below).
             SDL_ConvertEventToRenderCoordinates(L.ren, &e);
             ImGui_ImplSDL3_ProcessEvent(&e);
