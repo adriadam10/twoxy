@@ -57,10 +57,11 @@ void DspRegs_RaiseInterrupt() {
     g_pending.fetch_add(1, std::memory_order_relaxed);
 }
 
-void DspRegs_DeliverInterrupts() {
+namespace {
+void Deliver(bool atSwitch) {
     const uint32_t handler = g_handler.load(std::memory_order_relaxed);
     if (handler == 0 || t_delivering || g_pending.load(std::memory_order_relaxed) == 0 ||
-        !OS_HLE_InterruptsEnabled()) {
+        (!atSwitch && !OS_HLE_InterruptsEnabled())) {
         return;
     }
     t_delivering = true;
@@ -82,4 +83,13 @@ void DspRegs_DeliverInterrupts() {
     }
     OS_HLE_EndDeferredGuestCallbacks();
     t_delivering = false;
+}
+} // namespace
+
+void DspRegs_DeliverInterrupts() {
+    Deliver(false);
+}
+
+void DspRegs_DeliverInterruptsAtSwitch() {
+    Deliver(true);
 }

@@ -17,3 +17,8 @@ shots in `NAME/` and, with `--wav`, the sound in `NAME.wav`.
 
 The outcome is one of: `exit`, `fatal`, `crashed`, `killed_timeout` (the normal end of a timed boot), `killed_oom`,
 `stopped`, `running`.
+
+`launch.py` passes the environment through, so the runtime's debug variables work on a run:
+`TWOXY_JAUDIO_VOICES=1` logs each JAudio2 voice as it starts and ends (a voice "finished" with samples left was cut by
+the driver) and every poll that completed more than one AI DMA block. Sound is judged at `--speed 1`: with the turbo
+the host does not keep up with the audio thread and the driver cuts channels the console would not.

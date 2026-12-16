@@ -13,5 +13,7 @@ bool IsUcode(uint32_t code, uint32_t bytes);
 void Start(void (*send)(uint32_t mail, bool irq));
 // A mail from the CPU; a whole command runs at once, mixing a subframe when the driver says its voices are ready.
 void Receive(uint32_t mail);
+// Subframes (80 samples) mixed since boot: the clock of the TWOXY_JAUDIO_VOICES log.
+uint32_t MixedSubframes();
 
 } // namespace JAudioDsp

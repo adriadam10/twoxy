@@ -6,6 +6,7 @@
 #include "game_clock.h"
 #include "ax_dsp.h"
 #include "hle/dsp_regs.h"
+#include "jaudio_dsp.h"
 #include "music_attenuation.h"
 #include "runtime_log.h"
 
@@ -33,6 +34,8 @@ const uint32_t kAIDmaCallbackAddr = MKW_GADDR(807D69F8);
 constexpr int kMaxBlocksPerTick = 4;
 // Backlog (in blocks) tolerated before a catch-up block waits on an in-flight mix.
 constexpr double kMaxDeferredBlocks = 2.0;
+// Blocks of backlog that complete even while the guest has not re-queued the DMA since the last callback.
+constexpr double kMaxBlocksAwaitingInit = 4.0;
 // Most wall-clock time the AI catches up after a host stall or debugger pause. It bounds each
 // poll and the total backlog: a stall that lands while an earlier one is still draining adds to
 // what is owed, and owing more than the 120 ms output queue holds only drops the surplus there.
@@ -49,6 +52,8 @@ struct AIDmaState {
     uint32_t bytesLeft = 0;
     double accumulatorSeconds = 0.0;
     bool tickActive = false;
+    // A block completed and its callback ran, but the guest has not queued the next one (AIInitDMA) yet.
+    bool awaitingInit = false;
     bool loggedBackendFailure = false;
     bool loggedMissingCallback = false;
     bool loggedAccessFailure = false;
@@ -246,6 +251,7 @@ extern "C" void AIInitDMA_80123fcc(uint32_t start_addr, uint32_t length)
     g_ai.registerStartAddr = EncodeAIDmaStartRegister(start_addr);
     g_ai.length = EncodeAIDmaLengthRegister(length);
     g_ai.bytesLeft = g_ai.length;
+    g_ai.awaitingInit = false;
 }
 
 PPC_NATIVE_OVERRIDE_VOID(805DA3F0, AIInitDMA_80123fcc, (uint32_t start_addr, uint32_t length), (start_addr, length));
@@ -444,8 +450,18 @@ void Audio_HLE_Tick(CpuContext* ctx, uint32_t deltaMicros)
                 (deferWhileMixing && g_ai.accumulatorSeconds < blockDuration * kMaxDeferredBlocks)) {
                 break;
             }
+            // On the console the next block plays only after the guest queues it: JAudio2's sound thread does
+            // (AIInitDMA in JASDriver::updateDac), AX does inside the callback. Completing a second block before
+            // that thread has run drains JAudio2's spare DSP frames and its updateDSP kills the music's channels
+            // ("kill DSP channel"). A backlog of kMaxBlocksAwaitingInit blocks still completes, so a game that
+            // never re-queues does not stall.
+            if (g_ai.awaitingInit && g_ai.accumulatorSeconds < blockDuration * kMaxBlocksAwaitingInit) {
+                break;
+            }
             g_ai.accumulatorSeconds -= blockDuration;
             g_ai.bytesLeft = 0;
+            // Before the callback: AX re-queues inside it, which clears this again.
+            g_ai.awaitingInit = callback != 0;
         }
 
         // Everything below reads what the AX mix wrote (PushAudioBlock) or runs guest code
@@ -502,6 +518,13 @@ void Audio_HLE_Tick(CpuContext* ctx, uint32_t deltaMicros)
         if (++blocksCompleted >= kMaxBlocksPerTick) {
             break;
         }
+    }
+
+    // TWOXY_JAUDIO_VOICES: AI DMA blocks completed together, with no guest thread running between them.
+    static const bool logBursts = std::getenv("TWOXY_JAUDIO_VOICES") != nullptr;
+    if (logBursts && blocksCompleted > 1) {
+        RT_LOGF(RT_TAG_AUDIO, "jaudio: %d DMA blocks in one poll, subframe %u\n", blocksCompleted,
+                JAudioDsp::MixedSubframes());
     }
 
     {

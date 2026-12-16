@@ -493,3 +493,7 @@ void JAudioDsp::Receive(uint32_t m) {
     words[have++] = m;
     if (have == want) { want = 0; command(); }
 }
+
+uint32_t JAudioDsp::MixedSubframes() {
+    return mixed_subframes;
+}

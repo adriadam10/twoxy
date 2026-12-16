@@ -11,6 +11,7 @@
 #include "runtime_log.h"
 #include "os_internal.h"
 #include "guest_function_imports.h"
+#include "hle/dsp_regs.h"
 
 namespace {
 void LinkMutexToThread(uint32_t threadPtr, uint32_t mutexPtr)
@@ -160,6 +161,10 @@ extern "C" void SelectThread_801a9c08(CpuContext* ctx)
         cpu->gpr[3] = 0;
         return;
     }
+
+    // A DSP reply raised while the switching thread ran wakes its waiter before the choice below
+    // (JAudio2's sound thread, one reply per subframe).
+    DspRegs_DeliverInterruptsAtSwitch();
 
     // Check if we have a running thread
     if (runningContext != 0) {
