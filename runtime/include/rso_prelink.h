@@ -5,6 +5,14 @@
 
 #include <cstdint>
 
+// A relocation of a module into its own code: the word, its type (4 ADDR16_LO, 6 ADDR16_HA) and the address it
+// resolves to as the translator linked the module. Loaded elsewhere, the game writes the same with the difference.
+struct GuestRsoRelocation {
+    uint32_t word;
+    uint32_t type;
+    uint32_t value;
+};
+
 struct GuestRsoPrelink {
     const char* name;      // the module's short name (its build file name without extension)
     uint32_t load;         // where the translator linked the module file
@@ -17,6 +25,9 @@ struct GuestRsoPrelink {
     // function, which the translator calls directly.
     const uint32_t* importWords;
     uint32_t importCount;
+    uint32_t module;                          // the module's index: RsoLoadDelta(module) (guest_abi/rso_delta.h)
+    const GuestRsoRelocation* relocations;    // the section's relocations into the module, ascending
+    uint32_t relocationCount;
 };
 
 extern const uint32_t kGuestRsoPrelinkCount;

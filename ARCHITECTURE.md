@@ -142,7 +142,9 @@ flowchart LR
 ## SMG2 specifics
 
 - Code outside `main.dol`: the exception vectors the game copies to low memory, and the Home Menu module
-  (`HomeButtonMenuWrapperRSO.rso`), translated prelinked at the address the game loads it.
+  (`HomeButtonMenuWrapperRSO.rso`), translated prelinked at the address the game loads it in English. French and
+  Spanish load it 0x40 or 0x80 higher: its translated code adds the distance (`rso_delta.h`) to the addresses it
+  builds of itself, and its calls into itself are looked up at the prelinked address.
 - The runtime comes from Wiicompiled (a Mario Kart Wii recompilation); its replacements moved to SB4E01 addresses by
   symbol name, and the SDK structure offsets they read are checked against SB4E01's code
   (`tools/symbols/struct_offsets.py`).

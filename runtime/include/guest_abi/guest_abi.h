@@ -13,6 +13,7 @@
 #include "guest_abi/flat_memory.h"
 #include "guest_abi/exec_guard.h"
 #include "guest_abi/memory.h"
+#include "guest_abi/rso_delta.h"
 #include "isa/ppc_isa_quantized.h"
 #include "isa/ppc_isa_cr.h"
 #include "guest_abi/guest_cr.h"

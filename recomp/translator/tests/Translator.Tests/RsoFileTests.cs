@@ -1,5 +1,8 @@
 using System.Buffers.Binary;
 using System.Text;
+using Translator.Core.Disassembly;
+using Translator.Core.Ir;
+using Translator.Core.Lifting;
 using Translator.Core.Parsing.Rso;
 
 namespace Translator.Tests;
@@ -72,6 +75,67 @@ public sealed class RsoFileTests
         Assert.Equal("_prolog", starts[Base + 0x80]);
         Assert.Equal(new[] { (Base + 0x80, Base + 0x90) },
             image.ExecutableRanges.Select(static r => (r.Start, r.End)));
+    }
+
+    [Fact]
+    public void CodeRelocationsIntoTheModuleKeepTheirLinkedValues()
+    {
+        var image = RsoFile.Parse(BuildModule()).Link(Base, Bss, _ => Foo);
+
+        var relocations = image.InternalCodeRelocations();
+
+        Assert.Equal(new[]
+        {
+            new RsoCodeRelocation(Base + 0x80, Translator.Core.Parsing.Rel.RelocationType.R_PPC_ADDR16_HA, Bss + 4),
+            new RsoCodeRelocation(Base + 0x84, Translator.Core.Parsing.Rel.RelocationType.R_PPC_ADDR16_LO, Bss + 4),
+        }, relocations);
+    }
+
+    // What RsoRelocatable relies on: loaded `delta` away, the linked high half plus the delta and the linked low half
+    // still make the real address, whatever carry the game's own @ha takes (here 0x7FFC crosses 0x8000).
+    [Theory]
+    [InlineData(0x40u)]
+    [InlineData(0x80u)]
+    [InlineData(0x7FFCu)]
+    public void TheLinkedLowHalfWithTheHighHalfPlusTheDeltaIsTheRealAddress(uint delta)
+    {
+        var linked = RsoFile.Parse(BuildModule()).Link(Base, Bss, _ => Foo);
+        var moved = RsoFile.Parse(BuildModule()).Link(Base + delta, Bss + delta, _ => Foo);
+
+        var high = (Word(linked, Base + 0x80) & 0xFFFF) << 16;
+        var low = (uint)(short)(Word(linked, Base + 0x84) & 0xFFFF);
+        Assert.Equal(Bss + delta + 4, unchecked(high + delta + low));
+        var realHigh = (Word(moved, Base + delta + 0x80) & 0xFFFF) << 16;
+        var realLow = (uint)(short)(Word(moved, Base + delta + 0x84) & 0xFFFF);
+        Assert.Equal(Bss + delta + 4, unchecked(realHigh + realLow));
+    }
+
+    [Fact]
+    public void TheLifterAddsTheLoadDeltaOnlyToTheModulesHighHalves()
+    {
+        var image = RsoFile.Parse(BuildModule()).Link(Base, Bss, _ => Foo);
+        var lis = new PpcOperand[] { new PpcRegisterOperand("r3", 3), new PpcImmediateOperand(unchecked((short)0x80E0)) };
+        try
+        {
+            RsoRelocatable.Configure(new[] { image });
+            var lifted = new PpcLifter().Lift(new List<PpcInstruction>
+            {
+                PpcInstruction.Synthetic(Base + 0x80, 0x3C6080E0, "lis", lis),
+                PpcInstruction.Synthetic(Base + 0x8C, 0x3C6080E0, "lis", lis),   // not a relocation's
+            });
+
+            var moduleHigh = lifted[0].Ir;
+            Assert.Equal(2, moduleHigh.Count);
+            var add = Assert.IsType<IrBinary>(moduleHigh[1]);
+            Assert.Equal(("r3", "add", RsoRelocatable.DeltaKind, 0L), (add.Destination, add.Op, add.Right.Kind, add.Right.Constant!.Value));
+            Assert.Single(lifted[1].Ir);
+            Assert.Equal(0, RsoRelocatable.CodeModule(Base + 0x84));
+            Assert.Null(RsoRelocatable.CodeModule(Base + 0x90));
+        }
+        finally
+        {
+            RsoRelocatable.Configure(Array.Empty<RsoImage>());
+        }
     }
 
     [Fact]

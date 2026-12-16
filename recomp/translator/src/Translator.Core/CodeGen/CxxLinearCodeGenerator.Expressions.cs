@@ -2,6 +2,7 @@ using System;
 using Translator.Core.Ir;
 using Translator.Core.Analysis.Representation;
 using Translator.Core.Representation;
+using Translator.Core.Parsing.Rso;
 
 namespace Translator.Core.CodeGen;
 
@@ -118,6 +119,11 @@ public sealed partial class CxxLinearCodeGenerator
         if (val.Kind == "const" && val.Constant.HasValue)
         {
             return val.Constant.Value.ToString();
+        }
+
+        if (val.Kind == RsoRelocatable.DeltaKind && val.Constant.HasValue)
+        {
+            return $"RsoLoadDelta({val.Constant.Value})";   // guest_abi/rso_delta.h
         }
 
         if (val.Kind != "register" || val.RegisterName == null)

@@ -3,6 +3,7 @@
 #include "guest_abi/cpu_context.h"
 #include "guest_abi/exec_guard.h"
 #include "guest_abi/guest_region.h"
+#include "guest_abi/rso_delta.h"
 #include "isa/ppc_isa_config.h"
 #include "isa/ppc_isa_cr.h"
 
@@ -503,6 +504,7 @@ public:
         return lookupPublished_.load(std::memory_order_acquire);
     }
     static inline const TranslatedFunctionInfo* FindByAddressPtr(uint32_t address) {
+        address = RsoLinkedAddress(address);   // a moved RSO module's real address: its linked one
         if (!lookupPublished_.load(std::memory_order_acquire)) {
             return FindByAddressPtrSlow(address);
         }
@@ -859,6 +861,7 @@ inline void InvokeIndirectJump(uint32_t target, CpuContext* ctx, IndirectDispatc
     // This is essential for tail calls via bctr where the 'this' pointer (r3)
     // must be passed correctly to the target function.
     CpuContext* cpu = ctx ? ctx : &GetPersistentCpuContext();
+    target = RsoLinkedAddress(target);   // before the fast path: see rso_delta.h
     if (TryDispatchDirectIndirectTarget(target, cpu, site)) {
         return;
     }
@@ -881,6 +884,7 @@ MKW_PPC_NO_INLINE inline void InvokeIndirectCpuSlow(uint32_t target, CpuContext*
 
 inline void InvokeIndirectCpu(uint32_t target, CpuContext* ctx, IndirectDispatchSite* site) {
     CpuContext* cpu = ctx ? ctx : &GetPersistentCpuContext();
+    target = RsoLinkedAddress(target);   // before the fast path: see rso_delta.h
     if (TryDispatchDirectIndirectTarget(target, cpu, site)) {
         return;
     }

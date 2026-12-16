@@ -113,6 +113,11 @@ if (functionMap is not null && project is { Inputs.Rso.Count: > 0 })
         functionMap = functionMap.WithEntries(module.FunctionStarts(), module.Module.ShortName);
     }
 }
+if (project is { Inputs.Rso.Count: > 0 })
+{
+    // Their code follows the address the game loads them to (RsoRelocatable).
+    RsoRelocatable.Configure(rsoImages.Value);
+}
 var image = new Lazy<ProgramImage>(LoadImage);
 var canonicalIrStore = new CanonicalIrStore();
 // Hoisted out of the translator factory so the base pipeline can prewarm the

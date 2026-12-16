@@ -1,8 +1,10 @@
-// RSO modules: the translator prelinks each module of recomp.yml inputs.rso at the address the
-// game loads it to and translates that code (Translator.Core/Parsing/Rso). Both addresses come
-// from the game's heap, so these natives wrap the SDK's linker and compare what it writes with the
-// prelinked copy (generated/rso_prelink.cpp); a difference stops the game with the real addresses,
-// since translated code that is not the code in memory would fail far from the cause.
+// RSO modules: the translator prelinks each module of recomp.yml inputs.rso at an address the game
+// may load it to and translates that code (Translator.Core/Parsing/Rso). Both addresses come from
+// the game's heap and move with what it loaded before (SMG2's HomeButtonMenuWrapperRSO: +0x40 in
+// French, +0x80 in Spanish), so the translated code follows the load delta these natives set
+// (guest_abi/rso_delta.h). They wrap the SDK's linker and compare what it writes with the prelinked
+// copy (generated/rso_prelink.cpp) moved by that delta; a difference stops the game with the
+// addresses, since translated code that is not the code in memory would fail far from the cause.
 //   RSOLinkListFixed(module, bss, fixed) (Garigari's LinkList, 0x80550D10, reached from
 //   RSOLinkList): every code word except the ones an import patches.
 //   RSOLinkJump(module, static, buffer) (0x805510D0): each import branch, which the game points at
@@ -92,7 +94,19 @@ struct Differences {
     }
 };
 
+// The word the game's linker writes at a relocation into the module, loaded `delta` away from the linked address:
+// the relocated half of the linked word, recomputed.
+uint32_t RelocatedWord(uint32_t linked, const GuestRsoRelocation& relocation, uint32_t delta) {
+    const uint32_t value = relocation.value + delta;
+    const uint32_t half = relocation.type == 6u ? ((value + 0x8000u) >> 16) & 0xFFFFu : value & 0xFFFFu;
+    return (linked & 0xFFFF0000u) | half;
+}
+
 }  // namespace
+
+uint32_t g_guestRsoLoadDelta[kGuestRsoMaxModules] = {};
+GuestRsoMovedRange g_guestRsoMoved[kGuestRsoMaxMoved] = {};
+uint32_t g_guestRsoMovedCount = 0;
 
 extern "C" void RSOLinkListFixed_HLE_80550d10(CpuContext* ctx) {
     const uint32_t module = ctx->gpr[3];
@@ -110,19 +124,38 @@ extern "C" void RSOLinkListFixed_HLE_80550d10(CpuContext* ctx) {
             continue;
         }
         known = true;
-        if (module != prelink.load || bss != prelink.bss) {
+        // Loaded elsewhere, the translated code follows (rso_delta.h) as long as the module and its bss moved
+        // together: one high half may serve both, as the translator linked them
+        const uint32_t delta = module - prelink.load;
+        if (bss - prelink.bss != delta || prelink.module >= kGuestRsoMaxModules) {
             std::ostringstream os;
             os << name << " linked at module 0x" << std::hex << module << ", bss 0x" << bss
                << "; prelinked at module 0x" << prelink.load << ", bss 0x" << prelink.bss
-               << " (recomp.yml inputs.rso load_address / bss_address)";
+               << ": the module and its bss moved by different amounts (recomp.yml inputs.rso)";
             StopOnMismatch(ctx, os.str());
         }
+        g_guestRsoLoadDelta[prelink.module] = delta;
+        if (delta != 0) {
+            bool listed = false;
+            for (uint32_t m = 0; m < g_guestRsoMovedCount; ++m) {
+                if (g_guestRsoMoved[m].start == prelink.codeAddress + delta) listed = true;
+            }
+            if (!listed && g_guestRsoMovedCount < kGuestRsoMaxMoved) {
+                g_guestRsoMoved[g_guestRsoMovedCount++] = {prelink.codeAddress + delta, prelink.codeWords * 4, delta};
+            }
+        }
         Differences differences;
+        uint32_t r = 0;   // the next relocation into the module (ascending)
         for (uint32_t k = 0; k < prelink.codeWords; ++k) {
-            const uint32_t address = prelink.codeAddress + 4 * k;
-            const uint32_t game = Memory::Read32(address);
-            if (game != prelink.code[k] && !IsImportWord(prelink, address)) {
-                differences.Add(address, game, prelink.code[k]);
+            const uint32_t address = prelink.codeAddress + 4 * k;   // as linked
+            const uint32_t game = Memory::Read32(address + delta);
+            uint32_t expected = prelink.code[k];
+            while (r < prelink.relocationCount && prelink.relocations[r].word < address) ++r;
+            if (r < prelink.relocationCount && prelink.relocations[r].word == address) {
+                expected = RelocatedWord(expected, prelink.relocations[r], delta);
+            }
+            if (game != expected && !IsImportWord(prelink, address)) {
+                differences.Add(address + delta, game, expected);
             }
         }
         if (differences.count != 0) {
@@ -132,9 +165,10 @@ extern "C" void RSOLinkListFixed_HLE_80550d10(CpuContext* ctx) {
             StopOnMismatch(ctx, os.str());
         }
         RT_LOG(RT_TAG_OS) << "RSO " << prelink.name << ": linked at 0x" << std::hex << module << ", bss 0x" << bss
-                          << ", code 0x" << prelink.codeAddress << "+" << std::dec << prelink.codeWords
-                          << " words as prelinked (" << prelink.importCount << " import words checked at RSOLinkJump)"
-                          << std::endl;
+                          << " (0x" << delta << " from the translator's), code 0x" << prelink.codeAddress + delta
+                          << "+" << std::dec << prelink.codeWords << " words as prelinked with "
+                          << prelink.relocationCount << " relocations recomputed (" << prelink.importCount
+                          << " import words checked at RSOLinkJump)" << std::endl;
     }
     if (!known) {
         RT_LOG(RT_TAG_OS) << "RSO " << name << " linked at 0x" << std::hex << module
@@ -150,7 +184,8 @@ extern "C" void RSOLinkJump_HLE_805510d0(CpuContext* ctx) {
 
     for (uint32_t i = 0; i < kGuestRsoPrelinkCount; ++i) {
         const GuestRsoPrelink& prelink = kGuestRsoPrelinks[i];
-        if (!prelink.code || prelink.load != module) {
+        const uint32_t delta = prelink.module < kGuestRsoMaxModules ? g_guestRsoLoadDelta[prelink.module] : 0;
+        if (!prelink.code || prelink.load + delta != module) {
             continue;
         }
         Differences differences;
@@ -160,13 +195,13 @@ extern "C" void RSOLinkJump_HLE_805510d0(CpuContext* ctx) {
                 continue;  // an address built with lis/addi: the translated code folds the DOL one in
             }
             ++branches;
-            const uint32_t address = prelink.importWords[k] & ~3u;
-            const uint32_t game = Memory::Read32(address);
+            const uint32_t address = prelink.importWords[k] & ~3u;   // as linked
+            const uint32_t game = Memory::Read32(address + delta);
             const uint32_t prelinked = prelink.code[(address - prelink.codeAddress) / 4];
             const bool sameKind = (game >> 26) == 18 && (game & 3u) == (prelinked & 3u);
             if (!sameKind ||
-                ThroughTrampoline(BranchTarget(address, game)) != BranchTarget(address, prelinked)) {
-                differences.Add(address, game, prelinked);
+                ThroughTrampoline(BranchTarget(address + delta, game)) != BranchTarget(address, prelinked)) {
+                differences.Add(address + delta, game, prelinked);
             }
         }
         if (differences.count != 0) {

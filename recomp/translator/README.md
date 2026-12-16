@@ -29,7 +29,7 @@ Discovery is purely recursive from the entry point unless the manifest provides 
 `function_map` (one `hexaddr name` per line) that seeds additional function boundaries. Unsupported
 instructions fail translation by default.
 
-See `projects/examples/generic-dol.yml` for a minimal manifest driven by `RECOMP_GENERIC_DOL`.
+See `recomp/games/examples/generic-dol.yml` for a minimal manifest driven by `RECOMP_GENERIC_DOL`.
 
 ## Prerequisites
 
@@ -58,7 +58,10 @@ SDK's relocatable code, loaded into the heap at run time) prelinked where the ga
 their imports resolved by name through the static module's `.sel`. Their code is translated with
 the DOL's and their exports and relocated code addresses seed the function map;
 `generate-data-init` writes `rso_prelink.cpp`, which the runtime's `RSOLinkListFixed` native
-compares with what the game links (`Parsing/Rso/`).
+compares with what the game links (`Parsing/Rso/`). The game may load a module elsewhere (another
+language's files before it): each `lis`/`addis` of an address inside the module or its bss is emitted
+plus the module's run-time distance (`RsoRelocatable.cs`, `RsoDelta` in the runtime), which the
+native sets after recomputing the module's relocations.
 -  `translation.function_map.path` - optional symbol map used as the discovery oracle.
 -  `translation.allow_unsupported_instructions` - off by default; enabling it emits runtime traps
 instead of failing, and such a build can never ship.

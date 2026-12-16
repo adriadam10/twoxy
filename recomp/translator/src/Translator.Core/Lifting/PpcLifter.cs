@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using Translator.Core.Disassembly;
 using Translator.Core.Ir;
+using Translator.Core.Parsing.Rso;
 
 namespace Translator.Core.Lifting;
 
@@ -33,6 +34,24 @@ public sealed partial class PpcLifter
             result.Add(new LiftedInstruction(ins, ir));
         }
         return result;
+    }
+
+    /// <summary>
+    /// A lis/addis whose immediate a prelinked RSO module's relocation into itself fills (ADDR16_HA): the high half
+    /// of an address in the module, which the game may have loaded elsewhere, so the result adds the module's load
+    /// delta (<see cref="RsoRelocatable"/>). Any other instruction is lifted as it is.
+    /// </summary>
+    private static IrInstruction[] WithRsoDelta(uint address, string destination, IrInstruction high)
+    {
+        if (RsoRelocatable.HighWordModule(address) is not { } module)
+        {
+            return new[] { high };
+        }
+        return new IrInstruction[]
+        {
+            high,
+            new IrBinary(destination, IrValue.Register(destination), new IrValue(RsoRelocatable.DeltaKind, Constant: module), "add"),
+        };
     }
 
     private static string NormalizeRegister(string name)
@@ -124,9 +143,9 @@ public sealed partial class PpcLifter
 
             case "lis" when ops.Count == 2:
                 {
-                    // lis rD, SIMM -> rD = SIMM << 16
+                    // lis rD, SIMM -> rD = SIMM << 16 (+ the module's load delta: RsoRelocatable)
                     var simm = Imm(1);
-                    return new[] { new IrAssign(Reg(0), IrValue.Imm(simm << 16)) };
+                    return WithRsoDelta(ins.Address, Reg(0), new IrAssign(Reg(0), IrValue.Imm(simm << 16)));
                 }
 
             case "addi" when ops.Count == 3:
@@ -1156,7 +1175,8 @@ public sealed partial class PpcLifter
             case "addis" when operands.Count == 3:
                 {
                     var imm = SignExtend16(ParseImmediate(operands[2])) << 16;
-                    return new[] { new IrBinary(operands[0], BaseOrZero(operands[1]), IrValue.Imm(imm), "add") };
+                    return WithRsoDelta(ins.Address, operands[0],
+                        new IrBinary(operands[0], BaseOrZero(operands[1]), IrValue.Imm(imm), "add"));
                 }
 
             case "lfdx":

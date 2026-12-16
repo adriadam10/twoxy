@@ -8,6 +8,7 @@ using Translator.Core.Ir;
 using Translator.Core.Analysis.Representation;
 using Translator.Core.Representation;
 using Translator.Core.Translation;
+using Translator.Core.Parsing.Rso;
 
 namespace Translator.Core.CodeGen;
 
@@ -672,7 +673,13 @@ public sealed partial class CxxLinearCodeGenerator
 
                         case IrJumpTable table:
                             var selectorExpr = ToExpression(IrValue.Register(table.Selector), types);
-                            body.AppendLine($"    switch (static_cast<uint32_t>({selectorExpr})) {{");
+                            // A table in a prelinked RSO module holds the addresses the game relocated it to: back
+                            // to the linked ones the cases name (RsoRelocatable)
+                            var tableModule = table.Cases.Count > 0 ? RsoRelocatable.CodeModule(table.Cases[0].TargetAddress) : null;
+                            var switchExpr = tableModule is { } m
+                                ? $"static_cast<uint32_t>({selectorExpr}) - RsoLoadDelta({m})"
+                                : $"static_cast<uint32_t>({selectorExpr})";
+                            body.AppendLine($"    switch (static_cast<uint32_t>({switchExpr})) {{");
                             foreach (var jt in table.Cases)
                             {
                                 var caseLabel = RequireLabel(jt.TargetLabel, labelNames, block.Label, signature.Name);

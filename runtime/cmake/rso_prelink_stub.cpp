@@ -3,4 +3,4 @@
 #include "rso_prelink.h"
 
 extern const uint32_t kGuestRsoPrelinkCount = 0u;
-extern const GuestRsoPrelink kGuestRsoPrelinks[] = {{"", 0u, 0u, 0u, 0u, nullptr, nullptr, 0u}};
+extern const GuestRsoPrelink kGuestRsoPrelinks[] = {{"", 0u, 0u, 0u, 0u, nullptr, nullptr, 0u, 0u, nullptr, 0u}};

@@ -32,6 +32,43 @@ public sealed class RsoImage
         .Where(static s => s.Executable && s.FileOffset != 0 && s.Size > 0)
         .Select(s => AddressRange.FromStartAndSize(BaseAddress + s.FileOffset, s.Size));
 
+    /// <summary>
+    /// The module's relocations into itself that land in its code, as linked: the instruction word, the relocation
+    /// type and the address it resolves to. The game loads the module wherever its file loader left it (SMG2's
+    /// HomeButtonMenuWrapperRSO moves with the language's LocalizeData files), so the translated code adds the
+    /// difference to every ADDR16_HA result (<see cref="RsoRelocatable"/>) and the runtime checks these words with it.
+    /// </summary>
+    public IReadOnlyList<RsoCodeRelocation> InternalCodeRelocations()
+    {
+        var result = new List<RsoCodeRelocation>();
+        foreach (var relocation in Module.InternalRelocations)
+        {
+            var word = BaseAddress + (relocation.Offset & ~3u);
+            if (!ExecutableRanges.Any(r => r.Contains(word)) || SectionAddress((int)relocation.Symbol) is not { } section)
+            {
+                continue;
+            }
+            if (relocation.Type is RelocationType.R_PPC_REL24 or RelocationType.R_PPC_REL14 or
+                RelocationType.R_PPC_NONE or RelocationType.R_RVL_NONE)
+            {
+                continue;   // a branch within the module moves with it
+            }
+            if (relocation.Type is not (RelocationType.R_PPC_ADDR16_HA or RelocationType.R_PPC_ADDR16_LO))
+            {
+                // ADDR16_HI pairs with ori, which a load-address difference would carry into the low half
+                throw new NotSupportedException(
+                    $"RSO {Module.ShortName}: relocation {relocation.Type} in code at 0x{word:X8} cannot follow the load address");
+            }
+            if ((relocation.Offset & 3) != 2)
+            {
+                throw new NotSupportedException(
+                    $"RSO {Module.ShortName}: {relocation.Type} at offset 0x{relocation.Offset:X} is not an instruction's immediate");
+            }
+            result.Add(new RsoCodeRelocation(word, relocation.Type, unchecked(section + relocation.Addend)));
+        }
+        return result;
+    }
+
     public uint? SectionAddress(int index)
     {
         if (index == AbsoluteSection)
@@ -107,3 +144,6 @@ public sealed class RsoImage
         return starts;
     }
 }
+
+/// <summary>A relocation in an RSO module's code: its word, its type and the address it resolves to as linked.</summary>
+public sealed record RsoCodeRelocation(uint Word, RelocationType Type, uint Value);

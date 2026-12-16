@@ -55,6 +55,23 @@ public static class RsoPrelinkTableEmitter
                     var branch = relocation.Type is RelocationType.R_PPC_REL24;
                     imports[word] = imports.TryGetValue(word, out var known) ? known || branch : branch;
                 }
+                // The module's relocations into itself in this section (address, type, linked value): with the
+                // game's load address the runtime recomputes them, as the translated code follows it
+                // (RsoRelocatable)
+                var relocSymbol = $"kRsoRelocs_{moduleIndex}_{section.Index}";
+                var relocs = module.InternalCodeRelocations()
+                    .Where(r => r.Word >= module.BaseAddress + section.FileOffset &&
+                                r.Word < module.BaseAddress + section.FileOffset + section.Size)
+                    .ToList();
+                sb.Append("static const GuestRsoRelocation ").Append(relocSymbol).Append("[] = {");
+                foreach (var r in relocs)
+                {
+                    sb.Append("\n    {0x").Append(r.Word.ToString("X8", CultureInfo.InvariantCulture)).Append("u, ")
+                      .Append(((int)r.Type).ToString(CultureInfo.InvariantCulture)).Append("u, 0x")
+                      .Append(r.Value.ToString("X8", CultureInfo.InvariantCulture)).Append("u},");
+                }
+                sb.Append(relocs.Count == 0 ? " {0u, 0u, 0u}\n};\n\n" : "\n};\n\n");
+
                 var importSymbol = $"kRsoImports_{moduleIndex}_{section.Index}";
                 sb.Append("static const uint32_t ").Append(importSymbol).Append("[] = {");
                 var column = 0;
@@ -69,14 +86,15 @@ public static class RsoPrelinkTableEmitter
                 sb.Append(imports.Count == 0 ? " 0u\n};\n\n" : "\n};\n\n");
                 entries.Add(string.Create(CultureInfo.InvariantCulture,
                     $"    {{\"{module.Module.ShortName}\", 0x{module.BaseAddress:X8}u, 0x{module.BssAddress:X8}u, " +
-                    $"0x{module.BaseAddress + section.FileOffset:X8}u, {words}u, {symbol}, {importSymbol}, {imports.Count}u}},"));
+                    $"0x{module.BaseAddress + section.FileOffset:X8}u, {words}u, {symbol}, {importSymbol}, {imports.Count}u, " +
+                    $"{moduleIndex}u, {relocSymbol}, {relocs.Count}u}},"));
             }
         }
 
         sb.Append("extern const uint32_t kGuestRsoPrelinkCount = ")
           .Append(entries.Count.ToString(CultureInfo.InvariantCulture)).Append("u;\n");
         sb.Append("extern const GuestRsoPrelink kGuestRsoPrelinks[] = {\n");
-        sb.Append(entries.Count == 0 ? "    {\"\", 0u, 0u, 0u, 0u, nullptr, nullptr, 0u},\n" : string.Join("\n", entries) + "\n");
+        sb.Append(entries.Count == 0 ? "    {\"\", 0u, 0u, 0u, 0u, nullptr, nullptr, 0u, 0u, nullptr, 0u},\n" : string.Join("\n", entries) + "\n");
         sb.Append("};\n");
         TrackedFs.WriteAllText(outputPath, sb.ToString());
     }
