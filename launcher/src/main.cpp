@@ -16,6 +16,7 @@
 #include "launcher_backdrop.h"
 #include "launcher_brand.h"
 #include "launcher_cfg.h"
+#include "launcher_mods_page.h"
 #include "launcher_settings.h"
 #include "launcher_logo.h"
 #include "launcher_proc.h"
@@ -40,7 +41,7 @@ struct Launcher {
     char game[PLAT_PATH_MAX] = "";   // WiiCompiled's path, empty when it is not found
     SDL_Process *running = nullptr;   // the game, while it runs
     char note[256] = "";              // the last game's end, when it was not a normal one
-    enum { PAGE_MAIN, PAGE_SETTINGS } page = PAGE_MAIN;
+    enum { PAGE_MAIN, PAGE_SETTINGS, PAGE_MODS } page = PAGE_MAIN;
     ImFont *head = nullptr;
 } L;
 
@@ -164,6 +165,7 @@ void page_main(float w, float h) {
     ImGui::PopFont();
     ImGui::Dummy(ImVec2(0, 8 * s));
     if (ImGui::Button(menu_text(UI_LAUNCH_SETTINGS), ImVec2(320 * s, 56 * s))) L.page = Launcher::PAGE_SETTINGS;
+    if (ImGui::Button(menu_text(UI_LAUNCH_MODS), ImVec2(320 * s, 56 * s))) L.page = Launcher::PAGE_MODS;
     if (!L.game[0]) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_WARN), "%s", menu_text(UI_LAUNCH_NO_GAME));
     if (L.note[0]) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_BAD), "%s", L.note);
     ImGui::End();
@@ -184,6 +186,7 @@ int main(int, char **) {
     plat_exe_dir(L.exe_dir, sizeof L.exe_dir);
     if (const char *e = getenv("TWOXY_LAUNCHER_SHOT")) L.shot_at = atol(e);
     if (const char *e = getenv("TWOXY_LAUNCHER_PAGE"); e && !strcmp(e, "settings")) L.page = Launcher::PAGE_SETTINGS;
+    if (const char *e = getenv("TWOXY_LAUNCHER_PAGE"); e && !strcmp(e, "mods")) L.page = Launcher::PAGE_MODS;
     if (!open_window()) {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "twoxy", "The launcher's window cannot open.", nullptr);
         return 1;
@@ -229,6 +232,8 @@ int main(int, char **) {
         backdrop_draw(ImGui::GetBackgroundDrawList(), (float)pw, (float)ph, L.page == Launcher::PAGE_MAIN);
         if (L.page == Launcher::PAGE_SETTINGS) {
             if (settings_page((float)pw, (float)ph, L.scale, L.head)) L.page = Launcher::PAGE_MAIN;
+        } else if (L.page == Launcher::PAGE_MODS) {
+            if (mods_page((float)pw, (float)ph, L.scale, L.head)) L.page = Launcher::PAGE_MAIN;
         } else {
             page_main((float)pw, (float)ph);
         }

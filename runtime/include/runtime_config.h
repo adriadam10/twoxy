@@ -94,6 +94,9 @@ struct RuntimeUserConfig {
     // it here instead of copying the pack, so an asset-only update is visible on the next launch.
     std::optional<std::string> retroRewindRoot;
     std::vector<std::string> overlayRoots;
+    // Texture packs (Dolphin's file names) loaded after texture_replacements/, first one wins; the launcher's Mods page
+    // writes it. Relative paths resolve against this file, as overlay_roots.
+    std::vector<std::string> textureRoots;
     // Controller mappings use Wii/GameCube button names as keys and up to two
     // comma-separated SDL-style physical button names ("south", or
     // "dpad_up,left_shoulder") as values; pressing either bound button counts.
@@ -338,7 +341,8 @@ inline void EnsureConfigFile() {
               "# dvd_root = \"D:\\\\MarioKartWii\\\\DATA\"\n"
               "# nand_root = \"D:\\\\WiiNand\"\n"
               "# retro_rewind_root = \"D:\\\\RetroRewind\\\\RetroRewind6\"\n"
-              "# overlay_roots = [\"D:\\\\RetroRewind\"]\n";
+              "# overlay_roots = [\"D:\\\\RetroRewind\"]\n"
+              "# texture_roots = [\"Mods/MyTexturePack\"]\n";
     RuntimeHostFile::WriteAtomically(path, output.str(), false);
 }
 
@@ -547,6 +551,12 @@ inline RuntimeUserConfig ParseConfigDocument(const toml::value& document) {
         }
     } else if (auto roots = FindConfigValue<std::string>(document, "paths", "overlay_roots")) {
         AppendOverlayRoots(config, *roots);
+    }
+    if (auto roots = FindConfigValue<std::vector<std::string>>(document, "paths", "texture_roots")) {
+        for (auto& root : *roots) {
+            root = Trim(root);
+            if (!root.empty()) config.textureRoots.push_back(std::move(root));
+        }
     }
 
     return config;
@@ -1164,6 +1174,10 @@ inline std::string DiscordClientId(std::string fallback = "1543984562369990706")
 
 inline const std::vector<std::string>& OverlayRoots() {
     return Get().overlayRoots;
+}
+
+inline const std::vector<std::string>& TextureRoots() {
+    return Get().textureRoots;
 }
 
 inline void LogLoadedConfig() {

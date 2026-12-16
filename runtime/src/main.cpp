@@ -74,12 +74,15 @@
 #include "gx_worker.h"
 #include "hle_stubs.h"
 #include "runtime_config.h"
+#include "nand_path.h"
 #include "runtime_log.h"
 #include "runtime_product.h"
 #include "game_clock.h"
 #include "recomp_mod_loader.h"
 #include <aurora/aurora.h>
 #include <aurora/gfx.h>
+#include <dolphin/gx.h>   // aurora/texture.hpp names GXTexObj without including it
+#include <aurora/texture.hpp>
 #include <dolphin/gx/GXAurora.h>
 #include <dolphin/vi.h>
 
@@ -1617,6 +1620,16 @@ int RuntimeMain(int argc, char** argv) {
         if (auroraInfo.initializationStatus != AURORA_INITIALIZATION_SUCCESS) {
             throw std::runtime_error(auroraInfo.initializationError != nullptr
                 ? auroraInfo.initializationError : "No supported graphics backend is available");
+        }
+        // Texture packs from [paths] texture_roots, over texture_replacements/ (priority 0): the first one listed
+        // gets the highest priority, as the first of overlay_roots wins.
+        if (auroraConfig.allowTextureReplacements) {
+            const auto& roots = RuntimeConfigFile::TextureRoots();
+            for (size_t i = 0; i < roots.size(); ++i) {
+                aurora::texture::load_replacement_directory(
+                    RuntimeNandPath::ResolveConfiguredPath(roots[i]),
+                    {.priority = static_cast<int32_t>(roots.size() - i)});
+            }
         }
         if (requestedBackend != BACKEND_AUTO && auroraInfo.backend != requestedBackend) {
             RT_LOG(RT_TAG_RUNTIME) << "graphics_api=\"" << backend
