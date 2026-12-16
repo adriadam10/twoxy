@@ -1,5 +1,5 @@
-// NAND/ISFS HLE: redirects Wii NAND paths (e.g. /title/00010004/524d4350/data/rksys.dat) to
-// <nand_root>\title\00010004\524d4350\data\rksys.dat on the host.
+// NAND/ISFS HLE: redirects Wii NAND paths (e.g. /title/00010000/53423445/data/GameData.bin) to
+// <nand_root>\title\00010000\53423445\data\GameData.bin on the host.
 
 #include "nand_internal.h"
 
@@ -87,7 +87,7 @@ uint32_t CurrentMkwTitleIdLo() {
 std::string CurrentNandDataDir() {
     char path[64];
     std::snprintf(path, sizeof(path), "/title/%08x/%08x/data",
-                  kNandTitleIdHi, CurrentMkwTitleIdLo());
+                  NandTitleIdHi(), CurrentMkwTitleIdLo());
     return path;
 }
 

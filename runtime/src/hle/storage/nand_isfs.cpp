@@ -115,7 +115,7 @@ static IosVector ReadIosVector(uint32_t vectorPtr, uint32_t index) {
 
 static uint64_t CurrentMkwTitleId() {
     uint32_t low = CurrentMkwTitleIdLo();
-    return (static_cast<uint64_t>(kNandTitleIdHi) << 32) | low;
+    return (static_cast<uint64_t>(NandTitleIdHi()) << 32) | low;
 }
 
 static bool WriteGuestBytes(uint32_t address, uint32_t size, const uint8_t* data, size_t dataSize) {
@@ -930,7 +930,7 @@ int32_t ISFS_OpenLib_Initialize(CpuContext* ctx) {
     
     // Create the title data directory if it doesn't exist
     char titleId[32];
-    std::snprintf(titleId, sizeof(titleId), "%08x", kNandTitleIdHi);
+    std::snprintf(titleId, sizeof(titleId), "%08x", NandTitleIdHi());
     char gameId[32];
     std::snprintf(gameId, sizeof(gameId), "%08x", CurrentMkwTitleIdLo());
     CreateDirectoryPath(GetNandBasePath() / "title" / titleId / gameId / "data");

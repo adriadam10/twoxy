@@ -10,22 +10,26 @@
 // reference them directly. PPC_NATIVE_OVERRIDE calls stay written out verbatim, not macro-generated,
 // because the C# translator regex-scans this file as raw text to decide which addresses to leave untranslated.
 
-// Returns the synchronous result verbatim.
-#define NAND_ASYNC_FWD_BODY(Name, Sync, params, sync_args)        \
-    extern "C" int32_t Name params {                              \
-        int32_t result = Sync sync_args;                          \
-        NandQueueIosCallback(callbackPtr, result, commandBlockPtr); \
-        return result;                                            \
+// As the library: an async call returns NAND_RESULT_OK once the request is issued and its outcome (a missing file,
+// a transferred count) reaches the guest only through the callback. Only a request refused up front for bad
+// arguments (NAND_RESULT_INVALID) fails synchronously, with no callback. Returning the outcome both ways made the
+// guest handle a failure twice: RFL's load of a missing RFL_DB.dat ran its synchronous -12 path and then its open
+// callback's (twoxy 16/12/2026).
+inline int32_t NandAsyncIssue(uint32_t callbackPtr, int32_t result, uint32_t commandBlockPtr) {
+    if (result == NAND_RESULT_INVALID || callbackPtr == 0) {
+        return result;
+    }
+    NandQueueIosCallback(callbackPtr, result, commandBlockPtr);
+    return NAND_RESULT_OK;
+}
+
+#define NAND_ASYNC_FWD_BODY(Name, Sync, params, sync_args)              \
+    extern "C" int32_t Name params {                                    \
+        return NandAsyncIssue(callbackPtr, Sync sync_args, commandBlockPtr); \
     }
 
-// Reports only success or failure: the transferred count travels to the guest
-// through the callback, so a non-negative result collapses to NAND_RESULT_OK.
-#define NAND_ASYNC_FWD_BODY_OKZERO(Name, Sync, params, sync_args) \
-    extern "C" int32_t Name params {                              \
-        int32_t result = Sync sync_args;                          \
-        NandQueueIosCallback(callbackPtr, result, commandBlockPtr); \
-        return (result < 0) ? result : NAND_RESULT_OK;            \
-    }
+// The transferred count travels to the guest through the callback too.
+#define NAND_ASYNC_FWD_BODY_OKZERO(Name, Sync, params, sync_args) NAND_ASYNC_FWD_BODY(Name, Sync, params, sync_args)
 
 NAND_ASYNC_FWD_BODY(NANDOpenAsync_HLE, NANDOpen_HLE,
     (uint32_t pathPtr, uint32_t fileInfoPtr, uint32_t mode, uint32_t callbackPtr, uint32_t commandBlockPtr),

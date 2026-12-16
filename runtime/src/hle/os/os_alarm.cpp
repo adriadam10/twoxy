@@ -444,8 +444,12 @@ PPC_NATIVE_OVERRIDE_VOID(805B44C0, OS__SetPeriodicAlarm_801a08e0, (CpuContext* c
 // RFLiIsWorking (RFL, the Mii library) lives here because its whole job is to
 // pump this file's alarm queue: RFLInitRes spins on it waiting for async RFL
 // work that only completes when the interrupt-driven alarmCheckCb_ fires.
-// Original at 0x80552D80 reads the "working" flag at RFL manager + 0x1B34,
-// returning 0 when the manager pointer (0x807D6388) is null.
+// Original at 0x80552D80 tail-calls RFLiGetWorking (0x80551A10), which reads the
+// "working" flag at RFL manager + 0x1B20 (lwz r3,6944(r3) in SB4E01's RFL; Mario
+// Kart Wii's RFL had it at + 0x1B34, where SMG2's keeps the last error reason),
+// returning 0 when the manager pointer (r13-3992 = 0x807D6388) is null. Reading
+// the old offset returned the -12 of a missing RFL_DB.dat as "working", and the
+// game sat on "Initializing Mii... Please wait" (twoxy 16/12/2026).
 extern "C" uint32_t RFLiIsWorking_HLE_800bd860()
 {
     // Alarm callbacks interrupt the caller; keep their register writes private.
@@ -463,7 +467,7 @@ extern "C" uint32_t RFLiIsWorking_HLE_800bd860()
 
     // Now return the actual "working" status
     const uint32_t kRflManagerPtrAddr = MKW_GADDR(807D6388);
-    constexpr uint32_t kWorkingFlagOffset = 0x1b34u;
+    constexpr uint32_t kWorkingFlagOffset = 0x1b20u;
 
     try {
         const uint32_t managerBase = ::Memory::Read32(kRflManagerPtrAddr);

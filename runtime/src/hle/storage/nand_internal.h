@@ -5,6 +5,7 @@
 #pragma once
 
 #include "hle_stubs.h"
+#include "disc_title.h"
 #include "nand_check_contract.h"
 #include "nand_commit.h"
 #include "hle/runtime_parse_helpers.h"
@@ -43,9 +44,9 @@
 #include <unistd.h>
 #endif
 
-// Mario Kart Wii Title ID
+// The running disc's title id (disc_title.h): saves go to /title/<hi>/<lo>/data.
 namespace {
-constexpr uint32_t kNandTitleIdHi = 0x00010004;
+inline uint32_t NandTitleIdHi() { return DiscTitleIdHi(); }
 inline uint32_t NandTitleIdLo() { return ::GuestRegion::CurrentFacts().gameCode; }
 } // anonymous namespace
 
