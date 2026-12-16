@@ -9,6 +9,7 @@ are what decides the next step (dev projects: herramientas-mkw). Reduced from mk
 Usage (heavy: under job, one run at a time):
   job run boot13 python3 tools/runner/launch.py boot13 --seconds 60 --why "what is expected and what each side means"
   python3 tools/runner/ctl.py boot13 shot build/run/boot13/now.png   # while it runs
+  ... launch.py boot14 --press 20:A --press 30:A   # emulated Remote buttons at 20 and 30 s
 """
 
 from __future__ import annotations
@@ -18,11 +19,31 @@ import os
 import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
+import ctl
 import report
 from paths import NATIVE, Run
+
+
+def press_at(run: Run, specs: list[str], started: float, proc: subprocess.Popen) -> None:
+    """Each SECONDS:BUTTON[:FRAMES] sent to the run's FIFO at its time, while the game runs."""
+    plan = []
+    for spec in specs:
+        when, button, *frames = spec.split(":")
+        plan.append((float(when), button, frames[0] if frames else "6"))
+    for when, button, frames in sorted(plan):
+        delay = started + when - time.time()
+        if delay > 0:
+            time.sleep(delay)
+        if proc.poll() is not None:
+            return
+        try:
+            ctl.send_raw(run, f"press {button} {frames}")
+        except (ctl.NotRunning, OSError) as e:
+            print(f"launch: press {button} at {when:g} s: {e}", file=sys.stderr)
 
 
 def main() -> int:
@@ -31,6 +52,13 @@ def main() -> int:
     ap.add_argument("--seconds", type=float, default=60, help="wall-clock limit (60)")
     ap.add_argument("--shot-every", type=int, default=600, help="a shot every N frames, 0 for none (600: 10 s at 60)")
     ap.add_argument("--why", default="", help="what the run is expected to show, written before it starts")
+    ap.add_argument(
+        "--press",
+        action="append",
+        default=[],
+        metavar="SECONDS:BUTTON[:FRAMES]",
+        help="press an emulated Remote button that many seconds after the start (ctl press), repeatable",
+    )
     ap.add_argument("--binary", default=str(NATIVE / "WiiCompiled"))
     ap.add_argument("--force", action="store_true", help="replace the files of a previous run with this name")
     a = ap.parse_args()
@@ -69,6 +97,8 @@ def main() -> int:
         proc = subprocess.Popen([a.binary, "--headless"], cwd=NATIVE, env=env, stdout=log, stderr=subprocess.STDOUT,
                                 stdin=subprocess.DEVNULL, start_new_session=True)
         timed_out = False
+        presses = threading.Thread(target=press_at, args=(run, a.press, started, proc), daemon=True)
+        presses.start()
         try:
             rc = proc.wait(timeout=a.seconds)
         except subprocess.TimeoutExpired:

@@ -4,7 +4,7 @@
 #include "hle/runtime_parse_helpers.h"
 #include "memory.h"
 #include "runtime_log.h"
-#include "wiimote_host.h"
+#include "wiimote_emu.h"
 
 #include <algorithm>
 #include <chrono>
@@ -64,7 +64,7 @@ uint64_t NowUs() {
 
 Bluetooth::Controller& ControllerFor(Device& device) {
     if (!device.controller) {
-        device.controller = std::make_unique<Bluetooth::Controller>(Wiimote::Host());
+        device.controller = std::make_unique<Bluetooth::Controller>(WiimoteEmu::Slots());
     }
     return *device.controller;
 }

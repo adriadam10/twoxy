@@ -5,6 +5,8 @@
 // made if missing. Ported from mkw-recomp's runtime/core/base/ctl.c (MIT, same author).
 //   shot PATH            the next presented frame as PNG (Aurora's aurora_request_shot)
 //   mem ADDR SIZE PATH   SIZE bytes of guest memory at ADDR (hex) to PATH
+//   press BUTTON [N]     holds an emulated Wii Remote button for N frames (6): A B 1 2 PLUS MINUS HOME UP DOWN LEFT
+//                        RIGHT, or the Nunchuk's C Z (wiimote_emu.cpp)
 //   frame                the GXCopyDisp count
 //   exit                 the run ends now, its log flushed, exit code 0
 // TWOXY_SHOT_DIR=<dir> with TWOXY_SHOT_EVERY=<n> (600): a shot every n GXCopyDisp, DIR/frame_NNNNNN.png, so a boot
@@ -22,6 +24,7 @@
 #include <thread>
 
 #include "guest_abi/memory_access.h"
+#include "wiimote_emu.h"
 
 #ifndef _WIN32
 #include <sys/stat.h>
@@ -61,6 +64,14 @@ void Run(char* line) {
         }
         std::fclose(out);
         RT_LOGF("ctl", "mem 0x%08lX: %lu bytes to %s\n", address, size, path);
+    } else if (!std::strcmp(cmd, "press") && *arg) {
+        char button[16];
+        unsigned frames = 6;
+        if (std::sscanf(arg, "%15s %u", button, &frames) >= 1 && WiimoteEmu::Press(button, frames)) {
+            RT_LOGF("ctl", "press %s for %u frames at frame %u\n", button, frames, frame);
+        } else {
+            RT_LOGF("ctl", "press %s: unknown button (A B 1 2 PLUS MINUS HOME UP DOWN LEFT RIGHT C Z)\n", arg);
+        }
     } else if (!std::strcmp(cmd, "frame")) {
         RT_LOGF("ctl", "frame %u\n", frame);
     } else if (!std::strcmp(cmd, "exit")) {

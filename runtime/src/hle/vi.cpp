@@ -8,6 +8,7 @@
 #include "fiber_manager.h"
 #include "platform/host_platform.h"
 #include "runtime_log.h"
+#include "wiimote_emu.h"
 #include "perf_stats.h"
 #include "late_tick_start.h"
 
@@ -272,7 +273,9 @@ void AdvanceRetrace(CpuContext* ctx, Clock::time_point retraceStamp, bool servic
     if (s_inAdvanceRetrace.exchange(true)) {
         return;
     }
-    
+    // The emulated Wii Remotes report the PC's input as it stood at this retrace.
+    WiimoteEmu::SampleInput();
+
     uint32_t preCb = 0;
     uint32_t postCb = 0;
     uint32_t retraceValue = 0;

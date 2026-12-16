@@ -29,6 +29,7 @@ MILESTONES = [
     ("first_frame", re.compile(r"\[gx\] GXCopyDisp #1 ")),
     ("home_menu_rso", re.compile(r"RSO HomeButtonMenuWrapperRSO: .*prelinked")),
     ("mii_library", re.compile(r"RVL_SDK - RFL ")),
+    ("wii_remote", re.compile(r"Wii Remote \d \(emulated.*\) connected")),
 ]
 FRAME = re.compile(r"GXCopyDisp #(\d+) |\[ctl\] .*\bframe (\d+)")
 END = re.compile(r"\[ctl\] exit at frame|\[runtime\] \S+ => 0x")
