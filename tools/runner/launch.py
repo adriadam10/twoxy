@@ -84,6 +84,8 @@ def main() -> int:
     ap.add_argument("--window", action="store_true", help="with its window, sound and dialogs (no --headless): the "
                     "mouse as the pointer; on a spare X server, DISPLAY=:99 SDL_VIDEODRIVER=x11")
     ap.add_argument("--binary", default=str(NATIVE / "WiiCompiled"))
+    ap.add_argument("--gdb", help="run the binary under `gdb -batch -x GDB` (its breakpoints, then `run`); the "
+                    "game's call chain is the host's (func_XXXXXXXX)")
     ap.add_argument("--force", action="store_true", help="replace the files of a previous run with this name")
     a = ap.parse_args()
     if a.route:
@@ -135,6 +137,8 @@ def main() -> int:
 
     with run.log.open("wb") as log:
         args = [a.binary] if a.window else [a.binary, "--headless"]
+        if a.gdb:
+            args = ["gdb", "-batch", "-x", str(Path(a.gdb).resolve()), "--args", *args]
         proc = subprocess.Popen(args, cwd=NATIVE, env=env, stdout=log, stderr=subprocess.STDOUT,
                                 stdin=subprocess.DEVNULL, start_new_session=True)
         timed_out = False

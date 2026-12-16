@@ -434,11 +434,26 @@ extern "C" int32_t NANDMove_HLE(uint32_t srcPathPtr, uint32_t dstPathPtr) {
     if (!IsDirectory(dstDirectoryHost)) {
         return NAND_RESULT_NOEXISTS;
     }
+    std::error_code ec;
+    // As IOS's rename (Dolphin's HostFileSystem::Rename, GPL-2.0-or-later): something of the same type at the
+    // destination is replaced, a file over a directory or the reverse is invalid. SMG2 saves by writing its
+    // GameData.bin in /tmp and moving it over the one it created in its home directory.
     if (PathExists(dstHost)) {
-        return NAND_RESULT_EXISTS;
+        const bool srcIsDir = IsDirectory(srcHost);
+        if (srcIsDir != IsDirectory(dstHost)) {
+            return NAND_RESULT_INVALID;
+        }
+        if (srcIsDir) {
+            std::filesystem::remove_all(dstHost, ec);
+        } else {
+            std::filesystem::remove(dstHost, ec);
+        }
+        if (ec) {
+            LogNandError("NANDMove", "cannot replace '%s': %s", dstHost.string().c_str(), ec.message().c_str());
+            return NAND_RESULT_UNKNOWN;
+        }
     }
 
-    std::error_code ec;
     std::filesystem::rename(srcHost, dstHost, ec);
     if (!ec) {
         return NAND_RESULT_OK;
