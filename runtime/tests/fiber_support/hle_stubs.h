@@ -7,7 +7,7 @@ void VI_HLE_PollRetrace(CpuContext*);
 void VI_HLE_WaitForNextRetracePoll();
 bool VI_HLE_IsAdvancingRetrace();
 void Audio_HLE_Poll(CpuContext*);
-void Audio_HLE_PollAtYield();
+bool GX_HLE_DeliverDrawDone();
 bool OS_HLE_InterruptsEnabled() noexcept;
 
 #define PPC_NATIVE_OVERRIDE_VOID(address, name, args, call)

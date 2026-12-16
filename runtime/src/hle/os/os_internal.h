@@ -19,6 +19,11 @@
 namespace OsHleInternal {
 
 extern std::atomic<bool> g_interrupts_enabled;
+// TWOXY_CHECK_RUNQUEUE's starvation report: OSSleepTicks calls and GXDrawDone calls so far (os_scheduler.cpp).
+extern std::atomic<uint32_t> g_sleepTicksCalls;
+extern std::atomic<uint32_t> g_drawDoneCalls;
+// TWOXY_CHECK_RUNQUEUE (os_runqueue_check.cpp): run-queue coherence and starvation, at every SelectThread.
+void CheckRunQueue(const CpuContext* cpu);
 // Tracks the current interrupt mask bits; stored as a 32-bit value for MMIO
 // tracking on the guest side. Default to 0 (no bits masked on startup).
 // OS____MaskInterrupts returns the pre-call value to the guest, so this is

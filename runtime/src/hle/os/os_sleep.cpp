@@ -253,6 +253,7 @@ extern "C" void OS__SleepTicks_HLE_801aaca8(CpuContext* ctx)
     }
 
     const uint64_t ticks = (static_cast<uint64_t>(cpu->gpr[3]) << 32) | cpu->gpr[4];
+    OsHleInternal::g_sleepTicksCalls.fetch_add(1, std::memory_order_relaxed);
     const int32_t irqState = OS__DisableInterrupts_801a65ac();
 
     try {

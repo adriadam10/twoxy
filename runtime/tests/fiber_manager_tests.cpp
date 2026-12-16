@@ -795,7 +795,7 @@ void VI_HLE_PollRetrace(CpuContext*) {}
 void VI_HLE_WaitForNextRetracePoll() { std::abort(); }
 bool VI_HLE_IsAdvancingRetrace() { return false; }
 void Audio_HLE_Poll(CpuContext*) {}
-void Audio_HLE_PollAtYield() {}
+bool GX_HLE_DeliverDrawDone() { return false; }
 void DspRegs_DeliverInterruptsAtSwitch() {}
 
 int main()

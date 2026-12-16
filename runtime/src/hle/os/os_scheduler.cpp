@@ -1,6 +1,7 @@
 // SelectThread scheduler, OSWakeupThread and the OSMutex primitives.
 
 #include <cstdint>
+#include <cstdlib>
 #include <iostream>
 
 #include "abi_bridge.h"
@@ -135,6 +136,7 @@ extern "C" void SelectThread_801a9c08(CpuContext* ctx)
     CpuContext* cpu = ctx ? ctx : &GetPersistentCpuContext();
     const uint32_t forceSwitch = cpu->gpr[3];
 
+    OsHleInternal::CheckRunQueue(cpu);
     ProcessSleepTimers(cpu);
 
     // Read scheduler state
@@ -158,13 +160,22 @@ extern "C" void SelectThread_801a9c08(CpuContext* ctx)
 
     if (currentContext != runningContext) {
         // Not in the running thread's context, return 0
+        static const bool report = std::getenv("TWOXY_CHECK_RUNQUEUE") != nullptr;
+        static uint32_t reports = 0;
+        if (report && runningContext != 0 && reports < 8) {   // the idle loop's callbacks skip legitimately
+            ++reports;
+            RT_LOGF(RT_TAG_OS, "runqueue: SelectThread(%u) skipped: current context 0x%08X, running 0x%08X, lr 0x%08X\n",
+                    forceSwitch, currentContext, runningContext, cpu->lr);
+        }
         cpu->gpr[3] = 0;
         return;
     }
 
     // A DSP reply raised while the switching thread ran wakes its waiter before the choice below
-    // (JAudio2's sound thread, one reply per subframe).
+    // (JAudio2's sound thread, one reply per subframe). The same for a finished GXDrawDone whose thread sleeps on
+    // FinishQueue.
     DspRegs_DeliverInterruptsAtSwitch();
+    GX_HLE_DeliverDrawDone();
 
     // Check if we have a running thread
     if (runningContext != 0) {
@@ -235,6 +246,9 @@ extern "C" void SelectThread_801a9c08(CpuContext* ctx)
 
             while (::Memory::Read32(kSchedulerPendingFlagAddr) == 0) {
                 ProcessSleepTimers(cpu);
+                if (GX_HLE_DeliverDrawDone() && ::Memory::Read32(kSchedulerPendingFlagAddr) != 0) {
+                    break;
+                }
                 // Dolphin models DSP audio DMA as an independent 4 kHz timing
                 // event.  Poll it from the guest scheduler instead of batching
                 // completed 3 ms DMA blocks at VI retrace cadence.  A completed

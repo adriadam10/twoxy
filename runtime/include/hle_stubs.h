@@ -22,6 +22,9 @@ void VI_HLE_SetLateTickStart(bool enabled);
 void VI_HLE_NoteDrawThread();
 void VI_HLE_NoteGuestWait();
 bool VI_HLE_IsAdvancingRetrace();
+// Raises the GX finish interrupt (flag, callback, FinishQueue wakeup) once the GX worker has finished a GXDrawDone that
+// put its thread to sleep; true when it did. Called at scheduler points (gx_stubs.cpp).
+bool GX_HLE_DeliverDrawDone();
 void VI_HLE_SetXfbReady(uint32_t xfbAddr); // Called by GXCopyDisp to signal EFB→XFB copy
 void Audio_HLE_Tick(CpuContext* ctx, uint32_t deltaMicros);
 void Audio_HLE_Poll(CpuContext* ctx);

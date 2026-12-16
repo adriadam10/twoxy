@@ -1,8 +1,15 @@
 #include "gx_internal.h"
 #include "runtime_log.h"
 #include "hle_stubs.h"
+#include "fiber_manager.h"
+#include "guest_interrupt_context.h"
+#include "gx_worker.h"
 
 extern "C" void __GXSetSUTexRegs();
+extern "C" void OSSleepThread_HLE_801aa9b8(CpuContext* ctx);
+extern "C" int32_t OS__DisableInterrupts_801a65ac();
+extern "C" int32_t OS__RestoreInterrupts_801a65d4(int32_t level);
+void OS_HLE_WakeupThreadNoReschedule(CpuContext* ctx, uint32_t waitQueue);
 
 // ============================================================================
 // FIFO Write Helpers
@@ -71,8 +78,83 @@ extern "C" void GX__SetDrawDone_805cbf40() {
 }
 PPC_NATIVE_OVERRIDE_VOID(805CBF40, GX__SetDrawDone_805cbf40, (), ());
 
+// GXDrawDone sleeps on FinishQueue until the finish interrupt, so on the console the GPU's time is the other threads'
+// time: a main thread that runs late never sleeps in its frame wait (MainLoopFramework's waitForTick), and the GPU
+// wait is the only time SMG2's lower-priority threads get. Its galaxy load runs at priority 17 on a
+// FunctionAsyncExecutor thread, below the main thread's 16: waiting on the host here kept that thread off the CPU for
+// good (a black screen after "Start" when the CPU was busy; 0 OSSleepTicks and 40 GXDrawDone in 2 s). So when another
+// thread is ready, the drain goes to the GX worker and this thread sleeps; GX_HLE_DeliverDrawDone raises the finish
+// interrupt at the next scheduler point after the worker is done. With nothing else ready it still waits here.
+namespace {
+const uint32_t kGxFinishQueueAddr = MKW_GADDR(807D68A8);    // FinishQueue, r13-2680 in GXDrawDone
+const uint32_t kOsRunQueueBitsAddr = MKW_GADDR(807D66F0);
+const uint32_t kOsRescheduleAddr = MKW_GADDR(807D66E8);      // OSDisableScheduler nesting
+constexpr uint32_t kOsCurrentContextAddr = 0x800000D4u;
+constexpr uint32_t kOsCurrentThreadAddr = 0x800000E4u;
+std::atomic<bool> g_drawDoneArrived{false};
+thread_local bool t_deliveringDrawDone = false;
+
+bool AnotherThreadCanRun() {
+    try {
+        const uint32_t thread = Memory::Read32(kOsCurrentThreadAddr);
+        return GxWorker::ShouldDefer() && Fiber::GuestFiberManager::IsInitialized() && thread != 0 &&
+               Memory::Read32(kOsCurrentContextAddr) == thread && Memory::Read32(kOsRescheduleAddr) == 0 &&
+               Memory::Read32(kOsRunQueueBitsAddr) != 0 && !VI_HLE_IsAdvancingRetrace();
+    } catch (...) {
+        return false;
+    }
+}
+} // namespace
+
+bool GX_HLE_DeliverDrawDone() {
+    if (t_deliveringDrawDone || !g_drawDoneArrived.exchange(false, std::memory_order_acq_rel)) {
+        return false;
+    }
+    t_deliveringDrawDone = true;
+    OS_HLE_BeginDeferredGuestCallbacks();
+    try {
+        GuestInterruptCallbackContext interrupt;
+        GX__FinishInterruptHandler_8016ed94();
+        OS_HLE_WakeupThreadNoReschedule(interrupt.get(), kGxFinishQueueAddr);
+    } catch (...) {
+        OS_HLE_EndDeferredGuestCallbacks();
+        t_deliveringDrawDone = false;
+        throw;
+    }
+    OS_HLE_EndDeferredGuestCallbacks();
+    t_deliveringDrawDone = false;
+    return true;
+}
+
+namespace OsHleInternal { extern std::atomic<uint32_t> g_drawDoneCalls; }
 extern "C" void GX__DrawDone_8016eab0() {
+    OsHleInternal::g_drawDoneCalls.fetch_add(1, std::memory_order_relaxed);
     VI_HLE_NoteDrawThread();
+    if (AnotherThreadCanRun()) {
+        try { Memory::Write8(kGxDrawDoneFlagAddr, 0); } catch (...) {}
+        GxWorker::Submit([] {
+            GXDrawDone();
+            g_drawDoneArrived.store(true, std::memory_order_release);
+        });
+        CpuContext* cpu = TryGetCpuContext();
+        if (cpu == nullptr) cpu = &GetPersistentCpuContext();
+        const uint32_t savedR3 = cpu->gpr[3];
+        const int32_t level = OS__DisableInterrupts_801a65ac();
+        // A refused sleep (OSSleepThread returns without switching) would spin here: after a few, wait on the host.
+        for (int sleeps = 0; Memory::Read8(kGxDrawDoneFlagAddr) == 0; ++sleeps) {
+            if (sleeps >= 64 || !AnotherThreadCanRun()) {
+                GxWorker::Sync(PerfStats::WaitSite::GXDrawDone);
+                GX_HLE_DeliverDrawDone();
+                break;
+            }
+            cpu->gpr[3] = kGxFinishQueueAddr;
+            OSSleepThread_HLE_801aa9b8(cpu);
+            GX_HLE_DeliverDrawDone();
+        }
+        OS__RestoreInterrupts_801a65d4(level);
+        cpu->gpr[3] = savedR3;
+        return;
+    }
     GX_SYNC_INLINE(PerfStats::WaitSite::GXDrawDone);
     try { Memory::Write8(kGxDrawDoneFlagAddr, 0); } catch (...) {}
     GXDrawDone(); GX__FinishInterruptHandler_8016ed94();

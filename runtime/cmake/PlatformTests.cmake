@@ -296,6 +296,7 @@ add_executable(mkw_fiber_manager_tests
   "${MKW_TEST_RUNTIME_DIR}/tests/fiber_manager_tests.cpp"
   "${MKW_TEST_RUNTIME_DIR}/src/fiber_manager.cpp"
   "${MKW_TEST_RUNTIME_DIR}/src/hle/os/os_scheduler.cpp"
+  "${MKW_TEST_RUNTIME_DIR}/src/hle/os/os_runqueue_check.cpp"
   "${MKW_TEST_RUNTIME_DIR}/src/hle/storage/nand_callbacks.cpp"
   "${MKW_TEST_RUNTIME_DIR}/src/hle/os/os_thread.cpp")
 target_include_directories(mkw_fiber_manager_tests PRIVATE
