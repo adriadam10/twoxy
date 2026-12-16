@@ -21,6 +21,7 @@
 #include "launcher_backdrop.h"
 #include "launcher_brand.h"
 #include "launcher_cfg.h"
+#include "app_icon.h"
 #include "launcher_gpu.h"
 #include "launcher_home.h"
 #include "launcher_mods_page.h"
@@ -126,6 +127,7 @@ bool open_window() {
     }
     const SDL_WindowFlags flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY | SDL_WINDOW_HIDDEN;
     L.win = SDL_CreateWindow(menu_text(UI_LAUNCH_TITLE), w, h, flags);
+    if (L.win) rt_log("launcher: window icon %s", AppIconSet(L.win) ? "set" : SDL_GetError());
     L.ren = L.win ? launcher_create_renderer(L.win) : nullptr;
     if (!L.ren) {
         rt_log("launcher: no window: %s", SDL_GetError());

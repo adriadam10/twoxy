@@ -31,4 +31,4 @@ read and written with `runtime/include/runtime_config.h`.
 | `src/` | The launcher's sources: entry point and main page (`main.cpp`), window and look (`launcher_renderer`, `launcher_look`, `launcher_backdrop`, `launcher_logo`, `launcher_brand`, `menu_look`), and, not built yet, the pages (`launcher.cpp`), game files (`launcher_setup`, `launcher_finddumps`), mods (`mods*`, `mod_page`) and updates (`launcher_update`) |
 | `src/shim/` | What the copied sources asked of mkw-recomp's runtime, written small for this program: `rt_log`, `launcher_plat` (files, the program's folder, the system's CJK and Thai fonts) |
 | `patches/` | `imgui-bidi.patch`, applied to the fetched Dear ImGui: Arabic lines drawn right to left |
-| `third_party/` | nanosvg, stb_image and the Roboto font (`third_party/README.md`) |
+| `third_party/` | stb_image and the Roboto font (`third_party/README.md`); nanosvg is the runtime's (`runtime/third_party/nanosvg`) |

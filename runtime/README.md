@@ -6,7 +6,7 @@ motion tricks).
 
 | Folder | What it is |
 |---|---|
-| `src/` | Entry point (`main.cpp`), the control FIFO, periodic shots and presses at set frames of a boot run (`ctl.cpp`, `TWOXY_CTL`, `TWOXY_SHOT_DIR`, `TWOXY_PRESS`), the game clock and its turbo speed (`game_clock.cpp`, `TWOXY_SPEED`), guest memory (`memory.cpp`, `guest_flat_memory*.cpp`), PowerPC helpers (`ppc_*.cpp`, `fpu_helpers.cpp`), the ABI bridge between translated and host code, audio backend, input, settings overlay, `--gpu-report` (`gpu_report.cpp`: the GPU Dawn would take for each graphics API, for the launcher) |
+| `src/` | Entry point (`main.cpp`), the control FIFO, periodic shots and presses at set frames of a boot run (`ctl.cpp`, `TWOXY_CTL`, `TWOXY_SHOT_DIR`, `TWOXY_PRESS`), the game clock and its turbo speed (`game_clock.cpp`, `TWOXY_SPEED`), guest memory (`memory.cpp`, `guest_flat_memory*.cpp`), PowerPC helpers (`ppc_*.cpp`, `fpu_helpers.cpp`), the ABI bridge between translated and host code, audio backend, input, settings overlay, the window icon from the logo (`app_icon.cpp`), `--gpu-report` (`gpu_report.cpp`: the GPU Dawn would take for each graphics API, for the launcher) |
 | `src/hle/` | Host versions of SDK functions (OS and its RSO linker, GX, DVD, NAND, VI, the DSP with AX and JAudio2 micro-codes, WPAD/KPAD), registered at guest addresses with `REGISTER_NATIVE_FUNCTION` / `PPC_NATIVE_OVERRIDE` |
 | `src/game/` | Natives on the game's own code for testing: the stage jump (`stage_jump.cpp`, `TWOXY_STAGE`) |
 | `src/glyphs/` | The button icons of the game's texts for the device in use: keys, mouse buttons, or the gamepad's own buttons (`include/glyphs.h`, `[controller] button_icons`) |

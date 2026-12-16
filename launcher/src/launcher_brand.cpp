@@ -1,16 +1,10 @@
 // The GitHub and Discord marks of the start screen (launcher_brand.h): their SVG paths from Simple Icons 13.21.0
-// (https://github.com/simple-icons/simple-icons, CC0-1.0), rasterised here by nanosvg (third_party/nanosvg, zlib) at the
+// (https://github.com/simple-icons/simple-icons, CC0-1.0), rasterised by nanosvg (runtime/src/app_icon.cpp) at the
 // size the screen needs, so the repository keeps them as text and they stay sharp at any scale. Both are used as their
 // owners allow, as links to the project's GitHub page and Discord server, unchanged and in one colour.
-#include <stdlib.h>
-#include <string.h>
-
 #include "launcher_brand.h"
 
-#define NANOSVG_IMPLEMENTATION
-#define NANOSVGRAST_IMPLEMENTATION
-#include "nanosvg/nanosvg.h"
-#include "nanosvg/nanosvgrast.h"
+#include "app_icon.h"
 
 static const char *const kSvg[BRAND_COUNT] = {
     // github.svg
@@ -38,15 +32,8 @@ static const char *const kSvg[BRAND_COUNT] = {
     "1.3332-.946 2.4189-2.1568 2.4189Z\"/></svg>",
 };
 
-// twoxy's logo, docs/images/logo.svg (our own drawing), embedded as text: the one source of the drawing.
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wc23-extensions"   // #embed in C++
-static const char kLogo[] = {
-#embed "../../docs/images/logo.svg"
-    , 0};
-#pragma clang diagnostic pop
-
-static const char *svg_of(Brand b) { return b == BRAND_LOGO ? kLogo : kSvg[b]; }
+// twoxy's logo, docs/images/logo.svg (our own drawing), embedded once by the runtime's app_icon.cpp.
+static const char *svg_of(Brand b) { return b == BRAND_LOGO ? kAppLogoSvg : kSvg[b]; }
 
 static struct {
     SDL_Texture *tex;
@@ -54,22 +41,10 @@ static struct {
 } g_icon[BRAND_COUNT];
 
 static SDL_Texture *make(SDL_Renderer *ren, Brand b, int px) {
-    char *text = strdup(svg_of(b));   // nsvgParse writes into its input
-    NSVGimage *img = text ? nsvgParse(text, "px", 96) : nullptr;
-    free(text);
-    NSVGrasterizer *rast = img ? nsvgCreateRasterizer() : nullptr;
-    unsigned char *pix = rast ? (unsigned char *)malloc((size_t)px * px * 4) : nullptr;
-    SDL_Texture *tex = nullptr;
-    if (pix) {
-        nsvgRasterize(rast, img, 0, 0, px / img->width, pix, px, px, px * 4);
-        SDL_Surface *s = SDL_CreateSurfaceFrom(px, px, SDL_PIXELFORMAT_ABGR8888, pix, px * 4);
-        tex = s ? SDL_CreateTextureFromSurface(ren, s) : nullptr;
-        if (tex) SDL_SetTextureScaleMode(tex, SDL_SCALEMODE_LINEAR);
-        SDL_DestroySurface(s);
-    }
-    free(pix);
-    nsvgDeleteRasterizer(rast);
-    nsvgDelete(img);
+    SDL_Surface *s = SvgSurface(svg_of(b), px);
+    SDL_Texture *tex = s ? SDL_CreateTextureFromSurface(ren, s) : nullptr;
+    if (tex) SDL_SetTextureScaleMode(tex, SDL_SCALEMODE_LINEAR);
+    SDL_DestroySurface(s);
     return tex;
 }
 

@@ -106,6 +106,7 @@ add_executable(twoxy-launcher
     ${I18N_C}            # the catalogs, in C for their designated initializers
     ${LAUNCHER_FONTS}    # made before menu_look.cpp embeds them
     ../runtime/third_party/pugixml/pugixml.cpp   # the Riivolution XML, read with the runtime's parser
+    ../runtime/src/app_icon.cpp                  # the logo, rasterised for the window icon and the main page
 )
 target_include_directories(twoxy-launcher PRIVATE src)
 # A window program on Windows, as mkw-recomp's mkw.exe (tools/build/build.py): started from Explorer or a shortcut

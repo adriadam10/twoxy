@@ -79,9 +79,9 @@ Source: <https://github.com/dolphin-emu/dolphin>
 
 ### Launcher libraries - zlib, MIT or public domain, Apache-2.0
 
-Vendored in `launcher/third_party/` (its `README.md`), unchanged, from mkw-recomp's copies:
-[nanosvg](https://github.com/memononen/nanosvg) @ 239e102e (zlib, Copyright (c) 2013-14 Mikko Mononen) and
-[stb_image](https://github.com/nothings/stb) v2.30 (MIT or public domain, Copyright (c) 2017 Sean Barrett). Fetched at
+Vendored unchanged from mkw-recomp's copies: [nanosvg](https://github.com/memononen/nanosvg) @ 239e102e (zlib,
+Copyright (c) 2013-14 Mikko Mononen) in `runtime/third_party/nanosvg` (the game and the launcher draw the logo with it)
+and, in `launcher/third_party/` (its `README.md`), [stb_image](https://github.com/nothings/stb) v2.30 (MIT or public domain, Copyright (c) 2017 Sean Barrett). Fetched at
 build time and built into the launcher: Dear ImGui (MIT), the tag Aurora pins, and Bubblegum Sans from
 [google/fonts](https://github.com/google/fonts) (SIL Open Font License 1.1, Copyright (c) 2011 Angel Koziupa and
 Alejandro Paul, `launcher/third_party/fonts/LICENSE-BubblegumSans.txt`).

@@ -63,6 +63,7 @@
 #include "guest_flat_memory.h"
 #include "gx_guest_write.h"
 #include "gpu_report.h"
+#include "app_icon.h"
 #include "memory.h"
 #include "system_bridge.h"
 #include "os_exit.h"
@@ -1663,6 +1664,15 @@ int RuntimeMain(int argc, char** argv) {
         if (auroraInfo.initializationStatus != AURORA_INITIALIZATION_SUCCESS) {
             throw std::runtime_error(auroraInfo.initializationError != nullptr
                 ? auroraInfo.initializationError : "No supported graphics backend is available");
+        }
+        {   // the game's window (Aurora's, the only one) shows the logo in the taskbar
+            int count = 0;
+            if (SDL_Window** windows = SDL_GetWindows(&count)) {
+                for (int i = 0; i < count; ++i)
+                    RT_LOG(RT_TAG_RUNTIME) << "window icon " << (AppIconSet(windows[i]) ? "set" : SDL_GetError())
+                                           << std::endl;
+                SDL_free(windows);
+            }
         }
         // Texture packs from [paths] texture_roots, over texture_replacements/ (priority 0): the first one listed
         // gets the highest priority, as the first of overlay_roots wins.
