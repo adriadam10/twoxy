@@ -8,10 +8,14 @@
 #
 # Usage: tools/imagen/dolphin_ref.sh NAME SECONDS [T:CMD]...
 #   T: seconds after the start; CMD: Dolphin's pipe input, "PRESS A", "RELEASE A", "PRESS B"..., and "SET MAIN X Y"
-#   (0..1, 0.5 the centre) to aim the pointer (the file select screen needs it)
+#   (0..1, 0.5 the centre) to aim the pointer (the file select screen needs it); measured on the file select screen,
+#   the pointer lands at about x = 1.31*X - 0.15, y = 1.2*Y - 0.17 of the picture (Mario's icon 0.28 0.39, its OK
+#   0.60 0.81, Start 0.69 0.88)
 #   e.g. NAME=title 45 "12:PRESS A" "13:RELEASE A" (A on the strap screen: the title by ~15 s)
 #   Writes build/ref/NAME.avi and build/ref/NAME_dsp.wav (the DSP's mix); compare with
 #   uv run tools/imagen/vsref.py SHOT.png build/ref/NAME.avi
+# DOLPHIN_STAGE=Galaxy:N: a new file enters that stage instead of the prologue (dolphin_stage.py, Dolphin's
+# TWOXY_STAGE); the game's save in Dolphin's NAND is moved to data.prev so file 1 is new (the prologue's route).
 # DOLPHIN: the dolphin-emu binary (default: the one in PATH). Without root it runs from the distribution's package
 # unpacked anywhere (its missing libraries alongside), with DOLPHIN_LIBS pointing at their folder.
 set -euo pipefail
@@ -24,7 +28,13 @@ work=$root/build/dolphin
 user=$work/user
 out=$root/build/ref
 rm -rf "$user/Dump"
-mkdir -p "$user/Config" "$user/Pipes" "$out"
+mkdir -p "$user/Config" "$user/Pipes" "$user/GameSettings" "$out"
+rm -f "$user/GameSettings/SB4E01.ini"
+if [ -n "${DOLPHIN_STAGE:-}" ]; then
+  python3 "$root/tools/imagen/dolphin_stage.py" "$DOLPHIN_STAGE" > "$user/GameSettings/SB4E01.ini"
+  data=$user/Wii/title/00010000/53423445/data
+  if [ -d "$data" ]; then rm -rf "$data.prev"; mv "$data" "$data.prev"; fi
+fi
 [ -p "$user/Pipes/pipe1" ] || mkfifo "$user/Pipes/pipe1"
 cat > "$user/Config/Dolphin.ini" <<'EOF'
 [Core]
