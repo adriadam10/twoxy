@@ -36,6 +36,8 @@ class Dol:
             for offset, address, size in zip(offsets, addresses, sizes, strict=True)
             if size
         ]
+        # The start addresses of the text sections (the header's first 7 entries; empty ones are left out above).
+        self.text = {address for address, size in zip(addresses[:7], sizes[:7], strict=True) if size}
 
     def read(self, address, size):
         for start, blob in self.sections:
