@@ -558,6 +558,195 @@ msgctxt "UI_PAD_RESET"
 msgid "Reset to the default buttons"
 msgstr "기본 버튼으로 되돌리기"
 
+msgctxt "UI_SET_TAB_ADVANCED"
+msgid "Advanced"
+msgstr "고급"
+
+msgctxt "UI_SET_TAB_HACKS"
+msgid "Hacks"
+msgstr "핵"
+
+msgctxt "UI_SET_ATTENUATE"
+msgid "Lower the music while other media plays"
+msgstr "다른 미디어가 재생되는 동안 음악 줄이기"
+
+msgctxt "UI_SET_ATTENUATE_DESC"
+msgid ""
+"The game's music gets quieter while another program plays video or music, and comes back when it "
+"stops."
+msgstr "다른 프로그램이 동영상이나 음악을 재생하는 동안 게임 음악이 작아지고, 끝나면 원래대로 돌아옵니다."
+
+msgctxt "UI_ADV_GRAPHICS"
+msgid "Graphics"
+msgstr "그래픽"
+
+msgctxt "UI_ADV_AUTO"
+msgid "Automatic"
+msgstr "자동"
+
+msgctxt "UI_ADV_API"
+msgid "Graphics API"
+msgstr "그래픽 API"
+
+msgctxt "UI_ADV_API_DESC"
+msgid "Automatic: the best one this PC has. Takes effect the next time the game starts."
+msgstr "자동: 이 PC에서 가장 좋은 것을 사용합니다. 다음에 게임을 시작할 때부터 적용됩니다."
+
+msgctxt "UI_ADV_GX_WORKER"
+msgid "Draw on a thread of its own"
+msgstr "전용 스레드에서 그리기"
+
+msgctxt "UI_ADV_GX_WORKER_DESC"
+msgid ""
+"The game's drawing is turned into GPU work on a thread of its own, which is faster. Turn it off "
+"only to compare when something draws wrong."
+msgstr "게임의 그리기를 전용 스레드에서 GPU 작업으로 변환하므로 더 빠릅니다. 무언가 잘못 그려질 때 비교하려는 경우에만 끄세요."
+
+msgctxt "UI_ADV_SKIP_PIPELINES"
+msgid "Skip draws while shaders compile"
+msgstr "셰이더 컴파일 중에는 그리기 건너뛰기"
+
+msgctxt "UI_ADV_SKIP_PIPELINES_DESC"
+msgid ""
+"While a new shader compiles, what it would draw is left out for a moment instead of the game "
+"stopping to wait for it: fewer stutters."
+msgstr "새 셰이더를 컴파일하는 동안 게임이 멈춰서 기다리는 대신, 그 셰이더가 그릴 것을 잠시 생략합니다. 끊김이 줄어듭니다."
+
+msgctxt "UI_ADV_COPY_FILTER"
+msgid "Disable the copy filter"
+msgstr "복사 필터 끄기"
+
+msgctxt "UI_ADV_COPY_FILTER_DESC"
+msgid ""
+"The console softens the picture a little when it copies it to the screen. On: the picture stays "
+"sharp; off: soft, as on the console."
+msgstr "본체는 화면으로 복사할 때 화면을 약간 부드럽게 만듭니다. 켜짐: 화면이 선명하게 유지됩니다. 꺼짐: 본체처럼 부드럽습니다."
+
+msgctxt "UI_ADV_LATE_TICK"
+msgid "Low-latency input"
+msgstr "저지연 입력"
+
+msgctxt "UI_ADV_LATE_TICK_DESC"
+msgid ""
+"Reads your input just before each frame instead of right after the last one, cutting input lag by "
+"about 10 ms. A frame that does not finish in time is shown one frame late: turn it off if you see "
+"stutter."
+msgstr ""
+"이전 프레임 직후가 아니라 각 프레임 직전에 입력을 읽어, 입력 지연을 약 10 ms 줄입니다. 제때 끝나지 못한 프레임은 한 프레임 늦게 표시됩니다. 끊김이 보이면 끄세요."
+
+msgctxt "UI_ADV_VBLANK"
+msgid "Pace frames on the display's refresh"
+msgstr "디스플레이 주사율에 맞춰 프레임 진행"
+
+msgctxt "UI_ADV_VBLANK_DESC"
+msgid ""
+"With VSync and frame interpolation, times each frame against the display's refresh instead of the "
+"game's: short system stalls drop fewer frames."
+msgstr "VSync와 프레임 보간을 사용할 때, 게임이 아닌 디스플레이의 주사율을 기준으로 각 프레임의 시간을 맞춥니다. 시스템이 잠깐 멈춰도 놓치는 프레임이 줄어듭니다."
+
+msgctxt "UI_ADV_TEXTURES"
+msgid "Textures"
+msgstr "텍스처"
+
+msgctxt "UI_ADV_TEX_REPLACE"
+msgid "Replace textures"
+msgstr "텍스처 교체"
+
+msgctxt "UI_ADV_TEX_REPLACE_DESC"
+msgid ""
+"Loads texture packs in Dolphin's format from the mods switched on and from "
+"UserData/texture_replacements. Takes effect the next time the game starts."
+msgstr "켜 둔 모드와 UserData/texture_replacements에서 Dolphin 형식의 텍스처 팩을 불러옵니다. 다음에 게임을 시작할 때부터 적용됩니다."
+
+msgctxt "UI_ADV_TEX_DUMP"
+msgid "Dump textures"
+msgstr "텍스처 덤프"
+
+msgctxt "UI_ADV_TEX_DUMP_DESC"
+msgid ""
+"Saves each texture the game uses that no pack replaces, named as its replacement would have to "
+"be, to make a pack. Needs Replace textures on."
+msgstr ""
+"게임이 사용하는 텍스처 중 어떤 팩도 교체하지 않는 것을, 교체 파일에 필요한 이름으로 저장합니다. 팩을 만들 때 사용합니다. 「텍스처 교체」가 켜져 있어야 합니다."
+
+msgctxt "UI_ADV_DIAGNOSTICS"
+msgid "Diagnostics"
+msgstr "진단"
+
+msgctxt "UI_ADV_DEBUG_OVERLAY"
+msgid "Debug overlay"
+msgstr "디버그 오버레이"
+
+msgctxt "UI_ADV_DEBUG_OVERLAY_DESC"
+msgid ""
+"Frame time graphs, frame interpolation health and renderer stats over the game; it shows the FPS "
+"too."
+msgstr "프레임 시간 그래프, 프레임 보간 상태, 렌더러 통계를 게임 위에 표시합니다. FPS도 함께 표시됩니다."
+
+msgctxt "UI_ADV_OPEN_LOGS"
+msgid "Open the logs folder"
+msgstr "로그 폴더 열기"
+
+msgctxt "UI_ADV_COPY_INFO"
+msgid "Copy system info"
+msgstr "시스템 정보 복사"
+
+msgctxt "UI_ADV_COPIED"
+msgid "Copied"
+msgstr "복사했습니다"
+
+msgctxt "UI_ADV_RESET"
+msgid "Reset settings"
+msgstr "설정 초기화"
+
+msgctxt "UI_ADV_RESET_ASK"
+msgid ""
+"Every setting goes back to its default, keyboard and gamepad included. The game's disc, the mods "
+"switched on and the languages stay."
+msgstr "키보드와 게임패드를 포함한 모든 설정이 기본값으로 돌아갑니다. 게임 디스크, 켜 둔 모드, 언어는 그대로 유지됩니다."
+
+msgctxt "UI_HACK_NOTE"
+msgid ""
+"Shortcuts for trying the game out: they change how it runs. Turn them off to play as on the "
+"console."
+msgstr "게임을 시험해 보기 위한 단축 기능입니다. 게임이 동작하는 방식이 바뀝니다. 본체와 똑같이 플레이하려면 끄세요."
+
+msgctxt "UI_HACK_TURBO"
+msgid "Turbo"
+msgstr "터보"
+
+msgctxt "UI_HACK_SPEED"
+msgid "Speed"
+msgstr "속도"
+
+msgctxt "UI_HACK_SPEED_DESC"
+msgid ""
+"The whole game this many times faster, as far as the PC keeps up: to get through menus and scenes "
+"quickly. x1: normal speed."
+msgstr "PC가 따라갈 수 있는 한도 안에서 게임 전체를 이 배율만큼 빠르게 합니다. 메뉴와 장면을 빠르게 넘길 때 쓰세요. x1: 기본 속도."
+
+msgctxt "UI_HACK_STAGE"
+msgid "Start in a galaxy"
+msgstr "특정 갤럭시에서 시작"
+
+msgctxt "UI_HACK_GALAXY"
+msgid "Galaxy"
+msgstr "갤럭시"
+
+msgctxt "UI_HACK_GALAXY_DESC"
+msgid ""
+"Picking a file on the file select screen goes straight into this galaxy instead of where the save "
+"would take it. The names are the disc's own."
+msgstr "파일 선택 화면에서 파일을 고르면 저장 데이터가 데려가는 곳 대신 이 갤럭시로 바로 들어갑니다. 이름은 디스크에 있는 그대로입니다."
+
+msgctxt "UI_HACK_MISSION"
+msgid "Mission"
+msgstr "미션"
+
+msgctxt "UI_HACK_STAR_SELECT"
+msgid "Choose on the star screen"
+msgstr "스타 선택 화면에서 고르기"
+
 #. Riivolution is a program's name
 msgctxt "UI_MODS_RIIVOLUTION"
 msgid "Riivolution: files %d, options %d"

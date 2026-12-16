@@ -2,6 +2,8 @@
 #include "launcher_cfg.h"
 
 #include <fstream>
+#include <sstream>
+#include <string>
 
 #include "shim/rt_log.h"
 
@@ -45,6 +47,37 @@ bool cfg_write(std::string_view section, std::string_view key, std::string_view 
     const bool ok = RuntimeConfigFile::WriteSettingFile(g_file, section, key, value);
     rt_log("launcher: [%.*s] %.*s = %.*s%s", (int)section.size(), section.data(), (int)key.size(), key.data(),
            (int)value.size(), value.data(), ok ? "" : " (not written)");
+    reload();
+    return ok;
+}
+
+bool cfg_reset() {
+    std::string kept, line, section;
+    {
+        std::ifstream in(g_file, std::ios::binary);
+        while (std::getline(in, line)) {
+            const size_t open = line.find_first_not_of(" \t");
+            if (open != std::string::npos && line[open] == '[') {
+                const size_t close = line.find(']', open);
+                section = line.substr(open + 1, close == std::string::npos ? 0 : close - open - 1);
+            }
+            // whole sections, kept line by line: a value spread over lines (overlay_roots) stays whole
+            if (section == "paths") kept += line + "\n";
+        }
+    }
+    while (kept.size() > 1 && kept.ends_with("\n\n")) kept.pop_back();   // the blank lines before the next section
+    std::ostringstream out;
+    out << kept;
+    if (g_cfg.launcherLanguage)
+        out << "\n[launcher]\nlanguage = " << RuntimeConfigFile::FormatString(*g_cfg.launcherLanguage) << "\n";
+    if (g_cfg.gameLanguage) out << "\n[game]\nlanguage = " << RuntimeConfigFile::FormatString(*g_cfg.gameLanguage) << "\n";
+    std::filesystem::path tmp = g_file;
+    tmp += ".tmp";
+    bool ok = static_cast<bool>(std::ofstream(tmp, std::ios::binary | std::ios::trunc) << out.str());
+    std::error_code ec;
+    if (ok) std::filesystem::rename(tmp, g_file, ec);
+    ok = ok && !ec;
+    rt_log("launcher: settings reset%s", ok ? "" : " (not written)");
     reload();
     return ok;
 }

@@ -14,3 +14,6 @@ const std::filesystem::path &cfg_user_dir();
 const RuntimeUserConfig &cfg();   // the file as last read (an absent or broken file: every value unset)
 // One key of one section, value already in TOML ("true", "0.5", "\"borderless\""); the file is read again after.
 bool cfg_write(std::string_view section, std::string_view key, std::string_view value);
+// Every setting back to the game's default: the file keeps only [paths] (the disc, the mods switched on) and the
+// languages of [launcher] and [game], as they were; the file is read again after.
+bool cfg_reset();

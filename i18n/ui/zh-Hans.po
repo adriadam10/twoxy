@@ -555,6 +555,193 @@ msgctxt "UI_PAD_RESET"
 msgid "Reset to the default buttons"
 msgstr "恢复默认按钮"
 
+msgctxt "UI_SET_TAB_ADVANCED"
+msgid "Advanced"
+msgstr "高级"
+
+msgctxt "UI_SET_TAB_HACKS"
+msgid "Hacks"
+msgstr "作弊"
+
+msgctxt "UI_SET_ATTENUATE"
+msgid "Lower the music while other media plays"
+msgstr "其他媒体播放时降低音乐音量"
+
+msgctxt "UI_SET_ATTENUATE_DESC"
+msgid ""
+"The game's music gets quieter while another program plays video or music, and comes back when it "
+"stops."
+msgstr "其他程序播放视频或音乐时，游戏音乐会变小，播放结束后恢复。"
+
+msgctxt "UI_ADV_GRAPHICS"
+msgid "Graphics"
+msgstr "图形"
+
+msgctxt "UI_ADV_AUTO"
+msgid "Automatic"
+msgstr "自动"
+
+msgctxt "UI_ADV_API"
+msgid "Graphics API"
+msgstr "图形 API"
+
+msgctxt "UI_ADV_API_DESC"
+msgid "Automatic: the best one this PC has. Takes effect the next time the game starts."
+msgstr "自动：使用这台电脑上最好的一种。下次启动游戏时生效。"
+
+msgctxt "UI_ADV_GX_WORKER"
+msgid "Draw on a thread of its own"
+msgstr "在独立线程中绘制"
+
+msgctxt "UI_ADV_GX_WORKER_DESC"
+msgid ""
+"The game's drawing is turned into GPU work on a thread of its own, which is faster. Turn it off "
+"only to compare when something draws wrong."
+msgstr "游戏的绘制会在独立线程中转换为 GPU 工作，速度更快。仅在有内容绘制错误、需要对比时才关闭。"
+
+msgctxt "UI_ADV_SKIP_PIPELINES"
+msgid "Skip draws while shaders compile"
+msgstr "着色器编译时跳过绘制"
+
+msgctxt "UI_ADV_SKIP_PIPELINES_DESC"
+msgid ""
+"While a new shader compiles, what it would draw is left out for a moment instead of the game "
+"stopping to wait for it: fewer stutters."
+msgstr "新着色器编译期间，它要绘制的内容会被暂时跳过，而不是让游戏停下来等待：卡顿更少。"
+
+msgctxt "UI_ADV_COPY_FILTER"
+msgid "Disable the copy filter"
+msgstr "禁用复制滤镜"
+
+msgctxt "UI_ADV_COPY_FILTER_DESC"
+msgid ""
+"The console softens the picture a little when it copies it to the screen. On: the picture stays "
+"sharp; off: soft, as on the console."
+msgstr "主机把画面复制到屏幕时会稍微柔化画面。开：画面保持锐利；关：柔和，与主机一致。"
+
+msgctxt "UI_ADV_LATE_TICK"
+msgid "Low-latency input"
+msgstr "低延迟输入"
+
+msgctxt "UI_ADV_LATE_TICK_DESC"
+msgid ""
+"Reads your input just before each frame instead of right after the last one, cutting input lag by "
+"about 10 ms. A frame that does not finish in time is shown one frame late: turn it off if you see "
+"stutter."
+msgstr "在每一帧之前读取你的输入，而不是在上一帧之后立即读取，可将输入延迟减少约 10 毫秒。未能按时完成的帧会晚一帧显示：如果出现卡顿，请关闭。"
+
+msgctxt "UI_ADV_VBLANK"
+msgid "Pace frames on the display's refresh"
+msgstr "按显示器刷新率控制帧节奏"
+
+msgctxt "UI_ADV_VBLANK_DESC"
+msgid ""
+"With VSync and frame interpolation, times each frame against the display's refresh instead of the "
+"game's: short system stalls drop fewer frames."
+msgstr "启用 VSync 和帧插值时，按显示器的刷新率而不是游戏的刷新率为每一帧计时：系统短暂停顿时丢的帧更少。"
+
+msgctxt "UI_ADV_TEXTURES"
+msgid "Textures"
+msgstr "纹理"
+
+msgctxt "UI_ADV_TEX_REPLACE"
+msgid "Replace textures"
+msgstr "替换纹理"
+
+msgctxt "UI_ADV_TEX_REPLACE_DESC"
+msgid ""
+"Loads texture packs in Dolphin's format from the mods switched on and from "
+"UserData/texture_replacements. Takes effect the next time the game starts."
+msgstr "从已启用的模组和 UserData/texture_replacements 加载 Dolphin 格式的纹理包。下次启动游戏时生效。"
+
+msgctxt "UI_ADV_TEX_DUMP"
+msgid "Dump textures"
+msgstr "导出纹理"
+
+msgctxt "UI_ADV_TEX_DUMP_DESC"
+msgid ""
+"Saves each texture the game uses that no pack replaces, named as its replacement would have to "
+"be, to make a pack. Needs Replace textures on."
+msgstr "保存游戏使用但没有任何纹理包替换的每张纹理，文件名为其替换文件应使用的名称，用于制作纹理包。需要开启“替换纹理”。"
+
+msgctxt "UI_ADV_DIAGNOSTICS"
+msgid "Diagnostics"
+msgstr "诊断"
+
+msgctxt "UI_ADV_DEBUG_OVERLAY"
+msgid "Debug overlay"
+msgstr "调试叠加层"
+
+msgctxt "UI_ADV_DEBUG_OVERLAY_DESC"
+msgid ""
+"Frame time graphs, frame interpolation health and renderer stats over the game; it shows the FPS "
+"too."
+msgstr "在游戏画面上显示帧时间图表、帧插值状态和渲染器统计信息，同时也会显示 FPS。"
+
+msgctxt "UI_ADV_OPEN_LOGS"
+msgid "Open the logs folder"
+msgstr "打开日志文件夹"
+
+msgctxt "UI_ADV_COPY_INFO"
+msgid "Copy system info"
+msgstr "复制系统信息"
+
+msgctxt "UI_ADV_COPIED"
+msgid "Copied"
+msgstr "已复制"
+
+msgctxt "UI_ADV_RESET"
+msgid "Reset settings"
+msgstr "重置设置"
+
+msgctxt "UI_ADV_RESET_ASK"
+msgid ""
+"Every setting goes back to its default, keyboard and gamepad included. The game's disc, the mods "
+"switched on and the languages stay."
+msgstr "所有设置恢复默认值，包括键盘和手柄。游戏光盘、已启用的模组和语言保持不变。"
+
+msgctxt "UI_HACK_NOTE"
+msgid ""
+"Shortcuts for trying the game out: they change how it runs. Turn them off to play as on the "
+"console."
+msgstr "用于试玩游戏的快捷功能：它们会改变游戏的运行方式。关闭后即可像在主机上一样游玩。"
+
+msgctxt "UI_HACK_TURBO"
+msgid "Turbo"
+msgstr "加速"
+
+msgctxt "UI_HACK_SPEED"
+msgid "Speed"
+msgstr "速度"
+
+msgctxt "UI_HACK_SPEED_DESC"
+msgid ""
+"The whole game this many times faster, as far as the PC keeps up: to get through menus and scenes "
+"quickly. x1: normal speed."
+msgstr "整个游戏加快到这个倍数，以电脑跟得上为限：用于快速跳过菜单和过场。x1：正常速度。"
+
+msgctxt "UI_HACK_STAGE"
+msgid "Start in a galaxy"
+msgstr "从指定银河开始"
+
+msgctxt "UI_HACK_GALAXY"
+msgid "Galaxy"
+msgstr "银河"
+
+msgctxt "UI_HACK_GALAXY_DESC"
+msgid ""
+"Picking a file on the file select screen goes straight into this galaxy instead of where the save "
+"would take it. The names are the disc's own."
+msgstr "在文件选择界面选择文件后，直接进入这个银河，而不是存档所在的位置。名称来自光盘本身。"
+
+msgctxt "UI_HACK_MISSION"
+msgid "Mission"
+msgstr "任务"
+
+msgctxt "UI_HACK_STAR_SELECT"
+msgid "Choose on the star screen"
+msgstr "在星星界面选择"
+
 #. Riivolution is a program's name
 msgctxt "UI_MODS_RIIVOLUTION"
 msgid "Riivolution: files %d, options %d"

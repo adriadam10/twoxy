@@ -12,6 +12,7 @@
 // pick of the run jumps; a later one (back to the file select) follows the file's progress.
 #include "hle_stubs.h"
 #include "memory.h"
+#include "runtime_config.h"
 #include "runtime_log.h"
 #include "guest_abi/dispatch.h"
 
@@ -67,12 +68,13 @@ struct Target {
     int scenario = -1;   // -1: the star select screen
 };
 
-// TWOXY_STAGE, read once; empty stage when unset.
+// TWOXY_STAGE, else Config.toml's [hacks] stage (the launcher's Hacks tab), read once; empty stage when unset.
 const Target& Wanted() {
     static const Target target = [] {
         Target t;
-        const char* value = std::getenv("TWOXY_STAGE");
-        if (!value || !*value) {
+        const char* env = std::getenv("TWOXY_STAGE");   // set, even empty, it wins: test runs keep their own
+        const std::string value = env ? env : RuntimeConfigFile::HackStage();
+        if (value.empty()) {
             return t;
         }
         t.stage = value;
@@ -81,7 +83,7 @@ const Target& Wanted() {
             t.stage.resize(colon);
         }
         if (t.stage.size() > 47) {   // PlayResultInStageHolder keeps 48 bytes
-            RT_LOGF("stage", "TWOXY_STAGE %s is longer than a stage name, ignored\n", value);
+            RT_LOGF("stage", "TWOXY_STAGE %s is longer than a stage name, ignored\n", value.c_str());
             t.stage.clear();
         }
         return t;

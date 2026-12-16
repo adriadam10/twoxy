@@ -1,5 +1,5 @@
-// The Settings page (launcher_settings.h): the game's Config.toml in three tabs, each row written to the file as soon
-// as it changes (launcher_cfg). A key the file does not have shows the default the game itself uses for it
+// The Settings page (launcher_settings.h): the game's Config.toml in tabs (Advanced and Hacks in launcher_more_tabs),
+// each row written to the file as soon as it changes (launcher_cfg). A key the file does not have shows the default the game itself uses for it
 // (runtime_config.h's accessors and main.cpp), so what the page says is what the game will do.
 #include "launcher_settings.h"
 
@@ -11,6 +11,7 @@
 
 #include "launcher_cfg.h"
 #include "launcher_keys.h"
+#include "launcher_more_tabs.h"
 #include "launcher_pad.h"
 #include "launcher_rows.h"
 #include "launcher_look.h"
@@ -94,6 +95,8 @@ void tab_sound(const RuntimeUserConfig &c) {
     volume(menu_text(UI_SET_SFX), "sound_effects_volume", std::clamp(c.audioSoundEffectsVolume.value_or(1.0f), 0.0f, 1.0f));
     volume(menu_text(UI_SET_VOICES), "voices_volume", std::clamp(c.audioVoicesVolume.value_or(1.0f), 0.0f, 1.0f));
     toggle(menu_text(UI_SET_MUTE), "audio", "muted", c.audioMuted.value_or(false));
+    toggle(menu_text(UI_SET_ATTENUATE), "audio", "attenuate_music_when_media_plays",
+           c.attenuateMusicWhenMediaPlays.value_or(false), menu_text(UI_SET_ATTENUATE_DESC));
 }
 
 void tab_controls(const RuntimeUserConfig &c) {
@@ -224,6 +227,8 @@ bool settings_page(float w, float h, float scale, ImFont *head) {
         if (ImGui::BeginTabItem(tab_name(UI_SET_TAB_SOUND, "sound"), nullptr, pick(1))) tab(tab_sound);
         if (ImGui::BeginTabItem(tab_name(UI_SET_TAB_CONTROLS, "controls"), nullptr, pick(2))) tab(tab_controls);
         if (ImGui::BeginTabItem(tab_name(UI_SET_TAB_LANGUAGE, "language"), nullptr, pick(3))) tab(tab_language);
+        if (ImGui::BeginTabItem(tab_name(UI_SET_TAB_ADVANCED, "advanced"), nullptr, pick(4))) tab(tab_advanced);
+        if (ImGui::BeginTabItem(tab_name(UI_SET_TAB_HACKS, "hacks"), nullptr, pick(5))) tab(tab_hacks);
         ImGui::EndTabBar();
         g_want_tab = -1;
     }

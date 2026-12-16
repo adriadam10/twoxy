@@ -117,6 +117,11 @@ struct RuntimeUserConfig {
     std::optional<int32_t> motionTrickSensitivity;
     std::optional<int32_t> muteHotkey;
     std::map<std::string, std::string> controllerExpressions;
+    // [hacks] speed: the game N times faster from the start (1..16, game_clock.h); stage: "Galaxy[:scenario]", the
+    // file picked on the file select screen goes straight there (game/stage_jump.cpp). TWOXY_SPEED and TWOXY_STAGE,
+    // when set (even empty), win over both, so test runs keep their own (tools/runner/launch.py sets them always).
+    std::optional<int32_t> hackSpeed;
+    std::optional<std::string> hackStage;
 };
 
 namespace RuntimeConfigFile {
@@ -561,6 +566,8 @@ inline RuntimeUserConfig ParseConfigDocument(const toml::value& document) {
         AppendOverlayRoots(config, *roots);
     }
     config.launcherLanguage = FindConfigValue<std::string>(document, "launcher", "language");
+    config.hackSpeed = FindConfigInt(document, "hacks", "speed");
+    config.hackStage = FindConfigValue<std::string>(document, "hacks", "stage");
     config.gameLanguage = FindConfigValue<std::string>(document, "game", "language");
     if (auto roots = FindConfigValue<std::vector<std::string>>(document, "paths", "texture_roots")) {
         for (auto& root : *roots) {
@@ -1198,6 +1205,8 @@ inline const std::vector<std::string>& TextureRoots() {
 }
 
 inline std::string LauncherLanguage() { return Get().launcherLanguage.value_or(""); }
+inline int32_t HackSpeed() { return Get().hackSpeed.value_or(1); }
+inline std::string HackStage() { return Get().hackStage.value_or(""); }
 inline std::string GameLanguage() { return Get().gameLanguage.value_or(""); }
 
 inline void LogLoadedConfig() {

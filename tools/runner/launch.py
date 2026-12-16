@@ -86,6 +86,8 @@ def main() -> int:
     ap.add_argument("--binary", default=str(NATIVE / "WiiCompiled"))
     ap.add_argument("--gdb", help="run the binary under `gdb -batch -x GDB` (its breakpoints, then `run`); the "
                     "game's call chain is the host's (func_XXXXXXXX)")
+    ap.add_argument("--keep-hacks", action="store_true", help="leave TWOXY_SPEED and TWOXY_STAGE unset: Config.toml's "
+                    "[hacks] (the launcher's Hacks tab) apply, and --speed and --stage do not")
     ap.add_argument("--force", action="store_true", help="replace the files of a previous run with this name")
     a = ap.parse_args()
     if a.route:
@@ -112,10 +114,11 @@ def main() -> int:
         env["TWOXY_SHOT_EVERY"] = str(a.shot_every)
     if a.wav:
         env["TWOXY_AUDIO_WAV"] = str(run.wav)
-    if a.speed != 1:
+    # Always set, so the [hacks] a player left in Config.toml (the launcher's Hacks tab) never reach a test run,
+    # unless --keep-hacks asks for exactly that.
+    if not a.keep_hacks:
         env["TWOXY_SPEED"] = str(a.speed)
-    if a.stage:
-        env["TWOXY_STAGE"] = a.stage
+        env["TWOXY_STAGE"] = a.stage or ""
     if a.point:
         env["TWOXY_POINT"] = a.point
     at_frame = [p[1:] for p in a.press if p.startswith("f")]

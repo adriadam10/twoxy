@@ -1,6 +1,8 @@
-// game_clock.cpp - the turbo speed's writer side (game_clock.h): TWOXY_SPEED at start and `ctl speed N`.
+// game_clock.cpp - the turbo speed's writer side (game_clock.h): TWOXY_SPEED (or Config.toml's [hacks] speed, the
+// launcher's Hacks tab) at start and `ctl speed N`.
 #include "game_clock.h"
 
+#include "runtime_config.h"
 #include "runtime_log.h"
 
 #include <algorithm>
@@ -32,8 +34,10 @@ int SetSpeed(int speed) {
 }
 
 void InitFromEnvironment() {
-    if (const char* value = std::getenv("TWOXY_SPEED"); value && *value) {
-        SetSpeed(static_cast<int>(std::strtol(value, nullptr, 10)));
+    if (const char* value = std::getenv("TWOXY_SPEED")) {   // set, it wins: test runs keep their own
+        if (*value) SetSpeed(static_cast<int>(std::strtol(value, nullptr, 10)));
+    } else if (const int32_t speed = RuntimeConfigFile::HackSpeed(); speed > 1) {
+        SetSpeed(speed);
     }
 }
 

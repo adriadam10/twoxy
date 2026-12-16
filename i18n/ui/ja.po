@@ -556,6 +556,195 @@ msgctxt "UI_PAD_RESET"
 msgid "Reset to the default buttons"
 msgstr "初期設定のボタンに戻す"
 
+msgctxt "UI_SET_TAB_ADVANCED"
+msgid "Advanced"
+msgstr "詳細設定"
+
+msgctxt "UI_SET_TAB_HACKS"
+msgid "Hacks"
+msgstr "ハック"
+
+msgctxt "UI_SET_ATTENUATE"
+msgid "Lower the music while other media plays"
+msgstr "ほかのメディアの再生中は音楽を下げる"
+
+msgctxt "UI_SET_ATTENUATE_DESC"
+msgid ""
+"The game's music gets quieter while another program plays video or music, and comes back when it "
+"stops."
+msgstr "ほかのプログラムが動画や音楽を再生している間、ゲームの音楽が小さくなり、終わると元に戻ります。"
+
+msgctxt "UI_ADV_GRAPHICS"
+msgid "Graphics"
+msgstr "グラフィックス"
+
+msgctxt "UI_ADV_AUTO"
+msgid "Automatic"
+msgstr "自動"
+
+msgctxt "UI_ADV_API"
+msgid "Graphics API"
+msgstr "グラフィックスAPI"
+
+msgctxt "UI_ADV_API_DESC"
+msgid "Automatic: the best one this PC has. Takes effect the next time the game starts."
+msgstr "自動：このPCで最適なものを使います。次にゲームを起動したときから有効になります。"
+
+msgctxt "UI_ADV_GX_WORKER"
+msgid "Draw on a thread of its own"
+msgstr "専用スレッドで描画する"
+
+msgctxt "UI_ADV_GX_WORKER_DESC"
+msgid ""
+"The game's drawing is turned into GPU work on a thread of its own, which is faster. Turn it off "
+"only to compare when something draws wrong."
+msgstr "ゲームの描画を専用スレッドでGPUの処理に変換するため、高速です。描画がおかしいときに比較する場合のみOFFにしてください。"
+
+msgctxt "UI_ADV_SKIP_PIPELINES"
+msgid "Skip draws while shaders compile"
+msgstr "シェーダーのコンパイル中は描画を省略する"
+
+msgctxt "UI_ADV_SKIP_PIPELINES_DESC"
+msgid ""
+"While a new shader compiles, what it would draw is left out for a moment instead of the game "
+"stopping to wait for it: fewer stutters."
+msgstr "新しいシェーダーのコンパイル中は、ゲームを止めて待つ代わりに、そのシェーダーが描画するものを一時的に省略します。カクつきが減ります。"
+
+msgctxt "UI_ADV_COPY_FILTER"
+msgid "Disable the copy filter"
+msgstr "コピーフィルターを無効にする"
+
+msgctxt "UI_ADV_COPY_FILTER_DESC"
+msgid ""
+"The console softens the picture a little when it copies it to the screen. On: the picture stays "
+"sharp; off: soft, as on the console."
+msgstr "本体は画面へコピーするとき、映像を少しぼかします。ON：映像はくっきりしたまま、OFF：本体と同じくやわらかい映像になります。"
+
+msgctxt "UI_ADV_LATE_TICK"
+msgid "Low-latency input"
+msgstr "低遅延入力"
+
+msgctxt "UI_ADV_LATE_TICK_DESC"
+msgid ""
+"Reads your input just before each frame instead of right after the last one, cutting input lag by "
+"about 10 ms. A frame that does not finish in time is shown one frame late: turn it off if you see "
+"stutter."
+msgstr ""
+"直前のフレームの直後ではなく、各フレームの直前に入力を読み取り、入力遅延を約10 ms短縮します。間に合わなかったフレームは1フレーム遅れて表示されます。カクつく場合はOFFにしてください。"
+
+msgctxt "UI_ADV_VBLANK"
+msgid "Pace frames on the display's refresh"
+msgstr "ディスプレイのリフレッシュに合わせてフレームを刻む"
+
+msgctxt "UI_ADV_VBLANK_DESC"
+msgid ""
+"With VSync and frame interpolation, times each frame against the display's refresh instead of the "
+"game's: short system stalls drop fewer frames."
+msgstr "VSyncとフレーム補間を使うとき、ゲームではなくディスプレイのリフレッシュに合わせて各フレームの時間を測ります。システムの短い停止でも落ちるフレームが減ります。"
+
+msgctxt "UI_ADV_TEXTURES"
+msgid "Textures"
+msgstr "テクスチャ"
+
+msgctxt "UI_ADV_TEX_REPLACE"
+msgid "Replace textures"
+msgstr "テクスチャを置き換える"
+
+msgctxt "UI_ADV_TEX_REPLACE_DESC"
+msgid ""
+"Loads texture packs in Dolphin's format from the mods switched on and from "
+"UserData/texture_replacements. Takes effect the next time the game starts."
+msgstr "ONにしたModとUserData/texture_replacementsから、Dolphin形式のテクスチャパックを読み込みます。次にゲームを起動したときから有効になります。"
+
+msgctxt "UI_ADV_TEX_DUMP"
+msgid "Dump textures"
+msgstr "テクスチャをダンプする"
+
+msgctxt "UI_ADV_TEX_DUMP_DESC"
+msgid ""
+"Saves each texture the game uses that no pack replaces, named as its replacement would have to "
+"be, to make a pack. Needs Replace textures on."
+msgstr ""
+"ゲームが使うテクスチャのうちどのパックでも置き換えられていないものを、置き換え用に必要な名前で保存します。パックを作るときに使います。「テクスチャを置き換える」がONである必要があります。"
+
+msgctxt "UI_ADV_DIAGNOSTICS"
+msgid "Diagnostics"
+msgstr "診断"
+
+msgctxt "UI_ADV_DEBUG_OVERLAY"
+msgid "Debug overlay"
+msgstr "デバッグオーバーレイ"
+
+msgctxt "UI_ADV_DEBUG_OVERLAY_DESC"
+msgid ""
+"Frame time graphs, frame interpolation health and renderer stats over the game; it shows the FPS "
+"too."
+msgstr "フレームタイムのグラフ、フレーム補間の状態、レンダラーの統計をゲーム画面に重ねて表示します。FPSも表示されます。"
+
+msgctxt "UI_ADV_OPEN_LOGS"
+msgid "Open the logs folder"
+msgstr "ログフォルダーを開く"
+
+msgctxt "UI_ADV_COPY_INFO"
+msgid "Copy system info"
+msgstr "システム情報をコピー"
+
+msgctxt "UI_ADV_COPIED"
+msgid "Copied"
+msgstr "コピーしました"
+
+msgctxt "UI_ADV_RESET"
+msgid "Reset settings"
+msgstr "設定をリセット"
+
+msgctxt "UI_ADV_RESET_ASK"
+msgid ""
+"Every setting goes back to its default, keyboard and gamepad included. The game's disc, the mods "
+"switched on and the languages stay."
+msgstr "キーボードとゲームパッドを含め、すべての設定が初期値に戻ります。ゲームのディスク、ONにしたMod、言語はそのままです。"
+
+msgctxt "UI_HACK_NOTE"
+msgid ""
+"Shortcuts for trying the game out: they change how it runs. Turn them off to play as on the "
+"console."
+msgstr "ゲームを試すためのショートカットです。ゲームの動作が変わります。本体と同じように遊ぶにはOFFにしてください。"
+
+msgctxt "UI_HACK_TURBO"
+msgid "Turbo"
+msgstr "ターボ"
+
+msgctxt "UI_HACK_SPEED"
+msgid "Speed"
+msgstr "速度"
+
+msgctxt "UI_HACK_SPEED_DESC"
+msgid ""
+"The whole game this many times faster, as far as the PC keeps up: to get through menus and scenes "
+"quickly. x1: normal speed."
+msgstr "PCが追いつく範囲で、ゲーム全体をこの倍率で高速化します。メニューやシーンを素早く進めるためのものです。x1：通常の速度。"
+
+msgctxt "UI_HACK_STAGE"
+msgid "Start in a galaxy"
+msgstr "ギャラクシーを選んで開始"
+
+msgctxt "UI_HACK_GALAXY"
+msgid "Galaxy"
+msgstr "ギャラクシー"
+
+msgctxt "UI_HACK_GALAXY_DESC"
+msgid ""
+"Picking a file on the file select screen goes straight into this galaxy instead of where the save "
+"would take it. The names are the disc's own."
+msgstr "ファイル選択画面でファイルを選ぶと、セーブデータの場所ではなく、このギャラクシーにそのまま入ります。名前はディスクのものです。"
+
+msgctxt "UI_HACK_MISSION"
+msgid "Mission"
+msgstr "ミッション"
+
+msgctxt "UI_HACK_STAR_SELECT"
+msgid "Choose on the star screen"
+msgstr "スター選択画面で選ぶ"
+
 #. Riivolution is a program's name
 msgctxt "UI_MODS_RIIVOLUTION"
 msgid "Riivolution: files %d, options %d"
