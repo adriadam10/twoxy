@@ -102,6 +102,8 @@ def main() -> int:
 
     env = dict(os.environ)
     env["TWOXY_CTL"] = str(run.fifo)
+    # 480p: without it the desktop's scale (1.25 here) turns the 854x480 window into a 1068x600 surface.
+    env.setdefault("SDL_VIDEO_WAYLAND_SCALE_TO_DISPLAY", "1")
     if a.shot_every:
         run.shots.mkdir(exist_ok=True)
         env["TWOXY_SHOT_DIR"] = str(run.shots)

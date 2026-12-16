@@ -6,7 +6,7 @@ Why: to check the sound without hearing it (dev projects: audio/jaudio). Adapted
 tools/wavinfo.py (MIT): the same measures, as functions, with silence and the summary added.
 
 Usage:
-  python3 tools/runner/wavinfo.py build/run/boot19.wav [--every 5]
+  python3 tools/runner/wavinfo.py build/run/boot19.wav [--every 5] [--silences]
 """
 
 from __future__ import annotations
@@ -55,6 +55,24 @@ def seconds(rate: int, channels: int, samples: array.array, every: int = 1) -> l
     return rows
 
 
+def silences(rate: int, channels: int, samples: array.array, window: float = 0.1, floor: int = 50) -> list[tuple]:
+    """(start, end) in seconds of each run of `window`-long chunks whose peak stays under `floor`."""
+    per = max(1, int(rate * window)) * channels
+    spans: list[tuple] = []
+    start = None
+    for k in range(len(samples) // per + 1):
+        chunk = samples[k * per:(k + 1) * per]
+        quiet = not chunk or max(map(abs, chunk)) < floor
+        if quiet and start is None:
+            start = k
+        elif not quiet and start is not None:
+            spans.append((round(start * window, 1), round(k * window, 1)))
+            start = None
+    if start is not None:
+        spans.append((round(start * window, 1), round(len(samples) / per * window, 1)))
+    return spans
+
+
 def summary(path: Path) -> dict:
     """For NAME.json: length, seconds with sound, first second with sound, peak and clipped samples."""
     rate, channels, samples = read(path)
@@ -74,13 +92,18 @@ def summary(path: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("wav", type=Path)
-    ap.add_argument("--every", type=int, default=5, help="a row every N seconds (5)")
+    ap.add_argument("--every", type=int, default=5, help="a row every N seconds (5), each row of its first second")
+    ap.add_argument("--silences", action="store_true", help="instead, each silent span (peak < 50 over 0.1 s)")
     a = ap.parse_args()
     rate, channels, samples = read(a.wav)
     print(f"rate {rate}, channels {channels}, seconds {len(samples) / max(channels, 1) / max(rate, 1):.1f}")
     if channels != 2:
         print("only stereo files are read second by second")
         return 1
+    if a.silences:
+        for start, end in silences(rate, channels, samples):
+            print(f"silent {start:7.1f} - {end:7.1f} s ({end - start:.1f} s)")
+        return 0
     for r in seconds(rate, channels, samples, a.every):
         print(f"{r['s']:4}s  L {r['rms_l']:6}  R {r['rms_r']:6}  peak {r['peak']:6}  clipped {r['clipped']:4}  "
               f"biggest step {r['step']:6}  L/R {r['lr']:5.2f}")

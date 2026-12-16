@@ -292,7 +292,14 @@ void mix_buses(int from) {                           // 6 buses with a volume ea
         for (int b = BUS; b < BUS + 24; b += 4) sum += d[b + 1] = (int16_t)(u(b + 2) >> 1);
         if (!sum) d[FINISHED] = 1;
     }
+    // TWOXY_JAUDIO_VOICES: the first voice that sends to the bus A00, which nothing mixes into the output yet.
+    static const bool dbg = std::getenv("TWOXY_JAUDIO_VOICES") != nullptr;
+    static bool told_a00 = false;
     for (int b = BUS; b < BUS + 24; b += 4) {
+        if (dbg && !told_a00 && u(b) == 0xA00 && (d[b + 1] || d[b + 2])) {
+            told_a00 = true;
+            rt_log("jaudio: a voice sends to the bus A00 (volume %04X), subframe %u", u(b + 1), mixed_subframes);
+        }
         int delay = d[b + 3] & 0xFF, goal = u(b + 3) >> 8;
         if (delay != goal) d[b + 3] = (int16_t)(d[b + 3] + (goal > delay ? 1 : -1));
         if (bus_ok(u(b)) && delay <= 0x20) add(from - delay, u(b), d[b + 2], d[b + 1] - d[b + 2]);
