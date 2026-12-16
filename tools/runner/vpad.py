@@ -13,8 +13,9 @@ Usage (the pad lives from the start until 5 s after the last press):
   uv run tools/runner/vpad.py 8:A 14:LB &
   job run pad7 kwin_wayland --virtual --no-lockscreen --xwayland --width 1280 --height 800 --exit-with-session \
       "python3 tools/runner/launch.py pad7 --window --seconds 26"
-Buttons: A B X Y LB RB BACK START GUIDE. Linux names the codes by position (BTN_X is NORTH): if SDL does not know the
-pad, X and Y can swap; A, B, LB and RB are the same either way.
+Buttons: A B X Y LB RB BACK START GUIDE LS RS (the sticks' clicks). Linux names the codes by position (BTN_X is NORTH):
+if SDL does not know the pad, X and Y can swap; A, B, LB and RB are the same either way. A stick pushed all the way for
+a while: LX+ LX- LY+ LY- RX+ RX- RY+ RY- with the seconds after a slash ("12:RX+/0.25"; Y- is up, as evdev counts).
 """
 
 import sys
@@ -24,14 +25,26 @@ from evdev import AbsInfo, UInput
 from evdev import ecodes as e
 
 BUTTONS = {"A": e.BTN_A, "B": e.BTN_B, "X": e.BTN_X, "Y": e.BTN_Y, "LB": e.BTN_TL, "RB": e.BTN_TR,
-           "BACK": e.BTN_SELECT, "START": e.BTN_START, "GUIDE": e.BTN_MODE}
+           "BACK": e.BTN_SELECT, "START": e.BTN_START, "GUIDE": e.BTN_MODE, "LS": e.BTN_THUMBL, "RS": e.BTN_THUMBR}
+AXES = {"LX": e.ABS_X, "LY": e.ABS_Y, "RX": e.ABS_RX, "RY": e.ABS_RY}
 HOLD = 0.25  # seconds each press is held: 15 frames
 
 
+def parse(arg: str) -> tuple[float, str, float]:
+    """"S:NAME[/SECS]" as (when, name, how long it is held)."""
+    when, _, rest = arg.partition(":")
+    name, _, secs = rest.partition("/")
+    return float(when), name, float(secs) if secs else HOLD
+
+
+def valid(name: str) -> bool:
+    return name in BUTTONS or (name[:2] in AXES and name[2:] in ("+", "-"))
+
+
 def main() -> None:
-    plan = sorted((float(when), button) for when, _, button in (arg.partition(":") for arg in sys.argv[1:]))
-    if any(button not in BUTTONS for _, button in plan):
-        sys.exit(f"vpad: buttons are {' '.join(BUTTONS)}")
+    plan = sorted(parse(arg) for arg in sys.argv[1:])
+    if not all(valid(name) for _, name, _ in plan):
+        sys.exit(f"vpad: buttons are {' '.join(BUTTONS)}; sticks {' '.join(a + s for a in AXES for s in '+-')}")
     stick = AbsInfo(0, -32768, 32767, 16, 128, 0)
     trigger = AbsInfo(0, 0, 255, 0, 0, 0)
     hat = AbsInfo(0, -1, 1, 0, 0, 0)
@@ -41,14 +54,16 @@ def main() -> None:
     pad = UInput(caps, name="Microsoft X-Box 360 pad", vendor=0x045E, product=0x028E, version=0x110,
                  bustype=e.BUS_USB)
     start = time.time()
-    for when, button in plan:
+    for when, name, secs in plan:
         time.sleep(max(0.0, start + when - time.time()))
-        pad.write(e.EV_KEY, BUTTONS[button], 1)
+        kind, code, on = ((e.EV_KEY, BUTTONS[name], 1) if name in BUTTONS
+                          else (e.EV_ABS, AXES[name[:2]], 32767 if name[2] == "+" else -32768))
+        pad.write(kind, code, on)
         pad.syn()
-        time.sleep(HOLD)
-        pad.write(e.EV_KEY, BUTTONS[button], 0)
+        time.sleep(secs)
+        pad.write(kind, code, 0)
         pad.syn()
-        print(f"{time.time() - start:.1f}s {button}", flush=True)
+        print(f"{time.time() - start:.1f}s {name}/{secs}", flush=True)
     time.sleep(5)
     pad.close()
 

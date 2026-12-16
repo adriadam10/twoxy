@@ -546,6 +546,27 @@ msgctxt "UI_KEY_DPAD_RIGHT"
 msgid "D-pad right"
 msgstr "ปุ่มทิศทางขวา"
 
+#. the Wii Remote's pointer, moved by a gamepad's stick
+msgctxt "UI_KEY_POINT_UP"
+msgid "Pointer up"
+msgstr "ตัวชี้ขึ้น"
+
+msgctxt "UI_KEY_POINT_DOWN"
+msgid "Pointer down"
+msgstr "ตัวชี้ลง"
+
+msgctxt "UI_KEY_POINT_LEFT"
+msgid "Pointer left"
+msgstr "ตัวชี้ซ้าย"
+
+msgctxt "UI_KEY_POINT_RIGHT"
+msgid "Pointer right"
+msgstr "ตัวชี้ขวา"
+
+msgctxt "UI_KEY_POINT_CENTER"
+msgid "Center pointer"
+msgstr "ตัวชี้กลับกลางจอ"
+
 #. the Nunchuk's stick
 msgctxt "UI_KEY_STICK_RIGHT"
 msgid "Stick right"

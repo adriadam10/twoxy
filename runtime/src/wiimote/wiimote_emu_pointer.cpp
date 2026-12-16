@@ -7,7 +7,10 @@
 #include <SDL3/SDL_mouse.h>
 #include <SDL3/SDL_video.h>
 
+#include "runtime_log.h"
+
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <mutex>
@@ -92,6 +95,32 @@ void detail::SampleMousePointer() {
     lastX = x;
     lastY = y;
     Point(true, x / static_cast<float>(width) * 2 - 1, y / static_cast<float>(height) * 2 - 1);
+}
+
+void detail::MovePointer(double x, double y, bool recenter) {
+    using Clock = std::chrono::steady_clock;
+    static Clock::time_point last = Clock::now();
+    const Clock::time_point now = Clock::now();
+    const double secs = std::min(std::chrono::duration<double>(now - last).count(), 0.1);   // a stall is not a jump
+    last = now;
+    static bool moving = false;   // the log says where the stick left the pointer, once per push
+    if (!recenter && x == 0 && y == 0) {
+        if (moving) {
+            moving = false;
+            std::lock_guard<std::mutex> lock(g_pointerMutex);
+            RT_LOGF(RT_TAG_HLE, "Wii Remote (emulated): gamepad left the pointer at %.2f, %.2f\n", g_pointer.x,
+                    g_pointer.y);
+        }
+        return;
+    }
+    moving = true;
+    constexpr double kStepPerSec = 0.01 * 200;   // Dolphin's Cursor::STEP_PER_SEC
+    std::lock_guard<std::mutex> lock(g_pointerMutex);
+    if (recenter || !g_pointer.on) g_pointer = {true, 0, 0};
+    if (!recenter) {
+        g_pointer.x = std::clamp(g_pointer.x + static_cast<float>(x * kStepPerSec * secs), -1.f, 1.f);
+        g_pointer.y = std::clamp(g_pointer.y + static_cast<float>(y * kStepPerSec * secs), -1.f, 1.f);
+    }
 }
 
 void detail::WritePointerIr(uint8_t* out, size_t len) {

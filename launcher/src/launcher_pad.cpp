@@ -26,11 +26,12 @@ constexpr float kPushed = 0.5f;   // an axis counts past half way, as InputExpr'
 constexpr UiTextId kText[RM::kControls.size()] = {
     UI_KEY_A, UI_KEY_B, UI_TEXT_COUNT, UI_TEXT_COUNT, UI_TEXT_COUNT, UI_KEY_PLUS, UI_TEXT_COUNT, UI_KEY_DPAD_UP,
     UI_KEY_DPAD_DOWN, UI_KEY_DPAD_LEFT, UI_KEY_DPAD_RIGHT, UI_KEY_SHAKE, UI_KEY_C, UI_KEY_Z, UI_KEY_STICK_UP,
-    UI_KEY_STICK_DOWN, UI_KEY_STICK_LEFT, UI_KEY_STICK_RIGHT,
+    UI_KEY_STICK_DOWN, UI_KEY_STICK_LEFT, UI_KEY_STICK_RIGHT, UI_KEY_POINT_UP, UI_KEY_POINT_DOWN, UI_KEY_POINT_LEFT,
+    UI_KEY_POINT_RIGHT, UI_KEY_POINT_CENTER,
 };
 constexpr const char *kPrint[RM::kControls.size()] = {
     nullptr, nullptr, "1", "2", "-", nullptr, "HOME", nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-    nullptr, nullptr, nullptr, nullptr, nullptr,
+    nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
 };
 
 const char *control_name(size_t i) { return kText[i] != UI_TEXT_COUNT ? menu_text(kText[i]) : kPrint[i]; }

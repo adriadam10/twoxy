@@ -6,7 +6,9 @@
 //
 // Each control is a [controller] key of Config.toml ("expr_remote_a = \"`Button X`\""); an absent key takes the
 // default below, an empty one leaves the control unbound. The defaults are the map the Remote had before it was
-// configurable (Aurora's standard layout seen through wiimote_emu_input.cpp), plus Shake on the west face button.
+// configurable (Aurora's standard layout seen through wiimote_emu_input.cpp), plus Shake on the west face button and
+// the pointer on the right stick, relative like Dolphin's "Relative Input" (chosen with Adrià 16/12/2026: the stick
+// moves it like a mouse and it stays where it was left; its click recentres it).
 // The names are Dolphin's WiimoteNew.ini ones, so an imported Dolphin profile maps across. The input names inside
 // the expressions are the ones InputBindings::ReadGamepadInput knows (input_bindings.cpp): "Button A" is the south
 // face button, "Button X" the west one, and so on, whatever the gamepad prints on them.
@@ -19,7 +21,7 @@
 
 namespace RemoteMapping {
 
-enum class Kind : uint8_t { Button, Nunchuk, Shake, Stick };
+enum class Kind : uint8_t { Button, Nunchuk, Shake, Stick, Pointer, Recenter };
 
 struct Control {
     const char* dolphinName;   // as in WiimoteNew.ini
@@ -28,7 +30,7 @@ struct Control {
     Kind kind;
 };
 
-inline constexpr std::array<Control, 18> kControls = {{
+inline constexpr std::array<Control, 23> kControls = {{
     {"Buttons/A", "expr_remote_a", "`Button A`", Kind::Button},
     {"Buttons/B", "expr_remote_b", "`Button B`", Kind::Button},
     {"Buttons/1", "expr_remote_1", "`Shoulder L`", Kind::Button},
@@ -47,7 +49,19 @@ inline constexpr std::array<Control, 18> kControls = {{
     {"Nunchuk/Stick/Down", "expr_nunchuk_down", "`Left Y-`", Kind::Stick},
     {"Nunchuk/Stick/Left", "expr_nunchuk_left", "`Left X-`", Kind::Stick},
     {"Nunchuk/Stick/Right", "expr_nunchuk_right", "`Left X+`", Kind::Stick},
+    {"IR/Up", "expr_remote_ir_up", "`Right Y+`", Kind::Pointer},
+    {"IR/Down", "expr_remote_ir_down", "`Right Y-`", Kind::Pointer},
+    {"IR/Left", "expr_remote_ir_left", "`Right X-`", Kind::Pointer},
+    {"IR/Right", "expr_remote_ir_right", "`Right X+`", Kind::Pointer},
+    {"IR/Recenter", "expr_remote_ir_recenter", "`Thumb R`", Kind::Recenter},
 }};
+
+// Control i's place among the controls of its kind (the stick's and the pointer's: up, down, left, right).
+constexpr size_t IndexInKind(size_t i) {
+    size_t n = 0;
+    for (size_t j = 0; j < i; ++j) n += kControls[j].kind == kControls[i].kind;
+    return n;
+}
 
 // The gamepad inputs the launcher binds when the player presses one, by the names ReadGamepadInput reads them with:
 // a button, or an axis pushed past half way (sign: the direction that counts; SDL's Y axes are positive downwards).

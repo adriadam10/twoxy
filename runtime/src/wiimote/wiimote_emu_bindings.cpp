@@ -23,12 +23,16 @@ namespace {
 using RemoteMapping::Kind;
 using RemoteMapping::kControls;
 
-// The Remote or Nunchuk bit of each control, in kControls' order; 0 for Shake and the stick.
+// The Remote or Nunchuk bit of each control, in kControls' order; 0 for Shake, the stick and the pointer.
 constexpr std::array<uint16_t, kControls.size()> kBits = {
-    kA, kB, kOne, kTwo, kMinus, kPlus, kHome, kUp, kDown, kLeft, kRight, 0, kNunchukC, kNunchukZ, 0, 0, 0, 0,
+    kA, kB, kOne, kTwo, kMinus, kPlus, kHome, kUp, kDown, kLeft, kRight, 0, kNunchukC, kNunchukZ, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
-static_assert(kControls[kControls.size() - 5].kind != Kind::Stick && kControls[kControls.size() - 4].kind == Kind::Stick,
-              "the stick's four controls close kControls: up, down, left, right");
+static_assert(kControls[14].kind == Kind::Stick && RemoteMapping::IndexInKind(17) == 3 &&
+                  kControls[18].kind == Kind::Pointer && RemoteMapping::IndexInKind(21) == 3,
+              "the stick's and the pointer's four controls: up, down, left, right, in that order");
+
+// The right stick's pull below which the pointer holds still: a resting stick is rarely at exactly 0.
+constexpr double kPointerDeadzone = 0.2;
 
 std::array<InputExpr::Expression, kControls.size()> Load() {
     std::array<InputExpr::Expression, kControls.size()> exprs;
@@ -62,6 +66,8 @@ void ReadGamepad(Input& input) {
         return InputBindings::ReadGamepadInput(gamepad, name);
     };
     std::array<double, 4> stick{};   // up, down, left, right
+    std::array<double, 4> aim{};     // the pointer's, the same order
+    bool recenter = false;
     bool used = false;               // anything pressed or pushed: the button icons follow this gamepad
     for (size_t i = 0; i < kControls.size(); ++i) {
         if (exprs[i].Empty()) continue;
@@ -78,11 +84,15 @@ void ReadGamepad(Input& input) {
         case Kind::Shake:
             input.shake |= on;
             break;
-        case Kind::Stick: {
-            const size_t dir = i - (kControls.size() - 4);
-            stick[dir] = std::isfinite(value) ? std::clamp(value, 0.0, 1.0) : 0.0;
+        case Kind::Stick:
+            stick[RemoteMapping::IndexInKind(i)] = std::isfinite(value) ? std::clamp(value, 0.0, 1.0) : 0.0;
             break;
-        }
+        case Kind::Pointer:
+            aim[RemoteMapping::IndexInKind(i)] = std::isfinite(value) ? std::clamp(value, 0.0, 1.0) : 0.0;
+            break;
+        case Kind::Recenter:
+            recenter |= on;
+            break;
         }
     }
     const auto lean = [](float current, double v) {
@@ -91,6 +101,16 @@ void ReadGamepad(Input& input) {
     if (used) Glyphs::NoteGamepad(gamepad);
     input.stickX = lean(input.stickX, stick[3] - stick[2]);
     input.stickY = lean(input.stickY, stick[0] - stick[1]);
+    // the pointer, relative (remote_mapping.h): past the dead zone, rescaled from its edge so a small push is slow
+    double ax = aim[3] - aim[2], ay = aim[1] - aim[0];   // +y down, as Point()
+    const double pull = std::hypot(ax, ay);
+    if (pull < kPointerDeadzone) {
+        ax = ay = 0;
+    } else {
+        const double k = (std::min(pull, 1.0) - kPointerDeadzone) / (1 - kPointerDeadzone) / pull;
+        ax *= k, ay *= k;
+    }
+    MovePointer(ax, ay, recenter);
 }
 
 } // namespace WiimoteEmu::detail

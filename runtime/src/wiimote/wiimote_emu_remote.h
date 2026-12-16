@@ -70,6 +70,10 @@ Input CurrentInput();
 void WritePointerIr(uint8_t* out, size_t len);
 // Aims the Remote where the mouse is over the game's window, if it moved (wiimote_emu_pointer.cpp).
 void SampleMousePointer();
+// The gamepad's pointer, relative like Dolphin's Cursor (InputCommon/ControllerEmu/ControlGroup/Cursor.cpp): x, y in
+// -1..1 move the pointer at up to STEP_PER_SEC (2 screen halves a second) from where it is; recenter puts it in the
+// middle. Nothing while both are still: the mouse keeps the pointer.
+void MovePointer(double x, double y, bool recenter);
 
 enum class Error : uint8_t { Success = 0, Busy = 4, InvalidSpace = 6, Nack = 7, InvalidAddress = 8 };
 
