@@ -11,6 +11,7 @@
 #include "wiimote_emu.h"
 #include "perf_stats.h"
 #include "late_tick_start.h"
+#include "game_clock.h"
 
 #include <dolphin/vi.h>
 
@@ -53,7 +54,10 @@ alignas(64) std::atomic_bool g_auroraFrameHadWork{false};
 namespace {
 
 using namespace std::chrono_literals;
-using Clock = std::chrono::steady_clock;
+// The game timeline (game_clock.h): the turbo speed scales every deadline below. Only SleepPreciselyUntil turns
+// one into a host time, to sleep.
+using Clock = GameClock::clock;
+using HostClock = std::chrono::steady_clock;
 
 constexpr uint32_t kGuestGxRenderModeCopyBytes = 0x39;
 
@@ -162,10 +166,11 @@ std::chrono::microseconds IntervalForFormat(uint32_t tvFormat) {
 // presenter spin window). Larger windows burn a core for no visible gain.
 constexpr std::chrono::microseconds kFinalSpinWindow{500};
 
-void SleepPreciselyUntil(Clock::time_point deadline, bool finishWithSpin = false,
+void SleepPreciselyUntil(Clock::time_point gameDeadline, bool finishWithSpin = false,
                          std::chrono::microseconds spinWindow = 750us) {
     PerfStats::WaitScope wait{PerfStats::WaitSite::VI};
-    const auto now = Clock::now();
+    const auto deadline = GameClock::ToHost(gameDeadline);
+    const auto now = HostClock::now();
     if (now >= deadline) {
         return;
     }
@@ -202,13 +207,13 @@ void SleepPreciselyUntil(Clock::time_point deadline, bool finishWithSpin = false
         std::this_thread::sleep_until(deadline);
         return;
     }
-    if (Clock::now() < timerDeadline) {
+    if (HostClock::now() < timerDeadline) {
         std::this_thread::sleep_until(timerDeadline);
     }
     // This runs only for the final fraction of a VI interval. Do not yield the
     // host thread here: a scheduler quantum is larger than the remaining
     // budget and would recreate the 17-18 ms sawtooth this path removes.
-    while (Clock::now() < deadline) {
+    while (HostClock::now() < deadline) {
 #if defined(_WIN32)
         YieldProcessor();
 #endif
@@ -593,18 +598,19 @@ void VI_HLE_PresentFrame(bool presentedXfb, bool paceToRetrace) {
     bool paceThisFrame = false;
     PerfStats::FrameTiming timing;
     uint32_t retracesElapsed = 0;
+    uint64_t baseNanos = 0;
+    uint64_t intervalNanos = 0;
     if (paceToRetrace) {
-        uint64_t baseNanos = 0;
-        uint64_t intervalNanos = 0;
         uint32_t retraceCount = 0;
         {
             std::lock_guard<std::mutex> lock(g_viMutex);
             EnsureInitializedLocked();
             paceDeadline = g_vi.lastRetrace + g_vi.retraceInterval;
             retraceCount = g_vi.retraceCount;
+            // Aurora paces on the host clock: the retrace grid as host times.
             baseNanos = static_cast<uint64_t>(
                 std::chrono::duration_cast<std::chrono::nanoseconds>(
-                    g_vi.lastRetrace.time_since_epoch())
+                    GameClock::ToHost(g_vi.lastRetrace).time_since_epoch())
                     .count());
             intervalNanos = static_cast<uint64_t>(
                 std::chrono::duration_cast<std::chrono::nanoseconds>(g_vi.retraceInterval)
@@ -627,6 +633,10 @@ void VI_HLE_PresentFrame(bool presentedXfb, bool paceToRetrace) {
         timing.retracesElapsed = retracesElapsed;
         timing.slackMs = std::chrono::duration<float, std::milli>(paceDeadline - sequenceStart).count();
         aurora_report_producer_paced(!timing.missedRetrace);
+    }
+    // Turbo: the retrace grid runs faster than the display, so its frames present as soon as they are ready, as
+    // the unpaced ones below.
+    if (paceToRetrace && GameClock::Speed() == 1) {
         // Stamp the sealed frame's presentation schedule so Aurora paces interpolated slots against
         // this same VI timeline. Anchor to the NEXT retrace boundary, not the period just produced,
         // since slots anchored to the current period would already be expired by seal time. Encoding
@@ -641,7 +651,7 @@ void VI_HLE_PresentFrame(bool presentedXfb, bool paceToRetrace) {
         s_lastPresentAnchorNanos = anchorNanos;
         aurora_set_present_schedule(anchorNanos, intervalNanos);
     } else {
-        // Retrace-context presents (VI black, boot) have no display period of
+        // Retrace-context presents (VI black, boot) and turbo have no display period of
         // their own to subdivide; present as soon as the frame is ready. The
         // schedule grid is gone, so the anchor cursor must not constrain the
         // next paced frame.

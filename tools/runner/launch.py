@@ -11,6 +11,7 @@ Usage (heavy: under job, one run at a time):
   python3 tools/runner/ctl.py boot13 shot build/run/boot13/now.png   # while it runs
   ... launch.py boot14 --press 3:A                # A at 3 s passes the strap screen: the title by 6 s
   ... launch.py boot19 --wav                       # the sound to build/run/boot19.wav, summed up in NAME.json
+  ... launch.py boot30 --speed 4 --press f120:A    # the game 4 times faster (TWOXY_SPEED); A at frame 120
 """
 
 from __future__ import annotations
@@ -30,7 +31,7 @@ from paths import NATIVE, Run
 
 
 def press_at(run: Run, specs: list[str], started: float, proc: subprocess.Popen) -> None:
-    """Each SECONDS:BUTTON[:FRAMES] sent to the run's FIFO at its time, while the game runs."""
+    """Each SECONDS:BUTTON[:FRAMES] sent to the run's FIFO at its wall-clock time, while the game runs."""
     plan = []
     for spec in specs:
         when, button, *frames = spec.split(":")
@@ -57,10 +58,12 @@ def main() -> int:
         "--press",
         action="append",
         default=[],
-        metavar="SECONDS:BUTTON[:FRAMES]",
-        help="press an emulated Remote button that many seconds after the start (ctl press), repeatable",
+        metavar="[f]WHEN:BUTTON[:FRAMES]",
+        help="press an emulated Remote button WHEN seconds after the start (ctl press), or at GXCopyDisp number WHEN "
+        "with f (TWOXY_PRESS: the same screen at any --speed), repeatable",
     )
     ap.add_argument("--wav", action="store_true", help="record the sound to build/run/NAME.wav (TWOXY_AUDIO_WAV)")
+    ap.add_argument("--speed", type=int, default=1, help="turbo: the game N times faster, 1..16 (TWOXY_SPEED)")
     ap.add_argument("--binary", default=str(NATIVE / "WiiCompiled"))
     ap.add_argument("--force", action="store_true", help="replace the files of a previous run with this name")
     a = ap.parse_args()
@@ -84,6 +87,12 @@ def main() -> int:
         env["TWOXY_SHOT_EVERY"] = str(a.shot_every)
     if a.wav:
         env["TWOXY_AUDIO_WAV"] = str(run.wav)
+    if a.speed != 1:
+        env["TWOXY_SPEED"] = str(a.speed)
+    at_frame = [p[1:] for p in a.press if p.startswith("f")]
+    if at_frame:
+        env["TWOXY_PRESS"] = ",".join(at_frame)
+    at_second = [p for p in a.press if not p.startswith("f")]
     started = time.time()
     meta = {
         "name": a.name,
@@ -101,7 +110,7 @@ def main() -> int:
         proc = subprocess.Popen([a.binary, "--headless"], cwd=NATIVE, env=env, stdout=log, stderr=subprocess.STDOUT,
                                 stdin=subprocess.DEVNULL, start_new_session=True)
         timed_out = False
-        presses = threading.Thread(target=press_at, args=(run, a.press, started, proc), daemon=True)
+        presses = threading.Thread(target=press_at, args=(run, at_second, started, proc), daemon=True)
         presses.start()
         try:
             rc = proc.wait(timeout=a.seconds)

@@ -6,6 +6,7 @@
 #include <dolphin/gx/GXAurora.h>
 
 #include <algorithm>
+#include <chrono>
 #include <map>
 #include <mutex>
 #include <unordered_map>
@@ -166,11 +167,14 @@ PPC_NATIVE_OVERRIDE_VOID(805CD2D0, GX__SetDispCopyGamma_8016fc24, (uint32_t g), 
 
 extern "C" void GX__CopyDisp_8016fc38(uint32_t da, uint32_t c) {
     // A boot run's measure of progress: the first finished frame, the count at 1 s of 60 Hz and then every 10 s, so a
-    // run cut by its timeout still says whether frames kept coming (boot11 ended silent after #600).
+    // run cut by its timeout still says whether frames kept coming (boot11 ended silent after #600). With the host
+    // seconds since the first one, so two lines give the frame rate (the turbo's measure, game_clock.h).
     static std::atomic<uint32_t> copies{0};
+    static const auto start = std::chrono::steady_clock::now();
     const uint32_t copy = copies.fetch_add(1) + 1;
     if (copy == 1 || copy == 60 || copy % 600 == 0) {
-        RT_LOGF(RT_TAG_GX, "GXCopyDisp #%u to 0x%08X\n", copy, da);
+        const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+        RT_LOGF(RT_TAG_GX, "GXCopyDisp #%u to 0x%08X at %.2f s\n", copy, da, seconds);
     }
     CtlOnCopyDisp();
     EnsureAuroraFrameActive();

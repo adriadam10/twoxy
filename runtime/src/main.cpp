@@ -77,6 +77,7 @@
 #include "runtime_config.h"
 #include "runtime_log.h"
 #include "runtime_product.h"
+#include "game_clock.h"
 #include "recomp_mod_loader.h"
 #include <aurora/aurora.h>
 #include <aurora/gfx.h>
@@ -1628,6 +1629,7 @@ int RuntimeMain(int argc, char** argv) {
                       << std::endl;
         }
         aurora_set_frame_worker_wait_callback(ServiceGuestTimingDuringAuroraFrameWait);
+        GameClock::InitFromEnvironment();   // TWOXY_SPEED, before the guest reads its clock
         CtlInit();
         Wiimote::Initialize();
         GxGuestWrite::InstallAuroraHooks();

@@ -3,6 +3,7 @@
 #include "hle_stubs.h"
 #include "ppc_runtime.h"
 #include "audio_backend.h"
+#include "game_clock.h"
 #include "ax_dsp.h"
 #include "hle/dsp_regs.h"
 #include "music_attenuation.h"
@@ -523,7 +524,7 @@ namespace {
 // no interval is ever counted twice or dropped between them.
 int64_t ConsumeAudioPollDeltaMicros()
 {
-    using Clock = std::chrono::steady_clock;
+    using Clock = GameClock::clock;   // game time: the DSP runs at the turbo speed too
     static thread_local Clock::time_point lastPoll = Clock::now();
 
     // Cap the catch-up interval (kMaxCatchUp); backlog drains via kMaxBlocksPerTick per pass.

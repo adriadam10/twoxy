@@ -7,14 +7,18 @@
 //   mem ADDR SIZE PATH   SIZE bytes of guest memory at ADDR (hex) to PATH
 //   press BUTTON [N]     holds an emulated Wii Remote button for N frames (6): A B 1 2 PLUS MINUS HOME UP DOWN LEFT
 //                        RIGHT, or the Nunchuk's C Z (wiimote_emu.cpp)
+//   speed N              the turbo speed from now on, 1..16 (game_clock.h; TWOXY_SPEED sets it at start)
 //   frame                the GXCopyDisp count
 //   exit                 the run ends now, its log flushed, exit code 0
 // TWOXY_SHOT_DIR=<dir> with TWOXY_SHOT_EVERY=<n> (600): a shot every n GXCopyDisp, DIR/frame_NNNNNN.png, so a boot
 // leaves its screens to compare with a reference (tools/imagen).
+// TWOXY_PRESS=FRAME:BUTTON[:N],...: `press BUTTON N` when the GXCopyDisp count reaches FRAME, so a run's input lands
+// on the same screen at any turbo speed and host load (a time in seconds does not: loads go at the host's pace).
 #include "runtime_log.h"
 
 #include <aurora/aurora.h>
 
+#include <algorithm>
 #include <atomic>
 #include <cerrno>
 #include <cstdio>
@@ -22,7 +26,9 @@
 #include <cstring>
 #include <string>
 #include <thread>
+#include <vector>
 
+#include "game_clock.h"
 #include "guest_abi/memory_access.h"
 #include "wiimote_emu.h"
 
@@ -36,6 +42,34 @@ namespace {
 std::atomic<uint32_t> g_copies{0};
 std::string g_shotDir;
 uint32_t g_shotEvery = 0;
+
+struct FramePress {
+    uint32_t frame;
+    std::string button;
+    unsigned frames;
+};
+std::vector<FramePress> g_framePresses;   // TWOXY_PRESS, sorted by frame; read only by the GX thread after CtlInit
+size_t g_nextFramePress = 0;
+
+void ParseFramePresses(const char* spec) {
+    std::string all(spec);
+    size_t begin = 0;
+    while (begin <= all.size()) {
+        const size_t end = std::min(all.find(',', begin), all.size());
+        const std::string item = all.substr(begin, end - begin);
+        unsigned frame = 0;
+        unsigned frames = 6;
+        char button[16] = "";
+        if (std::sscanf(item.c_str(), "%u:%15[^:]:%u", &frame, button, &frames) >= 2) {
+            g_framePresses.push_back({frame, button, frames});
+        } else if (!item.empty()) {
+            RT_LOGF("ctl", "TWOXY_PRESS: %s is not FRAME:BUTTON[:N], skipped\n", item.c_str());
+        }
+        begin = end + 1;
+    }
+    std::stable_sort(g_framePresses.begin(), g_framePresses.end(),
+                     [](const FramePress& a, const FramePress& b) { return a.frame < b.frame; });
+}
 
 void Run(char* line) {
     if (char* nl = std::strpbrk(line, "\r\n")) {
@@ -72,6 +106,9 @@ void Run(char* line) {
         } else {
             RT_LOGF("ctl", "press %s: unknown button (A B 1 2 PLUS MINUS HOME UP DOWN LEFT RIGHT C Z)\n", arg);
         }
+    } else if (!std::strcmp(cmd, "speed") && *arg) {
+        const int speed = GameClock::SetSpeed(static_cast<int>(std::strtol(arg, nullptr, 10)));
+        RT_LOGF("ctl", "speed x%d at frame %u\n", speed, frame);
     } else if (!std::strcmp(cmd, "frame")) {
         RT_LOGF("ctl", "frame %u\n", frame);
     } else if (!std::strcmp(cmd, "exit")) {
@@ -108,6 +145,10 @@ void CtlInit() {
         g_shotEvery = every && *every ? static_cast<uint32_t>(std::strtoul(every, nullptr, 10)) : 600;
         RT_LOGF("ctl", "a shot every %u frames to %s\n", g_shotEvery, g_shotDir.c_str());
     }
+    if (const char* presses = std::getenv("TWOXY_PRESS"); presses && *presses) {
+        ParseFramePresses(presses);
+        RT_LOGF("ctl", "%zu presses at fixed frames\n", g_framePresses.size());
+    }
     const char* path = std::getenv("TWOXY_CTL");
     if (!path || !*path) {
         return;
@@ -132,5 +173,13 @@ void CtlOnCopyDisp() {
         char path[512];
         std::snprintf(path, sizeof path, "%s/frame_%06u.png", g_shotDir.c_str(), copy);
         aurora_request_shot(path);
+    }
+    while (g_nextFramePress < g_framePresses.size() && g_framePresses[g_nextFramePress].frame <= copy) {
+        const FramePress& p = g_framePresses[g_nextFramePress++];
+        if (WiimoteEmu::Press(p.button, p.frames)) {
+            RT_LOGF("ctl", "press %s for %u frames at frame %u\n", p.button.c_str(), p.frames, copy);
+        } else {
+            RT_LOGF("ctl", "TWOXY_PRESS: unknown button %s\n", p.button.c_str());
+        }
     }
 }

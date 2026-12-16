@@ -16,6 +16,7 @@
 #include "ppc_runtime.h"
 #include "fiber_manager.h"
 #include "timebase_contract.h"
+#include "game_clock.h"
 #include "runtime_log.h"
 #include "os_internal.h"
 
@@ -62,7 +63,7 @@ void ClearOutstandingPark(uint32_t threadPtr)
 
 void ScheduleSleepTimer(uint32_t threadPtr, uint64_t ticks)
 {
-    using Clock = std::chrono::steady_clock;
+    using Clock = GameClock::clock;   // OSSleepTicks counts game time (turbo)
 
     const auto duration = TimeBaseContract::TicksToDuration(ticks);
     const auto deadline = Clock::now() + duration;
@@ -76,7 +77,7 @@ void ScheduleSleepTimer(uint32_t threadPtr, uint64_t ticks)
 
 bool ProcessSleepTimers(CpuContext* cpu)
 {
-    using Clock = std::chrono::steady_clock;
+    using Clock = GameClock::clock;   // OSSleepTicks counts game time (turbo)
 
     // Pop and process ONE due timer at a time, straight from the shared table. Resuming a
     // sleeper re-enters the scheduler (OSResumeThread -> SelectThread) and can switch fibers

@@ -8,6 +8,7 @@
 #include "wiimote_emu.h"
 
 #include "runtime_log.h"
+#include "game_clock.h"
 #include "wiimote_ext_crypto.h"
 #include "wiimote_host.h"
 
@@ -27,7 +28,7 @@
 namespace WiimoteEmu {
 namespace {
 
-using Clock = std::chrono::steady_clock;
+using Clock = GameClock::clock;   // a console-time Remote: reports and held presses follow the turbo speed
 using Report = std::vector<uint8_t>;
 
 constexpr auto kReportInterval = std::chrono::microseconds(5000);   // 200 Hz

@@ -14,6 +14,7 @@
 #include "abi_bridge.h"
 #include "memory.h"
 #include "runtime_log.h"
+#include "game_clock.h"
 
 namespace OsHleInternal {
 
@@ -87,7 +88,7 @@ constexpr uint32_t kMutexThreadPrevOffset = 0x14u;
 
 struct SleepTimerEntry {
     uint32_t threadPtr;
-    std::chrono::steady_clock::time_point deadline;
+    GameClock::time_point deadline;   // on the game clock (game_clock.h)
 };
 
 inline bool ThreadStateIsTerminated(uint16_t state)
