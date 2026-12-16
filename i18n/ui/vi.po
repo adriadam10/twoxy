@@ -777,6 +777,36 @@ msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
 msgid "Could not make the shortcut"
 msgstr "Không tạo được lối tắt"
 
+msgctxt "UI_TOOLS_STEAM"
+msgid "Add to Steam"
+msgstr "Thêm vào Steam"
+
+msgctxt "UI_TOOLS_STEAM_NOTE"
+msgid "As a non-Steam game, for Big Picture and the Steam Deck"
+msgstr "Như một game ngoài Steam, cho Big Picture và Steam Deck"
+
+msgctxt "UI_TOOLS_STEAM_DONE"
+msgid "Added to Steam"
+msgstr "Đã thêm vào Steam"
+
+msgctxt "UI_TOOLS_STEAM_RESTART"
+msgid "Added: restart Steam to see it"
+msgstr "Đã thêm: khởi động lại Steam để thấy nó"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_TOOLS_STEAM_PARTIAL"
+msgid "Updated %d of %d Steam profiles"
+msgstr "Đã cập nhật %d trên %d hồ sơ Steam"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_TOOLS_STEAM_PARTIAL_RESTART"
+msgid "Updated %d of %d Steam profiles. Restart Steam to see the shortcut."
+msgstr "Đã cập nhật %d trên %d hồ sơ Steam. Khởi động lại Steam để thấy lối tắt."
+
+msgctxt "UI_TOOLS_STEAM_NONE"
+msgid "Steam is not installed for this user"
+msgstr "Steam chưa được cài cho người dùng này"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Chẩn đoán"

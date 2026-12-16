@@ -779,6 +779,36 @@ msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
 msgid "Could not make the shortcut"
 msgstr "Не вдалося створити ярлик"
 
+msgctxt "UI_TOOLS_STEAM"
+msgid "Add to Steam"
+msgstr "Додати до Steam"
+
+msgctxt "UI_TOOLS_STEAM_NOTE"
+msgid "As a non-Steam game, for Big Picture and the Steam Deck"
+msgstr "Як гру не від Steam, для Big Picture і Steam Deck"
+
+msgctxt "UI_TOOLS_STEAM_DONE"
+msgid "Added to Steam"
+msgstr "Додано до Steam"
+
+msgctxt "UI_TOOLS_STEAM_RESTART"
+msgid "Added: restart Steam to see it"
+msgstr "Додано: перезапустіть Steam, побачите"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_TOOLS_STEAM_PARTIAL"
+msgid "Updated %d of %d Steam profiles"
+msgstr "Оновлено профілів Steam: %d з %d"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_TOOLS_STEAM_PARTIAL_RESTART"
+msgid "Updated %d of %d Steam profiles. Restart Steam to see the shortcut."
+msgstr "Оновлено профілів Steam: %d з %d. Перезапустіть Steam, щоб побачити ярлик."
+
+msgctxt "UI_TOOLS_STEAM_NONE"
+msgid "Steam is not installed for this user"
+msgstr "Steam не встановлено для цього користувача"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Діагностика"

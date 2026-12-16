@@ -777,6 +777,36 @@ msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
 msgid "Could not make the shortcut"
 msgstr "Kısayol oluşturulamadı"
 
+msgctxt "UI_TOOLS_STEAM"
+msgid "Add to Steam"
+msgstr "Steam'a ekle"
+
+msgctxt "UI_TOOLS_STEAM_NOTE"
+msgid "As a non-Steam game, for Big Picture and the Steam Deck"
+msgstr "Steam oyunu olmayan bir oyun olarak, Big Picture ve Steam Deck için"
+
+msgctxt "UI_TOOLS_STEAM_DONE"
+msgid "Added to Steam"
+msgstr "Steam'a eklendi"
+
+msgctxt "UI_TOOLS_STEAM_RESTART"
+msgid "Added: restart Steam to see it"
+msgstr "Eklendi: görmek için Steam'i yeniden başlat"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_TOOLS_STEAM_PARTIAL"
+msgid "Updated %d of %d Steam profiles"
+msgstr "%d / %d Steam profili güncellendi"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_TOOLS_STEAM_PARTIAL_RESTART"
+msgid "Updated %d of %d Steam profiles. Restart Steam to see the shortcut."
+msgstr "%d / %d Steam profili güncellendi. Kısayolu görmek için Steam'i yeniden başlatın."
+
+msgctxt "UI_TOOLS_STEAM_NONE"
+msgid "Steam is not installed for this user"
+msgstr "Steam bu kullanıcı için kurulu değil"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Tanılama"

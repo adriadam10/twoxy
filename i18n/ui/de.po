@@ -779,6 +779,36 @@ msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
 msgid "Could not make the shortcut"
 msgstr "Verknüpfung konnte nicht erstellt werden"
 
+msgctxt "UI_TOOLS_STEAM"
+msgid "Add to Steam"
+msgstr "Zu Steam hinzufügen"
+
+msgctxt "UI_TOOLS_STEAM_NOTE"
+msgid "As a non-Steam game, for Big Picture and the Steam Deck"
+msgstr "Als Spiel, das nicht von Steam ist, für Big Picture und Steam Deck"
+
+msgctxt "UI_TOOLS_STEAM_DONE"
+msgid "Added to Steam"
+msgstr "Zu Steam hinzugefügt"
+
+msgctxt "UI_TOOLS_STEAM_RESTART"
+msgid "Added: restart Steam to see it"
+msgstr "Hinzugefügt: Starte Steam neu, um es zu sehen"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_TOOLS_STEAM_PARTIAL"
+msgid "Updated %d of %d Steam profiles"
+msgstr "%d von %d Steam-Profilen aktualisiert"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_TOOLS_STEAM_PARTIAL_RESTART"
+msgid "Updated %d of %d Steam profiles. Restart Steam to see the shortcut."
+msgstr "%d von %d Steam-Profilen aktualisiert. Starte Steam neu, um die Verknüpfung zu sehen."
+
+msgctxt "UI_TOOLS_STEAM_NONE"
+msgid "Steam is not installed for this user"
+msgstr "Steam ist für diesen Benutzer nicht installiert"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Diagnose"

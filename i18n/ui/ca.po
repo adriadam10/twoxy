@@ -778,6 +778,36 @@ msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
 msgid "Could not make the shortcut"
 msgstr "No s'ha pogut crear l'accés directe"
 
+msgctxt "UI_TOOLS_STEAM"
+msgid "Add to Steam"
+msgstr "Afegeix a Steam"
+
+msgctxt "UI_TOOLS_STEAM_NOTE"
+msgid "As a non-Steam game, for Big Picture and the Steam Deck"
+msgstr "Com a joc que no és de Steam, per a Big Picture i Steam Deck"
+
+msgctxt "UI_TOOLS_STEAM_DONE"
+msgid "Added to Steam"
+msgstr "S'ha afegit a Steam"
+
+msgctxt "UI_TOOLS_STEAM_RESTART"
+msgid "Added: restart Steam to see it"
+msgstr "Afegit: reinicia Steam per veure'l"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_TOOLS_STEAM_PARTIAL"
+msgid "Updated %d of %d Steam profiles"
+msgstr "S'han actualitzat %d de %d perfils de Steam"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_TOOLS_STEAM_PARTIAL_RESTART"
+msgid "Updated %d of %d Steam profiles. Restart Steam to see the shortcut."
+msgstr "S'han actualitzat %d de %d perfils de Steam. Reinicia Steam per veure l'accés directe."
+
+msgctxt "UI_TOOLS_STEAM_NONE"
+msgid "Steam is not installed for this user"
+msgstr "Steam no està instal·lat per a aquest usuari"
+
 msgctxt "UI_ADV_DIAGNOSTICS"
 msgid "Diagnostics"
 msgstr "Diagnòstic"

@@ -100,6 +100,7 @@ add_executable(twoxy-launcher
     src/launcher_gpu.cpp
     src/launcher_lastrun.cpp
     src/launcher_shortcut.cpp
+    src/launcher_steam.cpp
     src/launcher_renderer.cpp
     src/ui_text.cpp
     src/ui_bidi.cpp

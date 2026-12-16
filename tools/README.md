@@ -9,4 +9,5 @@
 | [mod/](mod/README.md) | Mods for the launcher: GameBanana and the install of an archive |
 | [runner/](runner/README.md) | Boot runs: launch, control FIFO, how each one ended |
 | [save/](save/README.md) | Saves at a chosen point of the game, from small presets |
+| [steam/](steam/README.md) | The launcher's Add to Steam: a non-Steam game with its library images |
 | [symbols/](symbols/README.md) | Function maps from the SMG2 decompilation's symbols |

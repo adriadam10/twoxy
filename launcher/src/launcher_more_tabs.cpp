@@ -18,6 +18,7 @@
 #include "app_icon.h"
 #include "launcher_gpu.h"
 #include "launcher_shortcut.h"
+#include "launcher_steam.h"
 #include "shim/rt_log.h"
 #include "launcher_look.h"
 #include "launcher_rows.h"
@@ -139,6 +140,27 @@ void shortcuts() {
         rt_log("launcher: desktop shortcut %s", ok ? made.c_str() : "failed");
     }
     if (!result.empty()) note(result.c_str());
+
+    // Add to Steam (launcher_steam.h), with its result under the button
+    label("Steam", menu_text(UI_TOOLS_STEAM_NOTE));   // a brand name: nothing to translate
+    static const bool steam_test = getenv("TWOXY_LAUNCHER_STEAM") != nullptr;   // (test) once, as the button does
+    static bool steam_tested = false;
+    const SteamState st = steam_state();
+    ImGui::BeginDisabled(st.running);
+    if (ImGui::Button(menu_text(UI_TOOLS_STEAM)) || (steam_test && !steam_tested)) {
+        steam_tested = true;
+        steam_add(launcher_exe());
+    }
+    ImGui::EndDisabled();
+    if (st.finished > 0 && st.updated < st.profiles)
+        note(menu_format(st.steam_running ? UI_TOOLS_STEAM_PARTIAL_RESTART : UI_TOOLS_STEAM_PARTIAL, st.updated,
+                         st.profiles).c_str());
+    else if (st.finished > 0)
+        note(menu_text(st.steam_running ? UI_TOOLS_STEAM_RESTART : UI_TOOLS_STEAM_DONE));
+    else if (st.finished < 0 && st.code == "nosteam")
+        note(menu_text(UI_TOOLS_STEAM_NONE));
+    else if (st.finished < 0)
+        note((st.code + ": " + st.detail).c_str());
 }
 
 bool g_reset_ask = false;
