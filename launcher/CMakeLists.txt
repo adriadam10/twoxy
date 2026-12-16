@@ -107,6 +107,16 @@ add_executable(twoxy-launcher
     ../runtime/third_party/pugixml/pugixml.cpp   # the Riivolution XML, read with the runtime's parser
 )
 target_include_directories(twoxy-launcher PRIVATE src)
+# A window program on Windows, as mkw-recomp's mkw.exe (tools/build/build.py): started from Explorer or a shortcut
+# it opens no console window of its own behind the launcher; main() stays the entry point. Its children (the game,
+# the Python tools) start with no console either (launcher_proc.cpp).
+if(WIN32)
+    if(MSVC)
+        target_link_options(twoxy-launcher PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup)
+    else()
+        target_link_options(twoxy-launcher PRIVATE -Wl,--subsystem,windows)
+    endif()
+endif()
 target_include_directories(twoxy-launcher SYSTEM PRIVATE third_party)   # their warnings are not ours to fix
 # The game's Config.toml is read and written with the runtime's own header (runtime_config.h, toml11), so the launcher
 # and the game agree on every key.
