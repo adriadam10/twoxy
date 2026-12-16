@@ -73,8 +73,9 @@ Source: <https://github.com/dolphin-emu/dolphin>
 
 ### mkw-recomp - MIT
 
-`launcher/src/` (from its `runtime/ui/launcher/` and `runtime/ui/menu/menu_look`), `tools/runner/` and
-`tools/imagen/` start from [mkw-recomp](https://github.com/adriadam10/mkw-recomp), Copyright (c) 2026 Adrià, MIT License.
+`launcher/src/` (from its `runtime/ui/launcher/`, `runtime/ui/menu/menu_look` and `ui_bidi`, and its catalog
+`ui_text`), `launcher/patches/imgui-bidi.patch`, `tools/i18n/`, the translations in `i18n/ui/` seeded from its own,
+`tools/runner/` and `tools/imagen/` start from [mkw-recomp](https://github.com/adriadam10/mkw-recomp), Copyright (c) 2026 Adrià, MIT License.
 
 ### Launcher libraries - zlib, MIT or public domain, Apache-2.0
 

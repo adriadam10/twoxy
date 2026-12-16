@@ -1,0 +1,612 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: twoxy\nLanguage: zh_Hans\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "开始游戏"
+
+msgctxt "UI_LAUNCH_TITLE"
+msgid "Super Mario Galaxy 2"
+msgstr "Super Mario Galaxy 2"
+
+msgctxt "UI_LAUNCH_NO_GAME"
+msgid "The game is not set up yet."
+msgstr "尚未设置游戏。"
+
+msgctxt "UI_LAUNCH_SETTINGS"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "UI_LAUNCH_BACK"
+msgid "Back"
+msgstr "返回"
+
+msgctxt "UI_LAUNCH_MODS"
+msgid "Mods"
+msgstr "模组"
+
+msgctxt "UI_GB_BY"
+msgid "by %s"
+msgstr "作者：%s"
+
+msgctxt "UI_GB_CONFIRM"
+msgid "Download %s by %s from GameBanana and install it?"
+msgstr "要从 GameBanana 下载 %s（作者：%s）并安装吗？"
+
+msgctxt "UI_GB_ERROR"
+msgid "GameBanana did not answer: %s"
+msgstr "GameBanana 没有响应：%s"
+
+msgctxt "UI_GB_INSTALL"
+msgid "Install %s"
+msgstr "安装 %s"
+
+msgctxt "UI_GB_LICENSE"
+msgid "License: %s"
+msgstr "许可证：%s"
+
+msgctxt "UI_GB_LOADING"
+msgid "Loading..."
+msgstr "正在加载..."
+
+msgctxt "UI_GB_MATURE"
+msgid "NSFW mods"
+msgstr "NSFW 模组"
+
+msgctxt "UI_GB_MATURE_OBFUSCATE"
+msgid "Obfuscate"
+msgstr "打码"
+
+msgctxt "UI_GB_MATURE_SHOW"
+msgid "Show"
+msgstr "显示"
+
+msgctxt "UI_GB_NONE"
+msgid "No mods found"
+msgstr "未找到模组"
+
+msgctxt "UI_GB_NOTE"
+msgid ""
+"Mods are made by their authors and downloaded from GameBanana when you install them. This project "
+"is not affiliated with GameBanana or the mods' authors, and does not host, review or endorse "
+"mods. Each mod has its own license."
+msgstr "模组由其作者制作，安装时从 GameBanana 下载。本项目与 GameBanana 及模组作者无关，也不托管、审核或认可任何模组。每个模组都有各自的许可证。"
+
+msgctxt "UI_GB_OPEN"
+msgid "Open its GameBanana page"
+msgstr "打开其 GameBanana 页面"
+
+msgctxt "UI_GB_PAGE"
+msgid "Page %d of %d"
+msgstr "第 %d 页，共 %d 页"
+
+msgctxt "UI_GB_RATED"
+msgid "Content rating: %s"
+msgstr "内容分级：%s"
+
+msgctxt "UI_GB_SEARCH"
+msgid "Search"
+msgstr "搜索"
+
+msgctxt "UI_GB_SORT_DOWNLOADS"
+msgid "Most downloaded"
+msgstr "下载最多"
+
+msgctxt "UI_GB_SORT_LIKES"
+msgid "Most liked"
+msgstr "最受欢迎"
+
+msgctxt "UI_GB_SORT_NEW"
+msgid "Newest"
+msgstr "最新"
+
+msgctxt "UI_GB_UNSAFE"
+msgid "Not offered: GameBanana's virus scan has not marked this file clean"
+msgstr "不提供：GameBanana 的病毒扫描未将此文件标记为安全"
+
+msgctxt "UI_MOD_OK"
+msgid "OK"
+msgstr "确定"
+
+msgctxt "UI_CANCEL"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "UI_LAUNCH_GAME_ERROR"
+msgid "The game closed with an error (code %d): see UserData/Logs."
+msgstr "游戏因错误而关闭（代码 %d）：请查看 UserData/Logs。"
+
+#. %s is a file's path
+msgctxt "UI_ERR_WRITE"
+msgid "Could not write %s"
+msgstr "无法写入 %s"
+
+#. a folder's path, then the system's reason
+msgctxt "UI_ERR_DELETE"
+msgid "Could not delete %s: %s"
+msgstr "无法删除 %s：%s"
+
+#. %s is a script's path, such as tools/mod/import.py
+msgctxt "UI_ERR_TOOL"
+msgid "Python or %s is missing"
+msgstr "缺少 Python 或 %s"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SCREEN"
+msgid "Screen and graphics"
+msgstr "画面与图形"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SOUND"
+msgid "Sound"
+msgstr "声音"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_CONTROLS"
+msgid "Controls"
+msgstr "操作"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_LANGUAGE"
+msgid "Language"
+msgstr "语言"
+
+#. %s is the settings file's path
+msgctxt "UI_SET_SAVED_TO"
+msgid "Saved to %s; the game reads it when it starts."
+msgstr "已保存到 %s；游戏会在启动时读取。"
+
+#. a heading: the settings of the game's window
+msgctxt "UI_SET_WINDOW"
+msgid "Window"
+msgstr "窗口"
+
+#. a display mode: the game in a normal window
+msgctxt "UI_SET_MODE_WINDOW"
+msgid "Window"
+msgstr "窗口"
+
+#. a display mode: a window without frame that fills the screen
+msgctxt "UI_SET_MODE_BORDERLESS"
+msgid "Borderless"
+msgstr "无边框"
+
+#. a display mode
+msgctxt "UI_SET_MODE_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "全屏"
+
+msgctxt "UI_SET_DISPLAY_MODE"
+msgid "Display mode"
+msgstr "显示模式"
+
+msgctxt "UI_SET_WINDOW_SIZE"
+msgid "Window size"
+msgstr "窗口大小"
+
+msgctxt "UI_SET_WINDOW_SIZE_DESC"
+msgid "The game's window when it opens in a window"
+msgstr "以窗口方式打开时游戏窗口的大小"
+
+#. a heading: how the image is drawn
+msgctxt "UI_SET_PICTURE"
+msgid "Picture"
+msgstr "画面"
+
+msgctxt "UI_SET_ASPECT"
+msgid "Aspect ratio"
+msgstr "画面比例"
+
+msgctxt "UI_SET_ASPECT_DESC"
+msgid "The game's own widescreen setting, as on the console"
+msgstr "游戏自身的宽屏设置，与主机相同"
+
+msgctxt "UI_SET_RES_AUTO"
+msgid "Auto (the window's size)"
+msgstr "自动（窗口大小）"
+
+msgctxt "UI_SET_RES_NATIVE"
+msgid "1x (native, 640 x 528)"
+msgstr "1x（原生，640 x 528）"
+
+msgctxt "UI_SET_RESOLUTION"
+msgid "Internal resolution"
+msgstr "内部分辨率"
+
+msgctxt "UI_SET_RESOLUTION_DESC"
+msgid "How sharp the 3D is drawn: higher asks more of the graphics card"
+msgstr "3D 画面的清晰度：越高，对显卡的要求越高"
+
+msgctxt "UI_SET_VSYNC"
+msgid "Vertical sync"
+msgstr "垂直同步"
+
+msgctxt "UI_SET_VSYNC_DESC"
+msgid "Waits for the screen: no tearing, a little more latency"
+msgstr "等待屏幕刷新：消除画面撕裂，但延迟会稍高"
+
+msgctxt "UI_SET_OFF"
+msgid "Off"
+msgstr "OFF"
+
+msgctxt "UI_SET_INTERP"
+msgid "Frame interpolation"
+msgstr "帧插值"
+
+msgctxt "UI_SET_INTERP_DESC"
+msgid "Frames drawn between the game's 60 for high refresh screens"
+msgstr "在游戏的 60 帧之间补帧，适用于高刷新率屏幕"
+
+msgctxt "UI_SET_SHOW_FPS"
+msgid "Show FPS"
+msgstr "显示 FPS"
+
+#. a heading
+msgctxt "UI_SET_VOLUME"
+msgid "Volume"
+msgstr "音量"
+
+#. the overall volume
+msgctxt "UI_SET_MASTER"
+msgid "Master"
+msgstr "主音量"
+
+#. a volume
+msgctxt "UI_SET_MUSIC"
+msgid "Music"
+msgstr "音乐"
+
+#. a volume
+msgctxt "UI_SET_SFX"
+msgid "Sound effects"
+msgstr "音效"
+
+#. a volume
+msgctxt "UI_SET_VOICES"
+msgid "Voices"
+msgstr "语音"
+
+msgctxt "UI_SET_MUTE"
+msgid "Mute"
+msgstr "静音"
+
+#. a heading
+msgctxt "UI_SET_KEYBOARD"
+msgid "Keyboard and mouse"
+msgstr "键盘和鼠标"
+
+#. a heading; Nintendo's name for the Wii's controller in your language
+msgctxt "UI_SET_WIIMOTE"
+msgid "Wii Remote"
+msgstr "Wii遥控器"
+
+#. the Wii Remote's rumble
+msgctxt "UI_SET_RUMBLE"
+msgid "Rumble"
+msgstr "震动"
+
+msgctxt "UI_SET_RUMBLE_DESC"
+msgid "The Remote's rumble, on the gamepad"
+msgstr "遥控器的震动，由手柄来实现"
+
+msgctxt "UI_SET_PAD_RUMBLE"
+msgid "Gamepad rumble"
+msgstr "手柄震动"
+
+#. the Wii Remote's pointer on the screen
+msgctxt "UI_SET_IR"
+msgid "Pointer sensitivity"
+msgstr "指针灵敏度"
+
+msgctxt "UI_SET_IR_DESC"
+msgid "The console's sensor bar sensitivity (1-5)"
+msgstr "主机感应条的灵敏度（1-5）"
+
+#. the Wii's Sensor Bar, Nintendo's name in your language
+msgctxt "UI_SET_BAR"
+msgid "Sensor bar"
+msgstr "感应条"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_BELOW"
+msgid "Below the screen"
+msgstr "屏幕下方"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_ABOVE"
+msgid "Above the screen"
+msgstr "屏幕上方"
+
+msgctxt "UI_SET_SPEAKER"
+msgid "Remote speaker volume"
+msgstr "遥控器扬声器音量"
+
+#. a heading
+msgctxt "UI_SET_REAL"
+msgid "Real Wii Remotes"
+msgstr "真实 Wii 遥控器"
+
+msgctxt "UI_SET_REAL_USE"
+msgid "Use real Wii Remotes"
+msgstr "使用真实 Wii 遥控器"
+
+msgctxt "UI_SET_REAL_USE_DESC"
+msgid "Remotes paired over Bluetooth go to the game instead of the emulated one"
+msgstr "通过蓝牙配对的遥控器将代替模拟遥控器传给游戏"
+
+msgctxt "UI_SET_PAIR"
+msgid "Look for Remotes to pair"
+msgstr "搜索要配对的遥控器"
+
+msgctxt "UI_SET_PAIR_DESC"
+msgid "While none is connected, press 1+2 or SYNC on a Remote to pair it"
+msgstr "没有已连接的遥控器时，按遥控器上的 1+2 或 SYNC 即可配对"
+
+msgctxt "UI_SET_LAUNCHER_LANG"
+msgid "Launcher language"
+msgstr "启动器语言"
+
+msgctxt "UI_SET_LAUNCHER_LANG_DESC"
+msgid "The language of these menus"
+msgstr "这些菜单使用的语言"
+
+#. the language the computer uses; %s is that language's name
+msgctxt "UI_SET_LANG_SYSTEM"
+msgid "System (%s)"
+msgstr "系统（%s）"
+
+msgctxt "UI_SET_GAME_LANG"
+msgid "Game language"
+msgstr "游戏语言"
+
+msgctxt "UI_SET_GAME_LANG_DESC"
+msgid "The language of the game's own texts: the disc has English, French and Spanish"
+msgstr "游戏内文本的语言：光盘中包含英语、法语和西班牙语"
+
+#. the game in the launcher's language when the disc has it; %s is the language the game will use
+msgctxt "UI_SET_GAME_LANG_AUTO"
+msgid "As the launcher (%s)"
+msgstr "与启动器一致（%s）"
+
+msgctxt "UI_KEY_PLAY"
+msgid "Play with keyboard and mouse"
+msgstr "使用键盘和鼠标游玩"
+
+msgctxt "UI_KEY_PLAY_DESC"
+msgid ""
+"Player 1 on the keyboard, the mouse as the Remote's pointer; while on, a gamepad as player 1 is "
+"not read"
+msgstr "玩家 1 使用键盘，鼠标充当遥控器的指针；开启后将不再读取作为玩家 1 的手柄"
+
+#. keys keep their English names (WASD, Space, Shift, C, Enter), as the keyboard shows them; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_SUMMARY"
+msgid ""
+"WASD to move, Space to jump, mouse to aim and left click for Star Bits, Shift to crouch, C for "
+"the camera, Enter to pause."
+msgstr "WASD 移动，Space 跳跃，鼠标瞄准并左键收集星星碎片，Shift 蹲下，C 控制镜头，Enter 暂停。"
+
+msgctxt "UI_KEY_SPIN"
+msgid "Spinning (shaking the Remote) is not on a key yet."
+msgstr "旋转（挥动遥控器）暂时没有对应的按键。"
+
+msgctxt "UI_KEY_RESET"
+msgid "Reset to the default keys"
+msgstr "恢复默认按键"
+
+#. %s is a control, such as "A (jump)"
+msgctxt "UI_KEY_PRESS"
+msgid "Press a key or a mouse button for %s"
+msgstr "请按下要用于 %s 的键盘按键或鼠标按键"
+
+#. leave the control without a key
+msgctxt "UI_KEY_CLEAR"
+msgid "Clear"
+msgstr "清除"
+
+#. the mouse's left button
+msgctxt "UI_KEY_MOUSE_LEFT"
+msgid "Mouse left"
+msgstr "鼠标左键"
+
+msgctxt "UI_KEY_MOUSE_MIDDLE"
+msgid "Mouse middle"
+msgstr "鼠标中键"
+
+msgctxt "UI_KEY_MOUSE_RIGHT"
+msgid "Mouse right"
+msgstr "鼠标右键"
+
+#. the mouse's first side button
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse side 1"
+msgstr "鼠标侧键 1"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse side 2"
+msgstr "鼠标侧键 2"
+
+#. a key with no name, by its number
+msgctxt "UI_KEY_KEY"
+msgid "Key %d"
+msgstr "按键 %d"
+
+#. the Wii Remote's A button
+msgctxt "UI_KEY_A"
+msgid "A (jump)"
+msgstr "A（跳跃）"
+
+#. the Wii Remote's B button; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_B"
+msgid "B (Star Bits)"
+msgstr "B（星星碎片）"
+
+msgctxt "UI_KEY_PLUS"
+msgid "+ (pause)"
+msgstr "+（暂停）"
+
+#. the Nunchuk's Z button
+msgctxt "UI_KEY_Z"
+msgid "Z (crouch)"
+msgstr "Z（蹲下）"
+
+#. the Nunchuk's C button
+msgctxt "UI_KEY_C"
+msgid "C (camera)"
+msgstr "C（镜头）"
+
+msgctxt "UI_KEY_DPAD_UP"
+msgid "D-pad up"
+msgstr "方向键 上"
+
+msgctxt "UI_KEY_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "方向键 下"
+
+msgctxt "UI_KEY_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "方向键 左"
+
+msgctxt "UI_KEY_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "方向键 右"
+
+#. the Nunchuk's stick
+msgctxt "UI_KEY_STICK_RIGHT"
+msgid "Stick right"
+msgstr "摇杆 右"
+
+msgctxt "UI_KEY_STICK_LEFT"
+msgid "Stick left"
+msgstr "摇杆 左"
+
+msgctxt "UI_KEY_STICK_UP"
+msgid "Stick up"
+msgstr "摇杆 上"
+
+msgctxt "UI_KEY_STICK_DOWN"
+msgid "Stick down"
+msgstr "摇杆 下"
+
+#. Riivolution is a program's name
+msgctxt "UI_MODS_RIIVOLUTION"
+msgid "Riivolution: files %d, options %d"
+msgstr "Riivolution：文件 %d 个，选项 %d 个"
+
+msgctxt "UI_MODS_TEXTURES"
+msgid "Texture pack: textures %d"
+msgstr "纹理包：纹理 %d 个"
+
+#. Syati and Kamek are programs' names
+msgctxt "UI_MODS_CODE"
+msgid "Changes the game's code (Syati or Kamek): not compatible yet"
+msgstr "会修改游戏代码（Syati 或 Kamek）：暂不兼容"
+
+msgctxt "UI_MODS_OTHER_GAME"
+msgid "Made for another game or region, not Super Mario Galaxy 2 (USA)"
+msgstr "适用于其他游戏或地区，不是 Super Mario Galaxy 2（美版）"
+
+msgctxt "UI_MODS_UNKNOWN"
+msgid "Nothing the game reads: no riivolution folder and no textures"
+msgstr "没有游戏可读取的内容：没有 riivolution 文件夹，也没有纹理"
+
+#. an option of a mod left off
+msgctxt "UI_MODS_DISABLED"
+msgid "Disabled"
+msgstr "已停用"
+
+msgctxt "UI_MODS_NO_OPTIONS"
+msgid "This mod has no options: it is all or nothing."
+msgstr "此模组没有选项：要么全开，要么全关。"
+
+#. %s is a file's path
+msgctxt "UI_MODS_INSTALLING"
+msgid "Installing %s"
+msgstr "正在安装 %s"
+
+msgctxt "UI_MODS_INSTALL_FILE"
+msgid "Install from a file"
+msgstr "从文件安装"
+
+msgctxt "UI_MODS_OPEN_FOLDER"
+msgid "Open the Mods folder"
+msgstr "打开 Mods 文件夹"
+
+#. look for installed mods again
+msgctxt "UI_MODS_RESCAN"
+msgid "Look again"
+msgstr "重新搜索"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_INSTALLED_OK"
+msgid "Installed %s: switch it on in the list."
+msgstr "已安装 %s：请在列表中将其开启。"
+
+msgctxt "UI_MODS_VARIANTS"
+msgid "This archive holds several mods. Which one?"
+msgstr "此压缩包包含多个模组，要安装哪一个？"
+
+msgctxt "UI_MODS_ERR_LAYOUT"
+msgid "No Riivolution folder (riivolution/*.xml) and no Dolphin textures inside"
+msgstr "里面没有 Riivolution 文件夹（riivolution/*.xml），也没有 Dolphin 纹理"
+
+msgctxt "UI_MODS_ERR_NAME"
+msgid "Already installed, or no usable name"
+msgstr "已安装，或没有可用的名称"
+
+msgctxt "UI_MODS_ERR_UNPACK"
+msgid "This archive cannot be opened here (a .rar or .7z needs bsdtar)"
+msgstr "无法在此打开该压缩包（.rar 或 .7z 需要 bsdtar）"
+
+msgctxt "UI_MODS_ERR_BIG"
+msgid "Too large for a mod"
+msgstr "对模组来说太大了"
+
+msgctxt "UI_MODS_ERR_FAILED"
+msgid "The install failed"
+msgstr "安装失败"
+
+msgctxt "UI_MODS_ORDER"
+msgid "The first mod in the list wins where two change the same file."
+msgstr "两个模组修改同一个文件时，列表中靠前的模组优先。"
+
+#. a tab: the mods already installed
+msgctxt "UI_MODS_TAB_INSTALLED"
+msgid "Installed"
+msgstr "已安装"
+
+msgctxt "UI_MODS_EMPTY"
+msgid "No mods yet: install one from GameBanana or from a file below."
+msgstr "还没有模组：请从 GameBanana 或下方的文件安装。"
+
+msgctxt "UI_MODS_OPTIONS"
+msgid "Options"
+msgstr "选项"
+
+msgctxt "UI_MODS_DELETE"
+msgid "Delete"
+msgstr "删除"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_DELETE_ASK"
+msgid "Delete %s and its files?"
+msgstr "要删除 %s 及其文件吗？"
+
+msgctxt "UI_MODS_INSTALL_FOLDER"
+msgid "Install from a folder"
+msgstr "从文件夹安装"
+
+#. the kind of file in the system's file picker
+msgctxt "UI_MODS_ARCHIVE_FILTER"
+msgid "Mod archive (.zip, .rar, .7z)"
+msgstr "模组压缩包（.zip、.rar、.7z）"
+
+#. %s is the system's reason
+msgctxt "UI_LAUNCH_START_FAILED"
+msgid "The game did not start: %s"
+msgstr "游戏未能启动：%s"
+
+msgctxt "UI_LAUNCH_NO_WINDOW"
+msgid "The launcher's window cannot open."
+msgstr "无法打开启动器窗口。"

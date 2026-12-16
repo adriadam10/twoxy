@@ -1,0 +1,618 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: twoxy\nLanguage: th\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "เล่น"
+
+msgctxt "UI_LAUNCH_TITLE"
+msgid "Super Mario Galaxy 2"
+msgstr "Super Mario Galaxy 2"
+
+msgctxt "UI_LAUNCH_NO_GAME"
+msgid "The game is not set up yet."
+msgstr "ยังไม่ได้ตั้งค่าเกม"
+
+msgctxt "UI_LAUNCH_SETTINGS"
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+msgctxt "UI_LAUNCH_BACK"
+msgid "Back"
+msgstr "กลับ"
+
+msgctxt "UI_LAUNCH_MODS"
+msgid "Mods"
+msgstr "ม็อด"
+
+msgctxt "UI_GB_BY"
+msgid "by %s"
+msgstr "โดย %s"
+
+msgctxt "UI_GB_CONFIRM"
+msgid "Download %s by %s from GameBanana and install it?"
+msgstr "ดาวน์โหลด %s โดย %s จาก GameBanana แล้วติดตั้งหรือไม่?"
+
+msgctxt "UI_GB_ERROR"
+msgid "GameBanana did not answer: %s"
+msgstr "GameBanana ไม่ตอบกลับ: %s"
+
+msgctxt "UI_GB_INSTALL"
+msgid "Install %s"
+msgstr "ติดตั้ง %s"
+
+msgctxt "UI_GB_LICENSE"
+msgid "License: %s"
+msgstr "ใบอนุญาต: %s"
+
+msgctxt "UI_GB_LOADING"
+msgid "Loading..."
+msgstr "กำลังโหลด..."
+
+msgctxt "UI_GB_MATURE"
+msgid "NSFW mods"
+msgstr "ม็อด NSFW"
+
+msgctxt "UI_GB_MATURE_OBFUSCATE"
+msgid "Obfuscate"
+msgstr "เซ็นเซอร์"
+
+msgctxt "UI_GB_MATURE_SHOW"
+msgid "Show"
+msgstr "แสดง"
+
+msgctxt "UI_GB_NONE"
+msgid "No mods found"
+msgstr "ไม่พบม็อด"
+
+msgctxt "UI_GB_NOTE"
+msgid ""
+"Mods are made by their authors and downloaded from GameBanana when you install them. This project "
+"is not affiliated with GameBanana or the mods' authors, and does not host, review or endorse "
+"mods. Each mod has its own license."
+msgstr ""
+"ม็อดสร้างโดยผู้เขียน และดาวน์โหลดจาก GameBanana เมื่อคุณติดตั้ง โปรเจกต์นี้ไม่มีส่วนเกี่ยวข้องกับ "
+"GameBanana หรือผู้เขียนม็อด และไม่ได้โฮสต์ ตรวจสอบ หรือรับรองม็อดใด ๆ "
+"ม็อดแต่ละตัวมีใบอนุญาตของตัวเอง"
+
+msgctxt "UI_GB_OPEN"
+msgid "Open its GameBanana page"
+msgstr "เปิดหน้า GameBanana ของม็อดนี้"
+
+msgctxt "UI_GB_PAGE"
+msgid "Page %d of %d"
+msgstr "หน้า %d จาก %d"
+
+msgctxt "UI_GB_RATED"
+msgid "Content rating: %s"
+msgstr "เรตติ้งเนื้อหา: %s"
+
+msgctxt "UI_GB_SEARCH"
+msgid "Search"
+msgstr "ค้นหา"
+
+msgctxt "UI_GB_SORT_DOWNLOADS"
+msgid "Most downloaded"
+msgstr "ดาวน์โหลดมากที่สุด"
+
+msgctxt "UI_GB_SORT_LIKES"
+msgid "Most liked"
+msgstr "ถูกใจมากที่สุด"
+
+msgctxt "UI_GB_SORT_NEW"
+msgid "Newest"
+msgstr "ใหม่ล่าสุด"
+
+msgctxt "UI_GB_UNSAFE"
+msgid "Not offered: GameBanana's virus scan has not marked this file clean"
+msgstr "ไม่เสนอให้: การสแกนไวรัสของ GameBanana ไม่ได้ทำเครื่องหมายว่าไฟล์นี้ปลอดภัย"
+
+msgctxt "UI_MOD_OK"
+msgid "OK"
+msgstr "ตกลง"
+
+msgctxt "UI_CANCEL"
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgctxt "UI_LAUNCH_GAME_ERROR"
+msgid "The game closed with an error (code %d): see UserData/Logs."
+msgstr "เกมปิดลงเพราะเกิดข้อผิดพลาด (รหัส %d): ดูที่ UserData/Logs"
+
+#. %s is a file's path
+msgctxt "UI_ERR_WRITE"
+msgid "Could not write %s"
+msgstr "เขียน %s ไม่ได้"
+
+#. a folder's path, then the system's reason
+msgctxt "UI_ERR_DELETE"
+msgid "Could not delete %s: %s"
+msgstr "ลบ %s ไม่ได้: %s"
+
+#. %s is a script's path, such as tools/mod/import.py
+msgctxt "UI_ERR_TOOL"
+msgid "Python or %s is missing"
+msgstr "ไม่พบ Python หรือ %s"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SCREEN"
+msgid "Screen and graphics"
+msgstr "หน้าจอและกราฟิก"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SOUND"
+msgid "Sound"
+msgstr "เสียง"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_CONTROLS"
+msgid "Controls"
+msgstr "การควบคุม"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_LANGUAGE"
+msgid "Language"
+msgstr "ภาษา"
+
+#. %s is the settings file's path
+msgctxt "UI_SET_SAVED_TO"
+msgid "Saved to %s; the game reads it when it starts."
+msgstr "บันทึกไว้ที่ %s แล้ว เกมจะอ่านค่านี้ตอนเริ่มต้น"
+
+#. a heading: the settings of the game's window
+msgctxt "UI_SET_WINDOW"
+msgid "Window"
+msgstr "หน้าต่าง"
+
+#. a display mode: the game in a normal window
+msgctxt "UI_SET_MODE_WINDOW"
+msgid "Window"
+msgstr "หน้าต่าง"
+
+#. a display mode: a window without frame that fills the screen
+msgctxt "UI_SET_MODE_BORDERLESS"
+msgid "Borderless"
+msgstr "หน้าต่างไร้ขอบ"
+
+#. a display mode
+msgctxt "UI_SET_MODE_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "เต็มจอ"
+
+msgctxt "UI_SET_DISPLAY_MODE"
+msgid "Display mode"
+msgstr "โหมดการแสดงผล"
+
+msgctxt "UI_SET_WINDOW_SIZE"
+msgid "Window size"
+msgstr "ขนาดหน้าต่าง"
+
+msgctxt "UI_SET_WINDOW_SIZE_DESC"
+msgid "The game's window when it opens in a window"
+msgstr "ขนาดหน้าต่างของเกมเมื่อเปิดในโหมดหน้าต่าง"
+
+#. a heading: how the image is drawn
+msgctxt "UI_SET_PICTURE"
+msgid "Picture"
+msgstr "ภาพ"
+
+msgctxt "UI_SET_ASPECT"
+msgid "Aspect ratio"
+msgstr "อัตราส่วนภาพ"
+
+msgctxt "UI_SET_ASPECT_DESC"
+msgid "The game's own widescreen setting, as on the console"
+msgstr "การตั้งค่าจอกว้างของตัวเกมเอง เหมือนบนเครื่องคอนโซล"
+
+msgctxt "UI_SET_RES_AUTO"
+msgid "Auto (the window's size)"
+msgstr "อัตโนมัติ (ตามขนาดหน้าต่าง)"
+
+msgctxt "UI_SET_RES_NATIVE"
+msgid "1x (native, 640 x 528)"
+msgstr "1x (ค่าเดิม, 640 x 528)"
+
+msgctxt "UI_SET_RESOLUTION"
+msgid "Internal resolution"
+msgstr "ความละเอียดภายใน"
+
+msgctxt "UI_SET_RESOLUTION_DESC"
+msgid "How sharp the 3D is drawn: higher asks more of the graphics card"
+msgstr "ความคมชัดของภาพ 3D: ยิ่งสูงยิ่งใช้การ์ดจอมากขึ้น"
+
+msgctxt "UI_SET_VSYNC"
+msgid "Vertical sync"
+msgstr "ซิงค์แนวตั้ง"
+
+msgctxt "UI_SET_VSYNC_DESC"
+msgid "Waits for the screen: no tearing, a little more latency"
+msgstr "รอจังหวะรีเฟรชของจอ: ภาพไม่ฉีก แต่หน่วงเพิ่มขึ้นเล็กน้อย"
+
+msgctxt "UI_SET_OFF"
+msgid "Off"
+msgstr "ปิด"
+
+msgctxt "UI_SET_INTERP"
+msgid "Frame interpolation"
+msgstr "การสอดแทรกเฟรม"
+
+msgctxt "UI_SET_INTERP_DESC"
+msgid "Frames drawn between the game's 60 for high refresh screens"
+msgstr "สร้างเฟรมเพิ่มระหว่าง 60 เฟรมของเกม สำหรับจอรีเฟรชเรตสูง"
+
+msgctxt "UI_SET_SHOW_FPS"
+msgid "Show FPS"
+msgstr "แสดง FPS"
+
+#. a heading
+msgctxt "UI_SET_VOLUME"
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+#. the overall volume
+msgctxt "UI_SET_MASTER"
+msgid "Master"
+msgstr "รวม"
+
+#. a volume
+msgctxt "UI_SET_MUSIC"
+msgid "Music"
+msgstr "เพลง"
+
+#. a volume
+msgctxt "UI_SET_SFX"
+msgid "Sound effects"
+msgstr "เสียงประกอบ"
+
+#. a volume
+msgctxt "UI_SET_VOICES"
+msgid "Voices"
+msgstr "เสียงพูด"
+
+msgctxt "UI_SET_MUTE"
+msgid "Mute"
+msgstr "ปิดเสียง"
+
+#. a heading
+msgctxt "UI_SET_KEYBOARD"
+msgid "Keyboard and mouse"
+msgstr "คีย์บอร์ดและเมาส์"
+
+#. a heading; Nintendo's name for the Wii's controller in your language
+msgctxt "UI_SET_WIIMOTE"
+msgid "Wii Remote"
+msgstr "Wii Remote"
+
+#. the Wii Remote's rumble
+msgctxt "UI_SET_RUMBLE"
+msgid "Rumble"
+msgstr "การสั่น"
+
+msgctxt "UI_SET_RUMBLE_DESC"
+msgid "The Remote's rumble, on the gamepad"
+msgstr "การสั่นของ Wii Remote ผ่านทางเกมแพด"
+
+msgctxt "UI_SET_PAD_RUMBLE"
+msgid "Gamepad rumble"
+msgstr "การสั่นของเกมแพด"
+
+#. the Wii Remote's pointer on the screen
+msgctxt "UI_SET_IR"
+msgid "Pointer sensitivity"
+msgstr "ความไวของตัวชี้"
+
+msgctxt "UI_SET_IR_DESC"
+msgid "The console's sensor bar sensitivity (1-5)"
+msgstr "ความไวของ Sensor Bar ของเครื่องคอนโซล (1-5)"
+
+#. the Wii's Sensor Bar, Nintendo's name in your language
+msgctxt "UI_SET_BAR"
+msgid "Sensor bar"
+msgstr "Sensor Bar"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_BELOW"
+msgid "Below the screen"
+msgstr "ใต้หน้าจอ"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_ABOVE"
+msgid "Above the screen"
+msgstr "เหนือหน้าจอ"
+
+msgctxt "UI_SET_SPEAKER"
+msgid "Remote speaker volume"
+msgstr "ระดับเสียงลำโพงของ Wii Remote"
+
+#. a heading
+msgctxt "UI_SET_REAL"
+msgid "Real Wii Remotes"
+msgstr "Wii Remote จริง"
+
+msgctxt "UI_SET_REAL_USE"
+msgid "Use real Wii Remotes"
+msgstr "ใช้ Wii Remote จริง"
+
+msgctxt "UI_SET_REAL_USE_DESC"
+msgid "Remotes paired over Bluetooth go to the game instead of the emulated one"
+msgstr "Wii Remote ที่จับคู่ผ่านบลูทูธจะส่งไปยังเกมแทนตัวจำลอง"
+
+msgctxt "UI_SET_PAIR"
+msgid "Look for Remotes to pair"
+msgstr "ค้นหา Wii Remote เพื่อจับคู่"
+
+msgctxt "UI_SET_PAIR_DESC"
+msgid "While none is connected, press 1+2 or SYNC on a Remote to pair it"
+msgstr "เมื่อยังไม่มีเครื่องใดเชื่อมต่อ ให้กด 1+2 หรือ SYNC บน Wii Remote เพื่อจับคู่"
+
+msgctxt "UI_SET_LAUNCHER_LANG"
+msgid "Launcher language"
+msgstr "ภาษาของตัวเปิดเกม"
+
+msgctxt "UI_SET_LAUNCHER_LANG_DESC"
+msgid "The language of these menus"
+msgstr "ภาษาของเมนูเหล่านี้"
+
+#. the language the computer uses; %s is that language's name
+msgctxt "UI_SET_LANG_SYSTEM"
+msgid "System (%s)"
+msgstr "ตามระบบ (%s)"
+
+msgctxt "UI_SET_GAME_LANG"
+msgid "Game language"
+msgstr "ภาษาของเกม"
+
+msgctxt "UI_SET_GAME_LANG_DESC"
+msgid "The language of the game's own texts: the disc has English, French and Spanish"
+msgstr "ภาษาของข้อความในตัวเกม: แผ่นเกมมีภาษาอังกฤษ ฝรั่งเศส และสเปน"
+
+#. the game in the launcher's language when the disc has it; %s is the language the game will use
+msgctxt "UI_SET_GAME_LANG_AUTO"
+msgid "As the launcher (%s)"
+msgstr "ตามตัวเปิดเกม (%s)"
+
+msgctxt "UI_KEY_PLAY"
+msgid "Play with keyboard and mouse"
+msgstr "เล่นด้วยคีย์บอร์ดและเมาส์"
+
+msgctxt "UI_KEY_PLAY_DESC"
+msgid ""
+"Player 1 on the keyboard, the mouse as the Remote's pointer; while on, a gamepad as player 1 is "
+"not read"
+msgstr ""
+"ผู้เล่น 1 ใช้คีย์บอร์ด เมาส์เป็นตัวชี้ของ Wii Remote ขณะเปิดอยู่ จะไม่อ่านเกมแพดที่เป็นผู้เล่น 1"
+
+#. keys keep their English names (WASD, Space, Shift, C, Enter), as the keyboard shows them; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_SUMMARY"
+msgid ""
+"WASD to move, Space to jump, mouse to aim and left click for Star Bits, Shift to crouch, C for "
+"the camera, Enter to pause."
+msgstr ""
+"WASD เดิน, Space กระโดด, เมาส์เล็งแล้วคลิกซ้ายเก็บ Star Bits, Shift หมอบ, C ควบคุมกล้อง, Enter "
+"หยุดชั่วคราว"
+
+msgctxt "UI_KEY_SPIN"
+msgid "Spinning (shaking the Remote) is not on a key yet."
+msgstr "การหมุน (เขย่า Wii Remote) ยังไม่มีปุ่มที่กำหนดไว้"
+
+msgctxt "UI_KEY_RESET"
+msgid "Reset to the default keys"
+msgstr "คืนค่าปุ่มเริ่มต้น"
+
+#. %s is a control, such as "A (jump)"
+msgctxt "UI_KEY_PRESS"
+msgid "Press a key or a mouse button for %s"
+msgstr "กดปุ่มคีย์บอร์ดหรือปุ่มเมาส์สำหรับ %s"
+
+#. leave the control without a key
+msgctxt "UI_KEY_CLEAR"
+msgid "Clear"
+msgstr "ล้าง"
+
+#. the mouse's left button
+msgctxt "UI_KEY_MOUSE_LEFT"
+msgid "Mouse left"
+msgstr "เมาส์ซ้าย"
+
+msgctxt "UI_KEY_MOUSE_MIDDLE"
+msgid "Mouse middle"
+msgstr "เมาส์กลาง"
+
+msgctxt "UI_KEY_MOUSE_RIGHT"
+msgid "Mouse right"
+msgstr "เมาส์ขวา"
+
+#. the mouse's first side button
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse side 1"
+msgstr "เมาส์ปุ่มข้าง 1"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse side 2"
+msgstr "เมาส์ปุ่มข้าง 2"
+
+#. a key with no name, by its number
+msgctxt "UI_KEY_KEY"
+msgid "Key %d"
+msgstr "ปุ่ม %d"
+
+#. the Wii Remote's A button
+msgctxt "UI_KEY_A"
+msgid "A (jump)"
+msgstr "A (กระโดด)"
+
+#. the Wii Remote's B button; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_B"
+msgid "B (Star Bits)"
+msgstr "B (Star Bits)"
+
+msgctxt "UI_KEY_PLUS"
+msgid "+ (pause)"
+msgstr "+ (หยุดชั่วคราว)"
+
+#. the Nunchuk's Z button
+msgctxt "UI_KEY_Z"
+msgid "Z (crouch)"
+msgstr "Z (หมอบ)"
+
+#. the Nunchuk's C button
+msgctxt "UI_KEY_C"
+msgid "C (camera)"
+msgstr "C (กล้อง)"
+
+msgctxt "UI_KEY_DPAD_UP"
+msgid "D-pad up"
+msgstr "ปุ่มทิศทางขึ้น"
+
+msgctxt "UI_KEY_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "ปุ่มทิศทางลง"
+
+msgctxt "UI_KEY_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "ปุ่มทิศทางซ้าย"
+
+msgctxt "UI_KEY_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "ปุ่มทิศทางขวา"
+
+#. the Nunchuk's stick
+msgctxt "UI_KEY_STICK_RIGHT"
+msgid "Stick right"
+msgstr "สติ๊กขวา"
+
+msgctxt "UI_KEY_STICK_LEFT"
+msgid "Stick left"
+msgstr "สติ๊กซ้าย"
+
+msgctxt "UI_KEY_STICK_UP"
+msgid "Stick up"
+msgstr "สติ๊กขึ้น"
+
+msgctxt "UI_KEY_STICK_DOWN"
+msgid "Stick down"
+msgstr "สติ๊กลง"
+
+#. Riivolution is a program's name
+msgctxt "UI_MODS_RIIVOLUTION"
+msgid "Riivolution: files %d, options %d"
+msgstr "Riivolution: ไฟล์ %d, ตัวเลือก %d"
+
+msgctxt "UI_MODS_TEXTURES"
+msgid "Texture pack: textures %d"
+msgstr "ชุดเท็กซ์เจอร์: เท็กซ์เจอร์ %d"
+
+#. Syati and Kamek are programs' names
+msgctxt "UI_MODS_CODE"
+msgid "Changes the game's code (Syati or Kamek): not compatible yet"
+msgstr "แก้ไขโค้ดของเกม (Syati หรือ Kamek): ยังไม่รองรับ"
+
+msgctxt "UI_MODS_OTHER_GAME"
+msgid "Made for another game or region, not Super Mario Galaxy 2 (USA)"
+msgstr "สร้างมาสำหรับเกมหรือภูมิภาคอื่น ไม่ใช่ Super Mario Galaxy 2 (USA)"
+
+msgctxt "UI_MODS_UNKNOWN"
+msgid "Nothing the game reads: no riivolution folder and no textures"
+msgstr "ไม่มีสิ่งที่เกมอ่านได้: ไม่มีโฟลเดอร์ riivolution และไม่มีเท็กซ์เจอร์"
+
+#. an option of a mod left off
+msgctxt "UI_MODS_DISABLED"
+msgid "Disabled"
+msgstr "ปิดใช้งาน"
+
+msgctxt "UI_MODS_NO_OPTIONS"
+msgid "This mod has no options: it is all or nothing."
+msgstr "ม็อดนี้ไม่มีตัวเลือก: เปิดทั้งหมดหรือปิดทั้งหมดเท่านั้น"
+
+#. %s is a file's path
+msgctxt "UI_MODS_INSTALLING"
+msgid "Installing %s"
+msgstr "กำลังติดตั้ง %s"
+
+msgctxt "UI_MODS_INSTALL_FILE"
+msgid "Install from a file"
+msgstr "ติดตั้งจากไฟล์"
+
+msgctxt "UI_MODS_OPEN_FOLDER"
+msgid "Open the Mods folder"
+msgstr "เปิดโฟลเดอร์ Mods"
+
+#. look for installed mods again
+msgctxt "UI_MODS_RESCAN"
+msgid "Look again"
+msgstr "ค้นหาอีกครั้ง"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_INSTALLED_OK"
+msgid "Installed %s: switch it on in the list."
+msgstr "ติดตั้ง %s แล้ว: เปิดใช้งานได้ในรายการ"
+
+msgctxt "UI_MODS_VARIANTS"
+msgid "This archive holds several mods. Which one?"
+msgstr "ไฟล์บีบอัดนี้มีม็อดหลายตัว จะเลือกตัวไหน?"
+
+msgctxt "UI_MODS_ERR_LAYOUT"
+msgid "No Riivolution folder (riivolution/*.xml) and no Dolphin textures inside"
+msgstr "ไม่มีโฟลเดอร์ Riivolution (riivolution/*.xml) และไม่มีเท็กซ์เจอร์ของ Dolphin อยู่ข้างใน"
+
+msgctxt "UI_MODS_ERR_NAME"
+msgid "Already installed, or no usable name"
+msgstr "ติดตั้งไว้แล้ว หรือไม่มีชื่อที่ใช้ได้"
+
+msgctxt "UI_MODS_ERR_UNPACK"
+msgid "This archive cannot be opened here (a .rar or .7z needs bsdtar)"
+msgstr "เปิดไฟล์บีบอัดนี้ที่นี่ไม่ได้ (.rar หรือ .7z ต้องใช้ bsdtar)"
+
+msgctxt "UI_MODS_ERR_BIG"
+msgid "Too large for a mod"
+msgstr "ใหญ่เกินไปสำหรับม็อด"
+
+msgctxt "UI_MODS_ERR_FAILED"
+msgid "The install failed"
+msgstr "การติดตั้งล้มเหลว"
+
+msgctxt "UI_MODS_ORDER"
+msgid "The first mod in the list wins where two change the same file."
+msgstr "หากม็อดสองตัวแก้ไฟล์เดียวกัน ม็อดที่อยู่บนสุดของรายการจะมีผล"
+
+#. a tab: the mods already installed
+msgctxt "UI_MODS_TAB_INSTALLED"
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
+msgctxt "UI_MODS_EMPTY"
+msgid "No mods yet: install one from GameBanana or from a file below."
+msgstr "ยังไม่มีม็อด: ติดตั้งจาก GameBanana หรือจากไฟล์ด้านล่าง"
+
+msgctxt "UI_MODS_OPTIONS"
+msgid "Options"
+msgstr "ตัวเลือก"
+
+msgctxt "UI_MODS_DELETE"
+msgid "Delete"
+msgstr "ลบ"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_DELETE_ASK"
+msgid "Delete %s and its files?"
+msgstr "ลบ %s และไฟล์ของมันหรือไม่?"
+
+msgctxt "UI_MODS_INSTALL_FOLDER"
+msgid "Install from a folder"
+msgstr "ติดตั้งจากโฟลเดอร์"
+
+#. the kind of file in the system's file picker
+msgctxt "UI_MODS_ARCHIVE_FILTER"
+msgid "Mod archive (.zip, .rar, .7z)"
+msgstr "ไฟล์บีบอัดม็อด (.zip, .rar, .7z)"
+
+#. %s is the system's reason
+msgctxt "UI_LAUNCH_START_FAILED"
+msgid "The game did not start: %s"
+msgstr "เกมไม่เริ่มทำงาน: %s"
+
+msgctxt "UI_LAUNCH_NO_WINDOW"
+msgid "The launcher's window cannot open."
+msgstr "เปิดหน้าต่างของตัวเปิดเกมไม่ได้"

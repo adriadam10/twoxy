@@ -1,0 +1,619 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: twoxy\nLanguage: it\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "Gioca"
+
+msgctxt "UI_LAUNCH_TITLE"
+msgid "Super Mario Galaxy 2"
+msgstr "Super Mario Galaxy 2"
+
+msgctxt "UI_LAUNCH_NO_GAME"
+msgid "The game is not set up yet."
+msgstr "Il gioco non è ancora configurato."
+
+msgctxt "UI_LAUNCH_SETTINGS"
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgctxt "UI_LAUNCH_BACK"
+msgid "Back"
+msgstr "Indietro"
+
+msgctxt "UI_LAUNCH_MODS"
+msgid "Mods"
+msgstr "Mod"
+
+msgctxt "UI_GB_BY"
+msgid "by %s"
+msgstr "di %s"
+
+msgctxt "UI_GB_CONFIRM"
+msgid "Download %s by %s from GameBanana and install it?"
+msgstr "Scaricare %s di %s da GameBanana e installarla?"
+
+msgctxt "UI_GB_ERROR"
+msgid "GameBanana did not answer: %s"
+msgstr "GameBanana non ha risposto: %s"
+
+msgctxt "UI_GB_INSTALL"
+msgid "Install %s"
+msgstr "Installa %s"
+
+msgctxt "UI_GB_LICENSE"
+msgid "License: %s"
+msgstr "Licenza: %s"
+
+msgctxt "UI_GB_LOADING"
+msgid "Loading..."
+msgstr "Caricamento..."
+
+msgctxt "UI_GB_MATURE"
+msgid "NSFW mods"
+msgstr "Mod NSFW"
+
+msgctxt "UI_GB_MATURE_OBFUSCATE"
+msgid "Obfuscate"
+msgstr "Sfoca"
+
+msgctxt "UI_GB_MATURE_SHOW"
+msgid "Show"
+msgstr "Mostra"
+
+msgctxt "UI_GB_NONE"
+msgid "No mods found"
+msgstr "Nessuna mod trovata"
+
+msgctxt "UI_GB_NOTE"
+msgid ""
+"Mods are made by their authors and downloaded from GameBanana when you install them. This project "
+"is not affiliated with GameBanana or the mods' authors, and does not host, review or endorse "
+"mods. Each mod has its own license."
+msgstr ""
+"Le mod sono create dai rispettivi autori e scaricate da GameBanana quando le installi. Questo "
+"progetto non è affiliato a GameBanana né agli autori delle mod e non ospita, controlla né approva "
+"mod. Ogni mod ha la propria licenza."
+
+msgctxt "UI_GB_OPEN"
+msgid "Open its GameBanana page"
+msgstr "Apri la sua pagina GameBanana"
+
+msgctxt "UI_GB_PAGE"
+msgid "Page %d of %d"
+msgstr "Pagina %d di %d"
+
+msgctxt "UI_GB_RATED"
+msgid "Content rating: %s"
+msgstr "Contenuto: %s"
+
+msgctxt "UI_GB_SEARCH"
+msgid "Search"
+msgstr "Cerca"
+
+msgctxt "UI_GB_SORT_DOWNLOADS"
+msgid "Most downloaded"
+msgstr "Più scaricate"
+
+msgctxt "UI_GB_SORT_LIKES"
+msgid "Most liked"
+msgstr "Più apprezzate"
+
+msgctxt "UI_GB_SORT_NEW"
+msgid "Newest"
+msgstr "Più recenti"
+
+msgctxt "UI_GB_UNSAFE"
+msgid "Not offered: GameBanana's virus scan has not marked this file clean"
+msgstr "Non offerta: la scansione antivirus di GameBanana non ha segnato questo file come sicuro"
+
+msgctxt "UI_MOD_OK"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "UI_CANCEL"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "UI_LAUNCH_GAME_ERROR"
+msgid "The game closed with an error (code %d): see UserData/Logs."
+msgstr "Il gioco si è chiuso con un errore (codice %d): vedi UserData/Logs."
+
+#. %s is a file's path
+msgctxt "UI_ERR_WRITE"
+msgid "Could not write %s"
+msgstr "Impossibile scrivere %s"
+
+#. a folder's path, then the system's reason
+msgctxt "UI_ERR_DELETE"
+msgid "Could not delete %s: %s"
+msgstr "Impossibile eliminare %s: %s"
+
+#. %s is a script's path, such as tools/mod/import.py
+msgctxt "UI_ERR_TOOL"
+msgid "Python or %s is missing"
+msgstr "Manca Python o %s"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SCREEN"
+msgid "Screen and graphics"
+msgstr "Schermo e grafica"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SOUND"
+msgid "Sound"
+msgstr "Audio"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_CONTROLS"
+msgid "Controls"
+msgstr "Comandi"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_LANGUAGE"
+msgid "Language"
+msgstr "Lingua"
+
+#. %s is the settings file's path
+msgctxt "UI_SET_SAVED_TO"
+msgid "Saved to %s; the game reads it when it starts."
+msgstr "Salvato in %s; il gioco lo legge all'avvio."
+
+#. a heading: the settings of the game's window
+msgctxt "UI_SET_WINDOW"
+msgid "Window"
+msgstr "Finestra"
+
+#. a display mode: the game in a normal window
+msgctxt "UI_SET_MODE_WINDOW"
+msgid "Window"
+msgstr "Finestra"
+
+#. a display mode: a window without frame that fills the screen
+msgctxt "UI_SET_MODE_BORDERLESS"
+msgid "Borderless"
+msgstr "Senza bordi"
+
+#. a display mode
+msgctxt "UI_SET_MODE_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "Schermo intero"
+
+msgctxt "UI_SET_DISPLAY_MODE"
+msgid "Display mode"
+msgstr "Modalità schermo"
+
+msgctxt "UI_SET_WINDOW_SIZE"
+msgid "Window size"
+msgstr "Dimensione finestra"
+
+msgctxt "UI_SET_WINDOW_SIZE_DESC"
+msgid "The game's window when it opens in a window"
+msgstr "La finestra del gioco quando si apre in finestra"
+
+#. a heading: how the image is drawn
+msgctxt "UI_SET_PICTURE"
+msgid "Picture"
+msgstr "Immagine"
+
+msgctxt "UI_SET_ASPECT"
+msgid "Aspect ratio"
+msgstr "Proporzioni"
+
+msgctxt "UI_SET_ASPECT_DESC"
+msgid "The game's own widescreen setting, as on the console"
+msgstr "L'impostazione widescreen del gioco stesso, come su console"
+
+msgctxt "UI_SET_RES_AUTO"
+msgid "Auto (the window's size)"
+msgstr "Auto (dimensione della finestra)"
+
+msgctxt "UI_SET_RES_NATIVE"
+msgid "1x (native, 640 x 528)"
+msgstr "1x (nativa, 640 x 528)"
+
+msgctxt "UI_SET_RESOLUTION"
+msgid "Internal resolution"
+msgstr "Risoluzione interna"
+
+msgctxt "UI_SET_RESOLUTION_DESC"
+msgid "How sharp the 3D is drawn: higher asks more of the graphics card"
+msgstr "Quanto è nitido il 3D: più è alta, più impegna la scheda grafica"
+
+msgctxt "UI_SET_VSYNC"
+msgid "Vertical sync"
+msgstr "Sincronizzazione verticale"
+
+msgctxt "UI_SET_VSYNC_DESC"
+msgid "Waits for the screen: no tearing, a little more latency"
+msgstr "Attende lo schermo: niente tearing, un po' più di latenza"
+
+msgctxt "UI_SET_OFF"
+msgid "Off"
+msgstr "Disattivato"
+
+msgctxt "UI_SET_INTERP"
+msgid "Frame interpolation"
+msgstr "Interpolazione dei fotogrammi"
+
+msgctxt "UI_SET_INTERP_DESC"
+msgid "Frames drawn between the game's 60 for high refresh screens"
+msgstr "Fotogrammi aggiunti tra i 60 del gioco, per schermi ad alta frequenza"
+
+msgctxt "UI_SET_SHOW_FPS"
+msgid "Show FPS"
+msgstr "Mostra FPS"
+
+#. a heading
+msgctxt "UI_SET_VOLUME"
+msgid "Volume"
+msgstr "Volume"
+
+#. the overall volume
+msgctxt "UI_SET_MASTER"
+msgid "Master"
+msgstr "Generale"
+
+#. a volume
+msgctxt "UI_SET_MUSIC"
+msgid "Music"
+msgstr "Musica"
+
+#. a volume
+msgctxt "UI_SET_SFX"
+msgid "Sound effects"
+msgstr "Effetti sonori"
+
+#. a volume
+msgctxt "UI_SET_VOICES"
+msgid "Voices"
+msgstr "Voci"
+
+msgctxt "UI_SET_MUTE"
+msgid "Mute"
+msgstr "Muto"
+
+#. a heading
+msgctxt "UI_SET_KEYBOARD"
+msgid "Keyboard and mouse"
+msgstr "Tastiera e mouse"
+
+#. a heading; Nintendo's name for the Wii's controller in your language
+msgctxt "UI_SET_WIIMOTE"
+msgid "Wii Remote"
+msgstr "Wii Remote"
+
+#. the Wii Remote's rumble
+msgctxt "UI_SET_RUMBLE"
+msgid "Rumble"
+msgstr "Vibrazione"
+
+msgctxt "UI_SET_RUMBLE_DESC"
+msgid "The Remote's rumble, on the gamepad"
+msgstr "La vibrazione del Wii Remote, sul gamepad"
+
+msgctxt "UI_SET_PAD_RUMBLE"
+msgid "Gamepad rumble"
+msgstr "Vibrazione del gamepad"
+
+#. the Wii Remote's pointer on the screen
+msgctxt "UI_SET_IR"
+msgid "Pointer sensitivity"
+msgstr "Sensibilità del puntatore"
+
+msgctxt "UI_SET_IR_DESC"
+msgid "The console's sensor bar sensitivity (1-5)"
+msgstr "Sensibilità della Sensor Bar della console (1-5)"
+
+#. the Wii's Sensor Bar, Nintendo's name in your language
+msgctxt "UI_SET_BAR"
+msgid "Sensor bar"
+msgstr "Sensor Bar"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_BELOW"
+msgid "Below the screen"
+msgstr "Sotto lo schermo"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_ABOVE"
+msgid "Above the screen"
+msgstr "Sopra lo schermo"
+
+msgctxt "UI_SET_SPEAKER"
+msgid "Remote speaker volume"
+msgstr "Volume dell'altoparlante del Wii Remote"
+
+#. a heading
+msgctxt "UI_SET_REAL"
+msgid "Real Wii Remotes"
+msgstr "Wii Remote reali"
+
+msgctxt "UI_SET_REAL_USE"
+msgid "Use real Wii Remotes"
+msgstr "Usa Wii Remote reali"
+
+msgctxt "UI_SET_REAL_USE_DESC"
+msgid "Remotes paired over Bluetooth go to the game instead of the emulated one"
+msgstr "I Wii Remote associati via Bluetooth vanno al gioco al posto di quello emulato"
+
+msgctxt "UI_SET_PAIR"
+msgid "Look for Remotes to pair"
+msgstr "Cerca Wii Remote da associare"
+
+msgctxt "UI_SET_PAIR_DESC"
+msgid "While none is connected, press 1+2 or SYNC on a Remote to pair it"
+msgstr "Finché nessuno è connesso, premi 1+2 o SYNC su un Wii Remote per associarlo"
+
+msgctxt "UI_SET_LAUNCHER_LANG"
+msgid "Launcher language"
+msgstr "Lingua del launcher"
+
+msgctxt "UI_SET_LAUNCHER_LANG_DESC"
+msgid "The language of these menus"
+msgstr "La lingua di questi menu"
+
+#. the language the computer uses; %s is that language's name
+msgctxt "UI_SET_LANG_SYSTEM"
+msgid "System (%s)"
+msgstr "Sistema (%s)"
+
+msgctxt "UI_SET_GAME_LANG"
+msgid "Game language"
+msgstr "Lingua del gioco"
+
+msgctxt "UI_SET_GAME_LANG_DESC"
+msgid "The language of the game's own texts: the disc has English, French and Spanish"
+msgstr "La lingua dei testi del gioco: il disco ha inglese, francese e spagnolo"
+
+#. the game in the launcher's language when the disc has it; %s is the language the game will use
+msgctxt "UI_SET_GAME_LANG_AUTO"
+msgid "As the launcher (%s)"
+msgstr "Come il launcher (%s)"
+
+msgctxt "UI_KEY_PLAY"
+msgid "Play with keyboard and mouse"
+msgstr "Gioca con tastiera e mouse"
+
+msgctxt "UI_KEY_PLAY_DESC"
+msgid ""
+"Player 1 on the keyboard, the mouse as the Remote's pointer; while on, a gamepad as player 1 is "
+"not read"
+msgstr ""
+"Giocatore 1 con la tastiera, il mouse come puntatore del Wii Remote; finché è attivo, un gamepad "
+"come giocatore 1 non viene letto"
+
+#. keys keep their English names (WASD, Space, Shift, C, Enter), as the keyboard shows them; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_SUMMARY"
+msgid ""
+"WASD to move, Space to jump, mouse to aim and left click for Star Bits, Shift to crouch, C for "
+"the camera, Enter to pause."
+msgstr ""
+"WASD per muoverti, Space per saltare, mouse per mirare e clic sinistro per i Frammenti di stella, "
+"Shift per accovacciarti, C per la telecamera, Enter per la pausa."
+
+msgctxt "UI_KEY_SPIN"
+msgid "Spinning (shaking the Remote) is not on a key yet."
+msgstr "La rotazione (scuotere il Wii Remote) non è ancora su un tasto."
+
+msgctxt "UI_KEY_RESET"
+msgid "Reset to the default keys"
+msgstr "Ripristina i tasti predefiniti"
+
+#. %s is a control, such as "A (jump)"
+msgctxt "UI_KEY_PRESS"
+msgid "Press a key or a mouse button for %s"
+msgstr "Premi un tasto o un pulsante del mouse per %s"
+
+#. leave the control without a key
+msgctxt "UI_KEY_CLEAR"
+msgid "Clear"
+msgstr "Cancella"
+
+#. the mouse's left button
+msgctxt "UI_KEY_MOUSE_LEFT"
+msgid "Mouse left"
+msgstr "Mouse sinistro"
+
+msgctxt "UI_KEY_MOUSE_MIDDLE"
+msgid "Mouse middle"
+msgstr "Mouse centrale"
+
+msgctxt "UI_KEY_MOUSE_RIGHT"
+msgid "Mouse right"
+msgstr "Mouse destro"
+
+#. the mouse's first side button
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse side 1"
+msgstr "Mouse laterale 1"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse side 2"
+msgstr "Mouse laterale 2"
+
+#. a key with no name, by its number
+msgctxt "UI_KEY_KEY"
+msgid "Key %d"
+msgstr "Tasto %d"
+
+#. the Wii Remote's A button
+msgctxt "UI_KEY_A"
+msgid "A (jump)"
+msgstr "A (salto)"
+
+#. the Wii Remote's B button; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_B"
+msgid "B (Star Bits)"
+msgstr "B (Frammenti di stella)"
+
+msgctxt "UI_KEY_PLUS"
+msgid "+ (pause)"
+msgstr "+ (pausa)"
+
+#. the Nunchuk's Z button
+msgctxt "UI_KEY_Z"
+msgid "Z (crouch)"
+msgstr "Z (accovacciarsi)"
+
+#. the Nunchuk's C button
+msgctxt "UI_KEY_C"
+msgid "C (camera)"
+msgstr "C (telecamera)"
+
+msgctxt "UI_KEY_DPAD_UP"
+msgid "D-pad up"
+msgstr "Croce su"
+
+msgctxt "UI_KEY_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "Croce giù"
+
+msgctxt "UI_KEY_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "Croce sinistra"
+
+msgctxt "UI_KEY_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "Croce destra"
+
+#. the Nunchuk's stick
+msgctxt "UI_KEY_STICK_RIGHT"
+msgid "Stick right"
+msgstr "Stick destra"
+
+msgctxt "UI_KEY_STICK_LEFT"
+msgid "Stick left"
+msgstr "Stick sinistra"
+
+msgctxt "UI_KEY_STICK_UP"
+msgid "Stick up"
+msgstr "Stick su"
+
+msgctxt "UI_KEY_STICK_DOWN"
+msgid "Stick down"
+msgstr "Stick giù"
+
+#. Riivolution is a program's name
+msgctxt "UI_MODS_RIIVOLUTION"
+msgid "Riivolution: files %d, options %d"
+msgstr "Riivolution: %d file, %d opzioni"
+
+msgctxt "UI_MODS_TEXTURES"
+msgid "Texture pack: textures %d"
+msgstr "Pacchetto texture: %d texture"
+
+#. Syati and Kamek are programs' names
+msgctxt "UI_MODS_CODE"
+msgid "Changes the game's code (Syati or Kamek): not compatible yet"
+msgstr "Modifica il codice del gioco (Syati o Kamek): non ancora compatibile"
+
+msgctxt "UI_MODS_OTHER_GAME"
+msgid "Made for another game or region, not Super Mario Galaxy 2 (USA)"
+msgstr "Creata per un altro gioco o un'altra regione, non per Super Mario Galaxy 2 (USA)"
+
+msgctxt "UI_MODS_UNKNOWN"
+msgid "Nothing the game reads: no riivolution folder and no textures"
+msgstr "Niente che il gioco legga: nessuna cartella riivolution e nessuna texture"
+
+#. an option of a mod left off
+msgctxt "UI_MODS_DISABLED"
+msgid "Disabled"
+msgstr "Disattivata"
+
+msgctxt "UI_MODS_NO_OPTIONS"
+msgid "This mod has no options: it is all or nothing."
+msgstr "Questa mod non ha opzioni: o tutto o niente."
+
+#. %s is a file's path
+msgctxt "UI_MODS_INSTALLING"
+msgid "Installing %s"
+msgstr "Installazione di %s"
+
+msgctxt "UI_MODS_INSTALL_FILE"
+msgid "Install from a file"
+msgstr "Installa da file"
+
+msgctxt "UI_MODS_OPEN_FOLDER"
+msgid "Open the Mods folder"
+msgstr "Apri la cartella Mods"
+
+#. look for installed mods again
+msgctxt "UI_MODS_RESCAN"
+msgid "Look again"
+msgstr "Aggiorna"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_INSTALLED_OK"
+msgid "Installed %s: switch it on in the list."
+msgstr "%s installata: attivala nell'elenco."
+
+msgctxt "UI_MODS_VARIANTS"
+msgid "This archive holds several mods. Which one?"
+msgstr "Questo archivio contiene più mod. Quale?"
+
+msgctxt "UI_MODS_ERR_LAYOUT"
+msgid "No Riivolution folder (riivolution/*.xml) and no Dolphin textures inside"
+msgstr "Nessuna cartella Riivolution (riivolution/*.xml) né texture Dolphin all'interno"
+
+msgctxt "UI_MODS_ERR_NAME"
+msgid "Already installed, or no usable name"
+msgstr "Già installata, o nome non utilizzabile"
+
+msgctxt "UI_MODS_ERR_UNPACK"
+msgid "This archive cannot be opened here (a .rar or .7z needs bsdtar)"
+msgstr "Questo archivio non può essere aperto qui (un .rar o .7z richiede bsdtar)"
+
+msgctxt "UI_MODS_ERR_BIG"
+msgid "Too large for a mod"
+msgstr "Troppo grande per una mod"
+
+msgctxt "UI_MODS_ERR_FAILED"
+msgid "The install failed"
+msgstr "Installazione non riuscita"
+
+msgctxt "UI_MODS_ORDER"
+msgid "The first mod in the list wins where two change the same file."
+msgstr "La prima mod dell'elenco prevale quando due modificano lo stesso file."
+
+#. a tab: the mods already installed
+msgctxt "UI_MODS_TAB_INSTALLED"
+msgid "Installed"
+msgstr "Installate"
+
+msgctxt "UI_MODS_EMPTY"
+msgid "No mods yet: install one from GameBanana or from a file below."
+msgstr "Ancora nessuna mod: installane una da GameBanana o da file qui sotto."
+
+msgctxt "UI_MODS_OPTIONS"
+msgid "Options"
+msgstr "Opzioni"
+
+msgctxt "UI_MODS_DELETE"
+msgid "Delete"
+msgstr "Elimina"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_DELETE_ASK"
+msgid "Delete %s and its files?"
+msgstr "Eliminare %s e i suoi file?"
+
+msgctxt "UI_MODS_INSTALL_FOLDER"
+msgid "Install from a folder"
+msgstr "Installa da cartella"
+
+#. the kind of file in the system's file picker
+msgctxt "UI_MODS_ARCHIVE_FILTER"
+msgid "Mod archive (.zip, .rar, .7z)"
+msgstr "Archivio mod (.zip, .rar, .7z)"
+
+#. %s is the system's reason
+msgctxt "UI_LAUNCH_START_FAILED"
+msgid "The game did not start: %s"
+msgstr "Il gioco non si è avviato: %s"
+
+msgctxt "UI_LAUNCH_NO_WINDOW"
+msgid "The launcher's window cannot open."
+msgstr "La finestra del launcher non può aprirsi."

@@ -19,6 +19,7 @@
 #include "keyboard_preset.h"
 #include "launcher_cfg.h"
 #include "launcher_look.h"
+#include "ui_text.h"
 #include "shim/rt_log.h"
 
 namespace {
@@ -108,13 +109,13 @@ void save() {
             out.write(reinterpret_cast<const char *>(p.axes.data()), sizeof p.axes);
         }
         if (!out) {
-            g_error = "Could not write " + g_file.string();
+            g_error = menu_format(UI_ERR_WRITE, g_file.string().c_str());
             return;
         }
     }
     std::error_code ec;
     std::filesystem::rename(tmp, g_file, ec);
-    g_error = ec ? "Could not write " + g_file.string() + ": " + ec.message() : "";
+    g_error = ec ? menu_format(UI_ERR_WRITE, g_file.string().c_str()) + ": " + ec.message() : "";
     g_stamp = std::filesystem::last_write_time(g_file, ec);
 }
 
@@ -137,17 +138,40 @@ void apply_preset(Port &p) {
     }
 }
 
+// The game's names of the controls (keyboard_preset.h kButtonNames, kAxisNames, in English for the game's F10 menu) in
+// the menu language: the same rows, nullptr where it has none.
+constexpr UiTextId kButtonText[KP::kButtonCount] = {
+    UI_KEY_A, UI_KEY_B, UI_TEXT_COUNT, UI_TEXT_COUNT, UI_KEY_PLUS, UI_KEY_Z, UI_KEY_C, UI_TEXT_COUNT,
+    UI_KEY_DPAD_UP, UI_KEY_DPAD_DOWN, UI_KEY_DPAD_LEFT, UI_KEY_DPAD_RIGHT,
+};
+constexpr UiTextId kAxisText[KP::kAxisCount] = {
+    UI_KEY_STICK_RIGHT, UI_KEY_STICK_LEFT, UI_KEY_STICK_UP, UI_KEY_STICK_DOWN, UI_TEXT_COUNT,
+    UI_TEXT_COUNT, UI_TEXT_COUNT, UI_TEXT_COUNT, UI_TEXT_COUNT, UI_TEXT_COUNT,
+};
+
+// A row's control: index < kButtonCount a button, else an axis; nullptr for the ones not shown.
+const char *control_name(int row) {
+    const bool button = row < KP::kButtonCount;
+    const char *english = button ? KP::kButtonNames[row] : KP::kAxisNames[row - KP::kButtonCount];
+    const UiTextId text = button ? kButtonText[row] : kAxisText[row - KP::kButtonCount];
+    return english && text != UI_TEXT_COUNT ? menu_text(text) : english;   // "1" and "2" are as they are
+}
+
 std::string key_name(int key) {
     switch (key) {
     case KP::kUnbound: return "-";
-    case KP::kMouseLeft: return "Mouse left";
-    case KP::kMouseMiddle: return "Mouse middle";
-    case KP::kMouseRight: return "Mouse right";
-    case KP::kMouseX1: return "Mouse side 1";
-    case KP::kMouseX2: return "Mouse side 2";
+    case KP::kMouseLeft: return menu_text(UI_KEY_MOUSE_LEFT);
+    case KP::kMouseMiddle: return menu_text(UI_KEY_MOUSE_MIDDLE);
+    case KP::kMouseRight: return menu_text(UI_KEY_MOUSE_RIGHT);
+    case KP::kMouseX1: return menu_text(UI_KEY_MOUSE_X1);
+    case KP::kMouseX2: return menu_text(UI_KEY_MOUSE_X2);
     default: {
+        // SDL's key names stay as they are, in English: the keyboard's own labels
         const char *name = key > 0 && key < SDL_SCANCODE_COUNT ? SDL_GetScancodeName((SDL_Scancode)key) : "";
-        return *name ? name : "Key " + std::to_string(key);
+        if (*name) return name;
+        char buf[64];
+        snprintf(buf, sizeof buf, menu_text(UI_KEY_KEY), key);
+        return buf;
     }
     }
 }
@@ -190,16 +214,16 @@ void capture_popup(float scale) {
     if (!ImGui::BeginPopupModal("##capture", nullptr, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoTitleBar))
         return;
     const int row = g_cap.row;
-    const char *name = row < KP::kButtonCount ? KP::kButtonNames[row] : KP::kAxisNames[row - KP::kButtonCount];
-    ImGui::Text("Press a key or a mouse button for %s", name ? name : "?");
+    const char *name = control_name(row);
+    ImGui::Text(menu_text(UI_KEY_PRESS), name ? name : "?");
     ImGui::Dummy(ImVec2(0, 6 * scale));
     bool done = false;
-    if (ImGui::Button("Clear")) {
+    if (ImGui::Button(menu_text(UI_KEY_CLEAR))) {
         bind(row, KP::kUnbound);
         done = true;
     }
     ImGui::SameLine();
-    if (ImGui::Button("Cancel") || ImGui::IsKeyPressed(ImGuiKey_Escape, false)) done = true;
+    if (ImGui::Button(menu_text(UI_CANCEL)) || ImGui::IsKeyPressed(ImGuiKey_Escape, false)) done = true;
     const bool over = ImGui::IsAnyItemHovered();
     int count = 0;
     const bool *keys = SDL_GetKeyboardState(&count);
@@ -243,10 +267,8 @@ void keys_section(float scale) {
     refresh();
     Port &p = g_ports[0];
     ImGui::AlignTextToFramePadding();
-    ImGui::TextUnformatted("Play with keyboard and mouse");
-    if (ImGui::IsItemHovered())
-        ImGui::SetTooltip("Player 1 on the keyboard, the mouse as the Remote's pointer; while on, a gamepad as "
-                          "player 1 is not read");
+    ImGui::TextUnformatted(menu_text(UI_KEY_PLAY));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", menu_text(UI_KEY_PLAY_DESC));
     ImGui::SameLine(ImGui::GetWindowContentRegionMax().x * 0.45f);
     bool on = p.on != 0;
     if (ImGui::Checkbox("##keyboard", &on)) {
@@ -260,17 +282,17 @@ void keys_section(float scale) {
     if (!g_error.empty()) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_WARN), "%s", g_error.c_str());
     if (!on) return;
     ImGui::PushTextWrapPos(ImGui::GetWindowContentRegionMax().x * 0.95f);
-    ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_DIM), "%s Spinning (shaking the Remote) is not on a key yet.",
-                       KP::kSummary);
+    ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_DIM), "%s %s", menu_text(UI_KEY_SUMMARY),
+                       menu_text(UI_KEY_SPIN));
     ImGui::PopTextWrapPos();
     if (ImGui::BeginTable("##keys", 4)) {
         for (int i = 0; i < KP::kAxisCount; i++)
-            if (KP::kAxisNames[i]) row(KP::kButtonCount + i, KP::kAxisNames[i], p.axes[i].key, scale);
+            if (KP::kAxisNames[i]) row(KP::kButtonCount + i, control_name(KP::kButtonCount + i), p.axes[i].key, scale);
         for (int i = 0; i < KP::kButtonCount; i++)
-            if (KP::kButtonNames[i]) row(i, KP::kButtonNames[i], p.buttons[i].key, scale);
+            if (KP::kButtonNames[i]) row(i, control_name(i), p.buttons[i].key, scale);
         ImGui::EndTable();
     }
-    if (ImGui::Button("Reset to the default keys")) {
+    if (ImGui::Button(menu_text(UI_KEY_RESET))) {
         apply_preset(p);
         save();
     }

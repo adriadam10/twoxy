@@ -12,7 +12,12 @@ Status: builds (`tools/build/launcher.sh`) with its window and a main page whose
 the launcher, or the build tree's `build/smg2/native/`, or `TWOXY_GAME_EXE`) and comes back when it ends; the rest
 of `src/` is the copy as it was, added to `CMakeLists.txt` file by file as it is adapted. Test hooks:
 `TWOXY_LAUNCHER_SHOT=<frame>` saves that frame to `TWOXY_LAUNCHER_SHOT_OUT` and quits; `TWOXY_LAUNCHER_PLAY=1`
-presses Play once; `TWOXY_LAUNCHER_PAGE=settings` and `TWOXY_LAUNCHER_TAB=<n>` open the Settings page and a tab.
+presses Play once; `TWOXY_LAUNCHER_PAGE=settings` and `TWOXY_LAUNCHER_TAB=<n>` open the Settings page and a tab;
+`TWOXY_LAUNCHER_LANG=<lang>` shows it in that language without touching `Config.toml`.
+Languages: mkw-recomp's 25, chosen on the Settings page's Language tab (`[launcher] language`, and the game's own
+`[game] language` among the disc's English, French and Spanish). The texts are `i18n/ui/` (gettext), turned into C
+by `tools/i18n/catalog.py` at build time; the fonts behind Bubblegum Sans (Roboto, Arabic, Hindi's syllables) are
+made by `tools/i18n/fonts.py`, and Chinese, Japanese, Korean and Thai come from the system's fonts.
 Settings (screen and graphics, sound, controls) are the game's own `Config.toml`, in the `UserData` the game uses,
 read and written with `runtime/include/runtime_config.h`.
 
@@ -20,5 +25,6 @@ read and written with `runtime/include/runtime_config.h`.
 |---|---|
 | `CMakeLists.txt` | The program: SDL3 from the system, Dear ImGui fetched (Aurora's tag), the sources built so far |
 | `src/` | The launcher's sources: entry point and main page (`main.cpp`), window and look (`launcher_renderer`, `launcher_look`, `launcher_backdrop`, `launcher_logo`, `launcher_brand`, `menu_look`), and, not built yet, the pages (`launcher.cpp`), game files (`launcher_setup`, `launcher_finddumps`), mods (`mods*`, `mod_page`) and updates (`launcher_update`) |
-| `src/shim/` | What the copied sources asked of mkw-recomp's runtime, written small for this program: `rt_log`, `launcher_plat` (files, the program's folder), `launcher_text` (the English strings) |
+| `src/shim/` | What the copied sources asked of mkw-recomp's runtime, written small for this program: `rt_log`, `launcher_plat` (files, the program's folder, the system's CJK and Thai fonts) |
+| `patches/` | `imgui-bidi.patch`, applied to the fetched Dear ImGui: Arabic lines drawn right to left |
 | `third_party/` | nanosvg, stb_image and the Roboto font (`third_party/README.md`) |

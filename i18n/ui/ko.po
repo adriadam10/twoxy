@@ -1,0 +1,614 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: twoxy\nLanguage: ko\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "플레이"
+
+msgctxt "UI_LAUNCH_TITLE"
+msgid "Super Mario Galaxy 2"
+msgstr "Super Mario Galaxy 2"
+
+msgctxt "UI_LAUNCH_NO_GAME"
+msgid "The game is not set up yet."
+msgstr "게임이 아직 설정되지 않았습니다."
+
+msgctxt "UI_LAUNCH_SETTINGS"
+msgid "Settings"
+msgstr "설정"
+
+msgctxt "UI_LAUNCH_BACK"
+msgid "Back"
+msgstr "뒤로"
+
+msgctxt "UI_LAUNCH_MODS"
+msgid "Mods"
+msgstr "모드"
+
+msgctxt "UI_GB_BY"
+msgid "by %s"
+msgstr "제작: %s"
+
+msgctxt "UI_GB_CONFIRM"
+msgid "Download %s by %s from GameBanana and install it?"
+msgstr "GameBanana에서 %s(제작: %s)을(를) 다운로드해 설치할까요?"
+
+msgctxt "UI_GB_ERROR"
+msgid "GameBanana did not answer: %s"
+msgstr "GameBanana가 응답하지 않았습니다: %s"
+
+msgctxt "UI_GB_INSTALL"
+msgid "Install %s"
+msgstr "%s 설치"
+
+msgctxt "UI_GB_LICENSE"
+msgid "License: %s"
+msgstr "라이선스: %s"
+
+msgctxt "UI_GB_LOADING"
+msgid "Loading..."
+msgstr "불러오는 중..."
+
+msgctxt "UI_GB_MATURE"
+msgid "NSFW mods"
+msgstr "NSFW 모드"
+
+msgctxt "UI_GB_MATURE_OBFUSCATE"
+msgid "Obfuscate"
+msgstr "가리기"
+
+msgctxt "UI_GB_MATURE_SHOW"
+msgid "Show"
+msgstr "표시"
+
+msgctxt "UI_GB_NONE"
+msgid "No mods found"
+msgstr "모드를 찾을 수 없습니다"
+
+msgctxt "UI_GB_NOTE"
+msgid ""
+"Mods are made by their authors and downloaded from GameBanana when you install them. This project "
+"is not affiliated with GameBanana or the mods' authors, and does not host, review or endorse "
+"mods. Each mod has its own license."
+msgstr ""
+"모드는 제작자가 만들며, 설치할 때 GameBanana에서 다운로드됩니다. 이 프로젝트는 GameBanana 및 모드 제작자와 관련이 없으며, 모드를 호스팅하거나 검토하거나 "
+"보증하지 않습니다. 각 모드에는 고유한 라이선스가 있습니다."
+
+msgctxt "UI_GB_OPEN"
+msgid "Open its GameBanana page"
+msgstr "GameBanana 페이지 열기"
+
+msgctxt "UI_GB_PAGE"
+msgid "Page %d of %d"
+msgstr "%d / %d 페이지"
+
+msgctxt "UI_GB_RATED"
+msgid "Content rating: %s"
+msgstr "콘텐츠 등급: %s"
+
+msgctxt "UI_GB_SEARCH"
+msgid "Search"
+msgstr "검색"
+
+msgctxt "UI_GB_SORT_DOWNLOADS"
+msgid "Most downloaded"
+msgstr "다운로드 많은 순"
+
+msgctxt "UI_GB_SORT_LIKES"
+msgid "Most liked"
+msgstr "좋아요 많은 순"
+
+msgctxt "UI_GB_SORT_NEW"
+msgid "Newest"
+msgstr "최신순"
+
+msgctxt "UI_GB_UNSAFE"
+msgid "Not offered: GameBanana's virus scan has not marked this file clean"
+msgstr "제공 안 됨: GameBanana의 바이러스 검사에서 이 파일이 안전한 것으로 표시되지 않았습니다"
+
+msgctxt "UI_MOD_OK"
+msgid "OK"
+msgstr "확인"
+
+msgctxt "UI_CANCEL"
+msgid "Cancel"
+msgstr "취소"
+
+msgctxt "UI_LAUNCH_GAME_ERROR"
+msgid "The game closed with an error (code %d): see UserData/Logs."
+msgstr "게임이 오류로 종료되었습니다(코드 %d): UserData/Logs를 확인하세요."
+
+#. %s is a file's path
+msgctxt "UI_ERR_WRITE"
+msgid "Could not write %s"
+msgstr "%s에 쓸 수 없습니다"
+
+#. a folder's path, then the system's reason
+msgctxt "UI_ERR_DELETE"
+msgid "Could not delete %s: %s"
+msgstr "%s을(를) 삭제할 수 없습니다: %s"
+
+#. %s is a script's path, such as tools/mod/import.py
+msgctxt "UI_ERR_TOOL"
+msgid "Python or %s is missing"
+msgstr "Python 또는 %s이(가) 없습니다"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SCREEN"
+msgid "Screen and graphics"
+msgstr "화면 및 그래픽"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SOUND"
+msgid "Sound"
+msgstr "사운드"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_CONTROLS"
+msgid "Controls"
+msgstr "조작"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_LANGUAGE"
+msgid "Language"
+msgstr "언어"
+
+#. %s is the settings file's path
+msgctxt "UI_SET_SAVED_TO"
+msgid "Saved to %s; the game reads it when it starts."
+msgstr "%s에 저장했습니다. 게임은 시작할 때 이 설정을 읽습니다."
+
+#. a heading: the settings of the game's window
+msgctxt "UI_SET_WINDOW"
+msgid "Window"
+msgstr "창"
+
+#. a display mode: the game in a normal window
+msgctxt "UI_SET_MODE_WINDOW"
+msgid "Window"
+msgstr "창 모드"
+
+#. a display mode: a window without frame that fills the screen
+msgctxt "UI_SET_MODE_BORDERLESS"
+msgid "Borderless"
+msgstr "전체 창 모드"
+
+#. a display mode
+msgctxt "UI_SET_MODE_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "전체 화면"
+
+msgctxt "UI_SET_DISPLAY_MODE"
+msgid "Display mode"
+msgstr "화면 모드"
+
+msgctxt "UI_SET_WINDOW_SIZE"
+msgid "Window size"
+msgstr "창 크기"
+
+msgctxt "UI_SET_WINDOW_SIZE_DESC"
+msgid "The game's window when it opens in a window"
+msgstr "창 모드로 열 때의 게임 창 크기"
+
+#. a heading: how the image is drawn
+msgctxt "UI_SET_PICTURE"
+msgid "Picture"
+msgstr "화질"
+
+msgctxt "UI_SET_ASPECT"
+msgid "Aspect ratio"
+msgstr "화면 비율"
+
+msgctxt "UI_SET_ASPECT_DESC"
+msgid "The game's own widescreen setting, as on the console"
+msgstr "본체와 같은, 게임 자체의 와이드 화면 설정"
+
+msgctxt "UI_SET_RES_AUTO"
+msgid "Auto (the window's size)"
+msgstr "자동(창 크기)"
+
+msgctxt "UI_SET_RES_NATIVE"
+msgid "1x (native, 640 x 528)"
+msgstr "1x(기본, 640 x 528)"
+
+msgctxt "UI_SET_RESOLUTION"
+msgid "Internal resolution"
+msgstr "내부 해상도"
+
+msgctxt "UI_SET_RESOLUTION_DESC"
+msgid "How sharp the 3D is drawn: higher asks more of the graphics card"
+msgstr "3D 화면의 선명도: 높을수록 그래픽 카드 부담이 커집니다"
+
+msgctxt "UI_SET_VSYNC"
+msgid "Vertical sync"
+msgstr "수직 동기화"
+
+msgctxt "UI_SET_VSYNC_DESC"
+msgid "Waits for the screen: no tearing, a little more latency"
+msgstr "화면 갱신을 기다립니다: 화면 찢김이 없어지지만 지연이 조금 늘어납니다"
+
+msgctxt "UI_SET_OFF"
+msgid "Off"
+msgstr "OFF"
+
+msgctxt "UI_SET_INTERP"
+msgid "Frame interpolation"
+msgstr "프레임 보간"
+
+msgctxt "UI_SET_INTERP_DESC"
+msgid "Frames drawn between the game's 60 for high refresh screens"
+msgstr "고주사율 화면을 위해 게임의 60프레임 사이에 프레임을 추가로 그립니다"
+
+msgctxt "UI_SET_SHOW_FPS"
+msgid "Show FPS"
+msgstr "FPS 표시"
+
+#. a heading
+msgctxt "UI_SET_VOLUME"
+msgid "Volume"
+msgstr "음량"
+
+#. the overall volume
+msgctxt "UI_SET_MASTER"
+msgid "Master"
+msgstr "전체"
+
+#. a volume
+msgctxt "UI_SET_MUSIC"
+msgid "Music"
+msgstr "배경음악"
+
+#. a volume
+msgctxt "UI_SET_SFX"
+msgid "Sound effects"
+msgstr "효과음"
+
+#. a volume
+msgctxt "UI_SET_VOICES"
+msgid "Voices"
+msgstr "음성"
+
+msgctxt "UI_SET_MUTE"
+msgid "Mute"
+msgstr "음소거"
+
+#. a heading
+msgctxt "UI_SET_KEYBOARD"
+msgid "Keyboard and mouse"
+msgstr "키보드와 마우스"
+
+#. a heading; Nintendo's name for the Wii's controller in your language
+msgctxt "UI_SET_WIIMOTE"
+msgid "Wii Remote"
+msgstr "Wii 리모컨"
+
+#. the Wii Remote's rumble
+msgctxt "UI_SET_RUMBLE"
+msgid "Rumble"
+msgstr "진동"
+
+msgctxt "UI_SET_RUMBLE_DESC"
+msgid "The Remote's rumble, on the gamepad"
+msgstr "Wii 리모컨의 진동을 게임패드에서 재현합니다"
+
+msgctxt "UI_SET_PAD_RUMBLE"
+msgid "Gamepad rumble"
+msgstr "게임패드 진동"
+
+#. the Wii Remote's pointer on the screen
+msgctxt "UI_SET_IR"
+msgid "Pointer sensitivity"
+msgstr "포인터 감도"
+
+msgctxt "UI_SET_IR_DESC"
+msgid "The console's sensor bar sensitivity (1-5)"
+msgstr "본체 센서 바의 감도(1-5)"
+
+#. the Wii's Sensor Bar, Nintendo's name in your language
+msgctxt "UI_SET_BAR"
+msgid "Sensor bar"
+msgstr "센서 바"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_BELOW"
+msgid "Below the screen"
+msgstr "화면 아래"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_ABOVE"
+msgid "Above the screen"
+msgstr "화면 위"
+
+msgctxt "UI_SET_SPEAKER"
+msgid "Remote speaker volume"
+msgstr "리모컨 스피커 음량"
+
+#. a heading
+msgctxt "UI_SET_REAL"
+msgid "Real Wii Remotes"
+msgstr "실제 Wii 리모컨"
+
+msgctxt "UI_SET_REAL_USE"
+msgid "Use real Wii Remotes"
+msgstr "실제 Wii 리모컨 사용"
+
+msgctxt "UI_SET_REAL_USE_DESC"
+msgid "Remotes paired over Bluetooth go to the game instead of the emulated one"
+msgstr "블루투스로 연결한 리모컨이 에뮬레이트된 리모컨 대신 게임에 입력됩니다"
+
+msgctxt "UI_SET_PAIR"
+msgid "Look for Remotes to pair"
+msgstr "페어링할 리모컨 찾기"
+
+msgctxt "UI_SET_PAIR_DESC"
+msgid "While none is connected, press 1+2 or SYNC on a Remote to pair it"
+msgstr "연결된 리모컨이 없을 때 리모컨의 1+2 또는 SYNC를 누르면 페어링됩니다"
+
+msgctxt "UI_SET_LAUNCHER_LANG"
+msgid "Launcher language"
+msgstr "런처 언어"
+
+msgctxt "UI_SET_LAUNCHER_LANG_DESC"
+msgid "The language of these menus"
+msgstr "이 메뉴들의 언어"
+
+#. the language the computer uses; %s is that language's name
+msgctxt "UI_SET_LANG_SYSTEM"
+msgid "System (%s)"
+msgstr "시스템(%s)"
+
+msgctxt "UI_SET_GAME_LANG"
+msgid "Game language"
+msgstr "게임 언어"
+
+msgctxt "UI_SET_GAME_LANG_DESC"
+msgid "The language of the game's own texts: the disc has English, French and Spanish"
+msgstr "게임 내 텍스트의 언어: 디스크에는 영어, 프랑스어, 스페인어가 들어 있습니다"
+
+#. the game in the launcher's language when the disc has it; %s is the language the game will use
+msgctxt "UI_SET_GAME_LANG_AUTO"
+msgid "As the launcher (%s)"
+msgstr "런처와 동일(%s)"
+
+msgctxt "UI_KEY_PLAY"
+msgid "Play with keyboard and mouse"
+msgstr "키보드와 마우스로 플레이"
+
+msgctxt "UI_KEY_PLAY_DESC"
+msgid ""
+"Player 1 on the keyboard, the mouse as the Remote's pointer; while on, a gamepad as player 1 is "
+"not read"
+msgstr "1P는 키보드로, 마우스는 리모컨의 포인터로 사용합니다. 켜져 있는 동안은 1P로 연결된 게임패드를 읽지 않습니다"
+
+#. keys keep their English names (WASD, Space, Shift, C, Enter), as the keyboard shows them; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_SUMMARY"
+msgid ""
+"WASD to move, Space to jump, mouse to aim and left click for Star Bits, Shift to crouch, C for "
+"the camera, Enter to pause."
+msgstr "WASD로 이동, Space로 점프, 마우스로 조준하고 왼쪽 클릭으로 스타 조각, Shift로 웅크리기, C로 카메라, Enter로 일시정지."
+
+msgctxt "UI_KEY_SPIN"
+msgid "Spinning (shaking the Remote) is not on a key yet."
+msgstr "회전(리모컨 흔들기)은 아직 키에 할당되어 있지 않습니다."
+
+msgctxt "UI_KEY_RESET"
+msgid "Reset to the default keys"
+msgstr "기본 키로 되돌리기"
+
+#. %s is a control, such as "A (jump)"
+msgctxt "UI_KEY_PRESS"
+msgid "Press a key or a mouse button for %s"
+msgstr "%s에 사용할 키 또는 마우스 버튼을 누르세요"
+
+#. leave the control without a key
+msgctxt "UI_KEY_CLEAR"
+msgid "Clear"
+msgstr "지우기"
+
+#. the mouse's left button
+msgctxt "UI_KEY_MOUSE_LEFT"
+msgid "Mouse left"
+msgstr "마우스 왼쪽"
+
+msgctxt "UI_KEY_MOUSE_MIDDLE"
+msgid "Mouse middle"
+msgstr "마우스 가운데"
+
+msgctxt "UI_KEY_MOUSE_RIGHT"
+msgid "Mouse right"
+msgstr "마우스 오른쪽"
+
+#. the mouse's first side button
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse side 1"
+msgstr "마우스 측면 1"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse side 2"
+msgstr "마우스 측면 2"
+
+#. a key with no name, by its number
+msgctxt "UI_KEY_KEY"
+msgid "Key %d"
+msgstr "키 %d"
+
+#. the Wii Remote's A button
+msgctxt "UI_KEY_A"
+msgid "A (jump)"
+msgstr "A(점프)"
+
+#. the Wii Remote's B button; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_B"
+msgid "B (Star Bits)"
+msgstr "B(스타 조각)"
+
+msgctxt "UI_KEY_PLUS"
+msgid "+ (pause)"
+msgstr "+(일시정지)"
+
+#. the Nunchuk's Z button
+msgctxt "UI_KEY_Z"
+msgid "Z (crouch)"
+msgstr "Z(웅크리기)"
+
+#. the Nunchuk's C button
+msgctxt "UI_KEY_C"
+msgid "C (camera)"
+msgstr "C(카메라)"
+
+msgctxt "UI_KEY_DPAD_UP"
+msgid "D-pad up"
+msgstr "십자 버튼 위"
+
+msgctxt "UI_KEY_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "십자 버튼 아래"
+
+msgctxt "UI_KEY_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "십자 버튼 왼쪽"
+
+msgctxt "UI_KEY_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "십자 버튼 오른쪽"
+
+#. the Nunchuk's stick
+msgctxt "UI_KEY_STICK_RIGHT"
+msgid "Stick right"
+msgstr "스틱 오른쪽"
+
+msgctxt "UI_KEY_STICK_LEFT"
+msgid "Stick left"
+msgstr "스틱 왼쪽"
+
+msgctxt "UI_KEY_STICK_UP"
+msgid "Stick up"
+msgstr "스틱 위"
+
+msgctxt "UI_KEY_STICK_DOWN"
+msgid "Stick down"
+msgstr "스틱 아래"
+
+#. Riivolution is a program's name
+msgctxt "UI_MODS_RIIVOLUTION"
+msgid "Riivolution: files %d, options %d"
+msgstr "Riivolution: 파일 %d개, 옵션 %d개"
+
+msgctxt "UI_MODS_TEXTURES"
+msgid "Texture pack: textures %d"
+msgstr "텍스처 팩: 텍스처 %d개"
+
+#. Syati and Kamek are programs' names
+msgctxt "UI_MODS_CODE"
+msgid "Changes the game's code (Syati or Kamek): not compatible yet"
+msgstr "게임 코드를 변경합니다(Syati 또는 Kamek): 아직 호환되지 않습니다"
+
+msgctxt "UI_MODS_OTHER_GAME"
+msgid "Made for another game or region, not Super Mario Galaxy 2 (USA)"
+msgstr "다른 게임 또는 지역용이며 Super Mario Galaxy 2(미국판)용이 아닙니다"
+
+msgctxt "UI_MODS_UNKNOWN"
+msgid "Nothing the game reads: no riivolution folder and no textures"
+msgstr "게임이 읽을 수 있는 것이 없습니다: riivolution 폴더도 텍스처도 없습니다"
+
+#. an option of a mod left off
+msgctxt "UI_MODS_DISABLED"
+msgid "Disabled"
+msgstr "사용 안 함"
+
+msgctxt "UI_MODS_NO_OPTIONS"
+msgid "This mod has no options: it is all or nothing."
+msgstr "이 모드에는 옵션이 없습니다. 전부 켜거나 전부 끄는 것만 가능합니다."
+
+#. %s is a file's path
+msgctxt "UI_MODS_INSTALLING"
+msgid "Installing %s"
+msgstr "%s 설치 중"
+
+msgctxt "UI_MODS_INSTALL_FILE"
+msgid "Install from a file"
+msgstr "파일에서 설치"
+
+msgctxt "UI_MODS_OPEN_FOLDER"
+msgid "Open the Mods folder"
+msgstr "Mods 폴더 열기"
+
+#. look for installed mods again
+msgctxt "UI_MODS_RESCAN"
+msgid "Look again"
+msgstr "다시 검색"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_INSTALLED_OK"
+msgid "Installed %s: switch it on in the list."
+msgstr "%s을(를) 설치했습니다. 목록에서 켜 주세요."
+
+msgctxt "UI_MODS_VARIANTS"
+msgid "This archive holds several mods. Which one?"
+msgstr "이 압축 파일에는 모드가 여러 개 들어 있습니다. 어느 것을 설치할까요?"
+
+msgctxt "UI_MODS_ERR_LAYOUT"
+msgid "No Riivolution folder (riivolution/*.xml) and no Dolphin textures inside"
+msgstr "Riivolution 폴더(riivolution/*.xml)도 Dolphin 텍스처도 없습니다"
+
+msgctxt "UI_MODS_ERR_NAME"
+msgid "Already installed, or no usable name"
+msgstr "이미 설치되어 있거나 사용할 수 있는 이름이 없습니다"
+
+msgctxt "UI_MODS_ERR_UNPACK"
+msgid "This archive cannot be opened here (a .rar or .7z needs bsdtar)"
+msgstr "이 압축 파일은 여기서 열 수 없습니다(.rar 또는 .7z는 bsdtar가 필요합니다)"
+
+msgctxt "UI_MODS_ERR_BIG"
+msgid "Too large for a mod"
+msgstr "모드로는 너무 큽니다"
+
+msgctxt "UI_MODS_ERR_FAILED"
+msgid "The install failed"
+msgstr "설치에 실패했습니다"
+
+msgctxt "UI_MODS_ORDER"
+msgid "The first mod in the list wins where two change the same file."
+msgstr "두 모드가 같은 파일을 변경하면 목록에서 위에 있는 모드가 적용됩니다."
+
+#. a tab: the mods already installed
+msgctxt "UI_MODS_TAB_INSTALLED"
+msgid "Installed"
+msgstr "설치됨"
+
+msgctxt "UI_MODS_EMPTY"
+msgid "No mods yet: install one from GameBanana or from a file below."
+msgstr "아직 모드가 없습니다: GameBanana 또는 아래의 파일에서 설치하세요."
+
+msgctxt "UI_MODS_OPTIONS"
+msgid "Options"
+msgstr "옵션"
+
+msgctxt "UI_MODS_DELETE"
+msgid "Delete"
+msgstr "삭제"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_DELETE_ASK"
+msgid "Delete %s and its files?"
+msgstr "%s과(와) 그 파일을 삭제할까요?"
+
+msgctxt "UI_MODS_INSTALL_FOLDER"
+msgid "Install from a folder"
+msgstr "폴더에서 설치"
+
+#. the kind of file in the system's file picker
+msgctxt "UI_MODS_ARCHIVE_FILTER"
+msgid "Mod archive (.zip, .rar, .7z)"
+msgstr "모드 압축 파일(.zip, .rar, .7z)"
+
+#. %s is the system's reason
+msgctxt "UI_LAUNCH_START_FAILED"
+msgid "The game did not start: %s"
+msgstr "게임을 시작하지 못했습니다: %s"
+
+msgctxt "UI_LAUNCH_NO_WINDOW"
+msgid "The launcher's window cannot open."
+msgstr "런처 창을 열 수 없습니다."

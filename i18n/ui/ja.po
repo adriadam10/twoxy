@@ -1,0 +1,613 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: twoxy\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "あそぶ"
+
+msgctxt "UI_LAUNCH_TITLE"
+msgid "Super Mario Galaxy 2"
+msgstr "Super Mario Galaxy 2"
+
+msgctxt "UI_LAUNCH_NO_GAME"
+msgid "The game is not set up yet."
+msgstr "ゲームがまだセットアップされていません。"
+
+msgctxt "UI_LAUNCH_SETTINGS"
+msgid "Settings"
+msgstr "設定"
+
+msgctxt "UI_LAUNCH_BACK"
+msgid "Back"
+msgstr "もどる"
+
+msgctxt "UI_LAUNCH_MODS"
+msgid "Mods"
+msgstr "Mod"
+
+msgctxt "UI_GB_BY"
+msgid "by %s"
+msgstr "制作: %s"
+
+msgctxt "UI_GB_CONFIRM"
+msgid "Download %s by %s from GameBanana and install it?"
+msgstr "GameBananaから%s（制作: %s）をダウンロードしてインストールしますか？"
+
+msgctxt "UI_GB_ERROR"
+msgid "GameBanana did not answer: %s"
+msgstr "GameBananaから応答がありませんでした: %s"
+
+msgctxt "UI_GB_INSTALL"
+msgid "Install %s"
+msgstr "%sをインストール"
+
+msgctxt "UI_GB_LICENSE"
+msgid "License: %s"
+msgstr "ライセンス: %s"
+
+msgctxt "UI_GB_LOADING"
+msgid "Loading..."
+msgstr "読み込み中..."
+
+msgctxt "UI_GB_MATURE"
+msgid "NSFW mods"
+msgstr "NSFW MOD"
+
+msgctxt "UI_GB_MATURE_OBFUSCATE"
+msgid "Obfuscate"
+msgstr "ぼかす"
+
+msgctxt "UI_GB_MATURE_SHOW"
+msgid "Show"
+msgstr "表示"
+
+msgctxt "UI_GB_NONE"
+msgid "No mods found"
+msgstr "Modが見つかりません"
+
+msgctxt "UI_GB_NOTE"
+msgid ""
+"Mods are made by their authors and downloaded from GameBanana when you install them. This project "
+"is not affiliated with GameBanana or the mods' authors, and does not host, review or endorse "
+"mods. Each mod has its own license."
+msgstr ""
+"Modは制作者が作成し、インストール時にGameBananaからダウンロードされます。このプロジェクトはGameBananaやModの制作者とは無関係で、Modのホスト、審査、推奨は行いません。各Modには独自のライセンスがあります。"
+
+msgctxt "UI_GB_OPEN"
+msgid "Open its GameBanana page"
+msgstr "GameBananaのページを開く"
+
+msgctxt "UI_GB_PAGE"
+msgid "Page %d of %d"
+msgstr "%d / %dページ"
+
+msgctxt "UI_GB_RATED"
+msgid "Content rating: %s"
+msgstr "コンテンツレーティング: %s"
+
+msgctxt "UI_GB_SEARCH"
+msgid "Search"
+msgstr "検索"
+
+msgctxt "UI_GB_SORT_DOWNLOADS"
+msgid "Most downloaded"
+msgstr "ダウンロード数順"
+
+msgctxt "UI_GB_SORT_LIKES"
+msgid "Most liked"
+msgstr "人気順"
+
+msgctxt "UI_GB_SORT_NEW"
+msgid "Newest"
+msgstr "新着順"
+
+msgctxt "UI_GB_UNSAFE"
+msgid "Not offered: GameBanana's virus scan has not marked this file clean"
+msgstr "提供なし: GameBananaのウイルススキャンでこのファイルは安全と判定されていません"
+
+msgctxt "UI_MOD_OK"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "UI_CANCEL"
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgctxt "UI_LAUNCH_GAME_ERROR"
+msgid "The game closed with an error (code %d): see UserData/Logs."
+msgstr "ゲームがエラーで終了しました（コード %d）。UserData/Logs を確認してください。"
+
+#. %s is a file's path
+msgctxt "UI_ERR_WRITE"
+msgid "Could not write %s"
+msgstr "%sに書き込めませんでした"
+
+#. a folder's path, then the system's reason
+msgctxt "UI_ERR_DELETE"
+msgid "Could not delete %s: %s"
+msgstr "%sを削除できませんでした: %s"
+
+#. %s is a script's path, such as tools/mod/import.py
+msgctxt "UI_ERR_TOOL"
+msgid "Python or %s is missing"
+msgstr "Pythonまたは%sが見つかりません"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SCREEN"
+msgid "Screen and graphics"
+msgstr "画面とグラフィックス"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SOUND"
+msgid "Sound"
+msgstr "サウンド"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_CONTROLS"
+msgid "Controls"
+msgstr "操作"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_LANGUAGE"
+msgid "Language"
+msgstr "言語"
+
+#. %s is the settings file's path
+msgctxt "UI_SET_SAVED_TO"
+msgid "Saved to %s; the game reads it when it starts."
+msgstr "%sに保存しました。ゲームは起動時に読み込みます。"
+
+#. a heading: the settings of the game's window
+msgctxt "UI_SET_WINDOW"
+msgid "Window"
+msgstr "ウィンドウ"
+
+#. a display mode: the game in a normal window
+msgctxt "UI_SET_MODE_WINDOW"
+msgid "Window"
+msgstr "ウィンドウ"
+
+#. a display mode: a window without frame that fills the screen
+msgctxt "UI_SET_MODE_BORDERLESS"
+msgid "Borderless"
+msgstr "ボーダーレス"
+
+#. a display mode
+msgctxt "UI_SET_MODE_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "フルスクリーン"
+
+msgctxt "UI_SET_DISPLAY_MODE"
+msgid "Display mode"
+msgstr "表示モード"
+
+msgctxt "UI_SET_WINDOW_SIZE"
+msgid "Window size"
+msgstr "ウィンドウサイズ"
+
+msgctxt "UI_SET_WINDOW_SIZE_DESC"
+msgid "The game's window when it opens in a window"
+msgstr "ウィンドウで起動したときのゲームのウィンドウサイズ"
+
+#. a heading: how the image is drawn
+msgctxt "UI_SET_PICTURE"
+msgid "Picture"
+msgstr "映像"
+
+msgctxt "UI_SET_ASPECT"
+msgid "Aspect ratio"
+msgstr "アスペクト比"
+
+msgctxt "UI_SET_ASPECT_DESC"
+msgid "The game's own widescreen setting, as on the console"
+msgstr "本体と同じ、ゲーム自体のワイド画面設定"
+
+msgctxt "UI_SET_RES_AUTO"
+msgid "Auto (the window's size)"
+msgstr "自動（ウィンドウサイズに合わせる）"
+
+msgctxt "UI_SET_RES_NATIVE"
+msgid "1x (native, 640 x 528)"
+msgstr "1x（ネイティブ、640 x 528）"
+
+msgctxt "UI_SET_RESOLUTION"
+msgid "Internal resolution"
+msgstr "内部解像度"
+
+msgctxt "UI_SET_RESOLUTION_DESC"
+msgid "How sharp the 3D is drawn: higher asks more of the graphics card"
+msgstr "3D映像の精細さ: 高くするほどグラフィックカードの負荷が増えます"
+
+msgctxt "UI_SET_VSYNC"
+msgid "Vertical sync"
+msgstr "垂直同期"
+
+msgctxt "UI_SET_VSYNC_DESC"
+msgid "Waits for the screen: no tearing, a little more latency"
+msgstr "画面の更新を待ちます: ティアリングがなくなりますが、遅延が少し増えます"
+
+msgctxt "UI_SET_OFF"
+msgid "Off"
+msgstr "OFF"
+
+msgctxt "UI_SET_INTERP"
+msgid "Frame interpolation"
+msgstr "フレーム補間"
+
+msgctxt "UI_SET_INTERP_DESC"
+msgid "Frames drawn between the game's 60 for high refresh screens"
+msgstr "ゲームの60フレームの間に補間フレームを描画します（高リフレッシュレートの画面向け）"
+
+msgctxt "UI_SET_SHOW_FPS"
+msgid "Show FPS"
+msgstr "FPSを表示"
+
+#. a heading
+msgctxt "UI_SET_VOLUME"
+msgid "Volume"
+msgstr "音量"
+
+#. the overall volume
+msgctxt "UI_SET_MASTER"
+msgid "Master"
+msgstr "マスター"
+
+#. a volume
+msgctxt "UI_SET_MUSIC"
+msgid "Music"
+msgstr "BGM"
+
+#. a volume
+msgctxt "UI_SET_SFX"
+msgid "Sound effects"
+msgstr "効果音"
+
+#. a volume
+msgctxt "UI_SET_VOICES"
+msgid "Voices"
+msgstr "ボイス"
+
+msgctxt "UI_SET_MUTE"
+msgid "Mute"
+msgstr "消音"
+
+#. a heading
+msgctxt "UI_SET_KEYBOARD"
+msgid "Keyboard and mouse"
+msgstr "キーボードとマウス"
+
+#. a heading; Nintendo's name for the Wii's controller in your language
+msgctxt "UI_SET_WIIMOTE"
+msgid "Wii Remote"
+msgstr "Wiiリモコン"
+
+#. the Wii Remote's rumble
+msgctxt "UI_SET_RUMBLE"
+msgid "Rumble"
+msgstr "振動"
+
+msgctxt "UI_SET_RUMBLE_DESC"
+msgid "The Remote's rumble, on the gamepad"
+msgstr "Wiiリモコンの振動を、ゲームパッドで再現します"
+
+msgctxt "UI_SET_PAD_RUMBLE"
+msgid "Gamepad rumble"
+msgstr "ゲームパッドの振動"
+
+#. the Wii Remote's pointer on the screen
+msgctxt "UI_SET_IR"
+msgid "Pointer sensitivity"
+msgstr "ポインターの感度"
+
+msgctxt "UI_SET_IR_DESC"
+msgid "The console's sensor bar sensitivity (1-5)"
+msgstr "本体のセンサーバーの感度（1～5）"
+
+#. the Wii's Sensor Bar, Nintendo's name in your language
+msgctxt "UI_SET_BAR"
+msgid "Sensor bar"
+msgstr "センサーバー"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_BELOW"
+msgid "Below the screen"
+msgstr "画面の下"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_ABOVE"
+msgid "Above the screen"
+msgstr "画面の上"
+
+msgctxt "UI_SET_SPEAKER"
+msgid "Remote speaker volume"
+msgstr "リモコンスピーカーの音量"
+
+#. a heading
+msgctxt "UI_SET_REAL"
+msgid "Real Wii Remotes"
+msgstr "本物のWiiリモコン"
+
+msgctxt "UI_SET_REAL_USE"
+msgid "Use real Wii Remotes"
+msgstr "本物のWiiリモコンを使う"
+
+msgctxt "UI_SET_REAL_USE_DESC"
+msgid "Remotes paired over Bluetooth go to the game instead of the emulated one"
+msgstr "Bluetoothで接続したリモコンを、エミュレートされたリモコンの代わりにゲームで使います"
+
+msgctxt "UI_SET_PAIR"
+msgid "Look for Remotes to pair"
+msgstr "ペアリングするリモコンを探す"
+
+msgctxt "UI_SET_PAIR_DESC"
+msgid "While none is connected, press 1+2 or SYNC on a Remote to pair it"
+msgstr "接続されていないときに、リモコンの1+2ボタンまたはSYNCボタンを押すとペアリングできます"
+
+msgctxt "UI_SET_LAUNCHER_LANG"
+msgid "Launcher language"
+msgstr "ランチャーの言語"
+
+msgctxt "UI_SET_LAUNCHER_LANG_DESC"
+msgid "The language of these menus"
+msgstr "これらのメニューの言語"
+
+#. the language the computer uses; %s is that language's name
+msgctxt "UI_SET_LANG_SYSTEM"
+msgid "System (%s)"
+msgstr "システム（%s）"
+
+msgctxt "UI_SET_GAME_LANG"
+msgid "Game language"
+msgstr "ゲームの言語"
+
+msgctxt "UI_SET_GAME_LANG_DESC"
+msgid "The language of the game's own texts: the disc has English, French and Spanish"
+msgstr "ゲーム内テキストの言語: ディスクには英語、フランス語、スペイン語が収録されています"
+
+#. the game in the launcher's language when the disc has it; %s is the language the game will use
+msgctxt "UI_SET_GAME_LANG_AUTO"
+msgid "As the launcher (%s)"
+msgstr "ランチャーに合わせる（%s）"
+
+msgctxt "UI_KEY_PLAY"
+msgid "Play with keyboard and mouse"
+msgstr "キーボードとマウスであそぶ"
+
+msgctxt "UI_KEY_PLAY_DESC"
+msgid ""
+"Player 1 on the keyboard, the mouse as the Remote's pointer; while on, a gamepad as player 1 is "
+"not read"
+msgstr "プレイヤー1をキーボードで操作し、マウスをリモコンのポインターにします。オンの間は、プレイヤー1のゲームパッドは読み込まれません"
+
+#. keys keep their English names (WASD, Space, Shift, C, Enter), as the keyboard shows them; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_SUMMARY"
+msgid ""
+"WASD to move, Space to jump, mouse to aim and left click for Star Bits, Shift to crouch, C for "
+"the camera, Enter to pause."
+msgstr "WASDで移動、Spaceでジャンプ、マウスで狙って左クリックでスターピース、Shiftでしゃがむ、Cでカメラ、Enterでポーズ。"
+
+msgctxt "UI_KEY_SPIN"
+msgid "Spinning (shaking the Remote) is not on a key yet."
+msgstr "スピン（リモコンを振る操作）はまだキーに割り当てられていません。"
+
+msgctxt "UI_KEY_RESET"
+msgid "Reset to the default keys"
+msgstr "初期設定のキーに戻す"
+
+#. %s is a control, such as "A (jump)"
+msgctxt "UI_KEY_PRESS"
+msgid "Press a key or a mouse button for %s"
+msgstr "%sに割り当てるキーまたはマウスボタンを押してください"
+
+#. leave the control without a key
+msgctxt "UI_KEY_CLEAR"
+msgid "Clear"
+msgstr "解除"
+
+#. the mouse's left button
+msgctxt "UI_KEY_MOUSE_LEFT"
+msgid "Mouse left"
+msgstr "マウス左"
+
+msgctxt "UI_KEY_MOUSE_MIDDLE"
+msgid "Mouse middle"
+msgstr "マウス中央"
+
+msgctxt "UI_KEY_MOUSE_RIGHT"
+msgid "Mouse right"
+msgstr "マウス右"
+
+#. the mouse's first side button
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse side 1"
+msgstr "マウスサイド1"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse side 2"
+msgstr "マウスサイド2"
+
+#. a key with no name, by its number
+msgctxt "UI_KEY_KEY"
+msgid "Key %d"
+msgstr "キー%d"
+
+#. the Wii Remote's A button
+msgctxt "UI_KEY_A"
+msgid "A (jump)"
+msgstr "A（ジャンプ）"
+
+#. the Wii Remote's B button; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_B"
+msgid "B (Star Bits)"
+msgstr "B（スターピース）"
+
+msgctxt "UI_KEY_PLUS"
+msgid "+ (pause)"
+msgstr "+（ポーズ）"
+
+#. the Nunchuk's Z button
+msgctxt "UI_KEY_Z"
+msgid "Z (crouch)"
+msgstr "Z（しゃがむ）"
+
+#. the Nunchuk's C button
+msgctxt "UI_KEY_C"
+msgid "C (camera)"
+msgstr "C（カメラ）"
+
+msgctxt "UI_KEY_DPAD_UP"
+msgid "D-pad up"
+msgstr "十字ボタン上"
+
+msgctxt "UI_KEY_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "十字ボタン下"
+
+msgctxt "UI_KEY_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "十字ボタン左"
+
+msgctxt "UI_KEY_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "十字ボタン右"
+
+#. the Nunchuk's stick
+msgctxt "UI_KEY_STICK_RIGHT"
+msgid "Stick right"
+msgstr "スティック右"
+
+msgctxt "UI_KEY_STICK_LEFT"
+msgid "Stick left"
+msgstr "スティック左"
+
+msgctxt "UI_KEY_STICK_UP"
+msgid "Stick up"
+msgstr "スティック上"
+
+msgctxt "UI_KEY_STICK_DOWN"
+msgid "Stick down"
+msgstr "スティック下"
+
+#. Riivolution is a program's name
+msgctxt "UI_MODS_RIIVOLUTION"
+msgid "Riivolution: files %d, options %d"
+msgstr "Riivolution: ファイル%d件、オプション%d件"
+
+msgctxt "UI_MODS_TEXTURES"
+msgid "Texture pack: textures %d"
+msgstr "テクスチャパック: テクスチャ%d件"
+
+#. Syati and Kamek are programs' names
+msgctxt "UI_MODS_CODE"
+msgid "Changes the game's code (Syati or Kamek): not compatible yet"
+msgstr "ゲームのコードを変更します（SyatiまたはKamek）: まだ非対応です"
+
+msgctxt "UI_MODS_OTHER_GAME"
+msgid "Made for another game or region, not Super Mario Galaxy 2 (USA)"
+msgstr "別のゲームまたは地域向けです（Super Mario Galaxy 2（北米版）ではありません）"
+
+msgctxt "UI_MODS_UNKNOWN"
+msgid "Nothing the game reads: no riivolution folder and no textures"
+msgstr "ゲームが読み込めるものがありません: riivolutionフォルダもテクスチャもありません"
+
+#. an option of a mod left off
+msgctxt "UI_MODS_DISABLED"
+msgid "Disabled"
+msgstr "無効"
+
+msgctxt "UI_MODS_NO_OPTIONS"
+msgid "This mod has no options: it is all or nothing."
+msgstr "このModにはオプションがありません。すべて有効か無効かのどちらかです。"
+
+#. %s is a file's path
+msgctxt "UI_MODS_INSTALLING"
+msgid "Installing %s"
+msgstr "%sをインストール中"
+
+msgctxt "UI_MODS_INSTALL_FILE"
+msgid "Install from a file"
+msgstr "ファイルからインストール"
+
+msgctxt "UI_MODS_OPEN_FOLDER"
+msgid "Open the Mods folder"
+msgstr "Modsフォルダを開く"
+
+#. look for installed mods again
+msgctxt "UI_MODS_RESCAN"
+msgid "Look again"
+msgstr "再検索"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_INSTALLED_OK"
+msgid "Installed %s: switch it on in the list."
+msgstr "%sをインストールしました。リストでオンにしてください。"
+
+msgctxt "UI_MODS_VARIANTS"
+msgid "This archive holds several mods. Which one?"
+msgstr "このアーカイブには複数のModが含まれています。どれにしますか？"
+
+msgctxt "UI_MODS_ERR_LAYOUT"
+msgid "No Riivolution folder (riivolution/*.xml) and no Dolphin textures inside"
+msgstr "Riivolutionフォルダ（riivolution/*.xml）もDolphinのテクスチャも見つかりません"
+
+msgctxt "UI_MODS_ERR_NAME"
+msgid "Already installed, or no usable name"
+msgstr "すでにインストール済みか、使用できる名前がありません"
+
+msgctxt "UI_MODS_ERR_UNPACK"
+msgid "This archive cannot be opened here (a .rar or .7z needs bsdtar)"
+msgstr "このアーカイブはここでは開けません（.rarや.7zにはbsdtarが必要です）"
+
+msgctxt "UI_MODS_ERR_BIG"
+msgid "Too large for a mod"
+msgstr "Modとしては大きすぎます"
+
+msgctxt "UI_MODS_ERR_FAILED"
+msgid "The install failed"
+msgstr "インストールに失敗しました"
+
+msgctxt "UI_MODS_ORDER"
+msgid "The first mod in the list wins where two change the same file."
+msgstr "同じファイルを2つのModが変更する場合は、リストの上にあるModが優先されます。"
+
+#. a tab: the mods already installed
+msgctxt "UI_MODS_TAB_INSTALLED"
+msgid "Installed"
+msgstr "インストール済み"
+
+msgctxt "UI_MODS_EMPTY"
+msgid "No mods yet: install one from GameBanana or from a file below."
+msgstr "Modはまだありません。GameBananaか、下のファイルからインストールしてください。"
+
+msgctxt "UI_MODS_OPTIONS"
+msgid "Options"
+msgstr "オプション"
+
+msgctxt "UI_MODS_DELETE"
+msgid "Delete"
+msgstr "削除"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_DELETE_ASK"
+msgid "Delete %s and its files?"
+msgstr "%sとそのファイルを削除しますか？"
+
+msgctxt "UI_MODS_INSTALL_FOLDER"
+msgid "Install from a folder"
+msgstr "フォルダからインストール"
+
+#. the kind of file in the system's file picker
+msgctxt "UI_MODS_ARCHIVE_FILTER"
+msgid "Mod archive (.zip, .rar, .7z)"
+msgstr "Modアーカイブ（.zip、.rar、.7z）"
+
+#. %s is the system's reason
+msgctxt "UI_LAUNCH_START_FAILED"
+msgid "The game did not start: %s"
+msgstr "ゲームを起動できませんでした: %s"
+
+msgctxt "UI_LAUNCH_NO_WINDOW"
+msgid "The launcher's window cannot open."
+msgstr "ランチャーのウィンドウを開けません。"

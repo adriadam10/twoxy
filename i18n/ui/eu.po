@@ -1,0 +1,622 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: twoxy\nLanguage: eu\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "Jolastu"
+
+msgctxt "UI_LAUNCH_TITLE"
+msgid "Super Mario Galaxy 2"
+msgstr "Super Mario Galaxy 2"
+
+msgctxt "UI_LAUNCH_NO_GAME"
+msgid "The game is not set up yet."
+msgstr "Jokoa oraindik ez dago konfiguratuta."
+
+msgctxt "UI_LAUNCH_SETTINGS"
+msgid "Settings"
+msgstr "Ezarpenak"
+
+msgctxt "UI_LAUNCH_BACK"
+msgid "Back"
+msgstr "Atzera"
+
+msgctxt "UI_LAUNCH_MODS"
+msgid "Mods"
+msgstr "Mod-ak"
+
+msgctxt "UI_GB_BY"
+msgid "by %s"
+msgstr "Egilea: %s"
+
+msgctxt "UI_GB_CONFIRM"
+msgid "Download %s by %s from GameBanana and install it?"
+msgstr "%s (egilea: %s) GameBananatik deskargatu eta instalatu nahi duzu?"
+
+msgctxt "UI_GB_ERROR"
+msgid "GameBanana did not answer: %s"
+msgstr "GameBananak ez du erantzun: %s"
+
+msgctxt "UI_GB_INSTALL"
+msgid "Install %s"
+msgstr "Instalatu %s"
+
+msgctxt "UI_GB_LICENSE"
+msgid "License: %s"
+msgstr "Lizentzia: %s"
+
+msgctxt "UI_GB_LOADING"
+msgid "Loading..."
+msgstr "Kargatzen..."
+
+msgctxt "UI_GB_MATURE"
+msgid "NSFW mods"
+msgstr "NSFW mod-ak"
+
+msgctxt "UI_GB_MATURE_OBFUSCATE"
+msgid "Obfuscate"
+msgstr "Lausotu"
+
+msgctxt "UI_GB_MATURE_SHOW"
+msgid "Show"
+msgstr "Erakutsi"
+
+msgctxt "UI_GB_NONE"
+msgid "No mods found"
+msgstr "Ez da mod-ik aurkitu"
+
+msgctxt "UI_GB_NOTE"
+msgid ""
+"Mods are made by their authors and downloaded from GameBanana when you install them. This project "
+"is not affiliated with GameBanana or the mods' authors, and does not host, review or endorse "
+"mods. Each mod has its own license."
+msgstr ""
+"Mod-ak egileek sortzen dituzte, eta instalatzean GameBananatik deskargatzen dira. Proiektu hau ez "
+"dago GameBananarekin edo mod-en egileekin lotuta, eta ez ditu mod-ak ostatatzen, berrikusten edo "
+"onartzen. Mod bakoitzak bere lizentzia du."
+
+msgctxt "UI_GB_OPEN"
+msgid "Open its GameBanana page"
+msgstr "Ireki bere GameBanana orria"
+
+msgctxt "UI_GB_PAGE"
+msgid "Page %d of %d"
+msgstr "%d. orria, %d orritik"
+
+msgctxt "UI_GB_RATED"
+msgid "Content rating: %s"
+msgstr "Edukiaren sailkapena: %s"
+
+msgctxt "UI_GB_SEARCH"
+msgid "Search"
+msgstr "Bilatu"
+
+msgctxt "UI_GB_SORT_DOWNLOADS"
+msgid "Most downloaded"
+msgstr "Deskargatuenak"
+
+msgctxt "UI_GB_SORT_LIKES"
+msgid "Most liked"
+msgstr "Gustukoenak"
+
+msgctxt "UI_GB_SORT_NEW"
+msgid "Newest"
+msgstr "Berrienak"
+
+msgctxt "UI_GB_UNSAFE"
+msgid "Not offered: GameBanana's virus scan has not marked this file clean"
+msgstr "Ez da eskaintzen: GameBananaren birus-azterketak ez du fitxategi hau garbitzat markatu"
+
+msgctxt "UI_MOD_OK"
+msgid "OK"
+msgstr "Ados"
+
+msgctxt "UI_CANCEL"
+msgid "Cancel"
+msgstr "Utzi"
+
+msgctxt "UI_LAUNCH_GAME_ERROR"
+msgid "The game closed with an error (code %d): see UserData/Logs."
+msgstr "Jokoa errore batekin itxi da (kodea: %d): ikusi UserData/Logs."
+
+#. %s is a file's path
+msgctxt "UI_ERR_WRITE"
+msgid "Could not write %s"
+msgstr "Ezin izan da %s idatzi"
+
+#. a folder's path, then the system's reason
+msgctxt "UI_ERR_DELETE"
+msgid "Could not delete %s: %s"
+msgstr "Ezin izan da %s ezabatu: %s"
+
+#. %s is a script's path, such as tools/mod/import.py
+msgctxt "UI_ERR_TOOL"
+msgid "Python or %s is missing"
+msgstr "Python edo %s falta da"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SCREEN"
+msgid "Screen and graphics"
+msgstr "Pantaila eta grafikoak"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SOUND"
+msgid "Sound"
+msgstr "Soinua"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_CONTROLS"
+msgid "Controls"
+msgstr "Aginteak"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_LANGUAGE"
+msgid "Language"
+msgstr "Hizkuntza"
+
+#. %s is the settings file's path
+msgctxt "UI_SET_SAVED_TO"
+msgid "Saved to %s; the game reads it when it starts."
+msgstr "%s fitxategian gorde da; jokoak abiatzean irakurtzen du."
+
+#. a heading: the settings of the game's window
+msgctxt "UI_SET_WINDOW"
+msgid "Window"
+msgstr "Leihoa"
+
+#. a display mode: the game in a normal window
+msgctxt "UI_SET_MODE_WINDOW"
+msgid "Window"
+msgstr "Leihoan"
+
+#. a display mode: a window without frame that fills the screen
+msgctxt "UI_SET_MODE_BORDERLESS"
+msgid "Borderless"
+msgstr "Ertzik gabe"
+
+#. a display mode
+msgctxt "UI_SET_MODE_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "Pantaila osoa"
+
+msgctxt "UI_SET_DISPLAY_MODE"
+msgid "Display mode"
+msgstr "Pantaila modua"
+
+msgctxt "UI_SET_WINDOW_SIZE"
+msgid "Window size"
+msgstr "Leihoaren tamaina"
+
+msgctxt "UI_SET_WINDOW_SIZE_DESC"
+msgid "The game's window when it opens in a window"
+msgstr "Jokoaren leihoa, leiho moduan irekitzen denean"
+
+#. a heading: how the image is drawn
+msgctxt "UI_SET_PICTURE"
+msgid "Picture"
+msgstr "Irudia"
+
+msgctxt "UI_SET_ASPECT"
+msgid "Aspect ratio"
+msgstr "Aspektu-erlazioa"
+
+msgctxt "UI_SET_ASPECT_DESC"
+msgid "The game's own widescreen setting, as on the console"
+msgstr "Jokoaren berezko pantaila zabaleko ezarpena, kontsolan bezala"
+
+msgctxt "UI_SET_RES_AUTO"
+msgid "Auto (the window's size)"
+msgstr "Automatikoa (leihoaren tamaina)"
+
+msgctxt "UI_SET_RES_NATIVE"
+msgid "1x (native, 640 x 528)"
+msgstr "1x (jatorrizkoa, 640 x 528)"
+
+msgctxt "UI_SET_RESOLUTION"
+msgid "Internal resolution"
+msgstr "Barne-bereizmena"
+
+msgctxt "UI_SET_RESOLUTION_DESC"
+msgid "How sharp the 3D is drawn: higher asks more of the graphics card"
+msgstr ""
+"3D-a zein zorrotz marrazten den: zenbat eta handiagoa, orduan eta gehiago eskatzen dio txartel "
+"grafikoari"
+
+msgctxt "UI_SET_VSYNC"
+msgid "Vertical sync"
+msgstr "Sinkronizazio bertikala"
+
+msgctxt "UI_SET_VSYNC_DESC"
+msgid "Waits for the screen: no tearing, a little more latency"
+msgstr "Pantailaren zain geratzen da: irudi-ebakirik gabe, latentzia pixka bat handiagoa"
+
+msgctxt "UI_SET_OFF"
+msgid "Off"
+msgstr "Desaktibatuta"
+
+msgctxt "UI_SET_INTERP"
+msgid "Frame interpolation"
+msgstr "Fotograma-interpolazioa"
+
+msgctxt "UI_SET_INTERP_DESC"
+msgid "Frames drawn between the game's 60 for high refresh screens"
+msgstr ""
+"Jokoaren 60 fotogramen artean marraztutako fotogramak, freskatze-maiztasun handiko pantailetarako"
+
+msgctxt "UI_SET_SHOW_FPS"
+msgid "Show FPS"
+msgstr "Erakutsi FPS"
+
+#. a heading
+msgctxt "UI_SET_VOLUME"
+msgid "Volume"
+msgstr "Bolumena"
+
+#. the overall volume
+msgctxt "UI_SET_MASTER"
+msgid "Master"
+msgstr "Orokorra"
+
+#. a volume
+msgctxt "UI_SET_MUSIC"
+msgid "Music"
+msgstr "Musika"
+
+#. a volume
+msgctxt "UI_SET_SFX"
+msgid "Sound effects"
+msgstr "Soinu-efektuak"
+
+#. a volume
+msgctxt "UI_SET_VOICES"
+msgid "Voices"
+msgstr "Ahotsak"
+
+msgctxt "UI_SET_MUTE"
+msgid "Mute"
+msgstr "Isilarazi"
+
+#. a heading
+msgctxt "UI_SET_KEYBOARD"
+msgid "Keyboard and mouse"
+msgstr "Teklatua eta sagua"
+
+#. a heading; Nintendo's name for the Wii's controller in your language
+msgctxt "UI_SET_WIIMOTE"
+msgid "Wii Remote"
+msgstr "Wii Remote"
+
+#. the Wii Remote's rumble
+msgctxt "UI_SET_RUMBLE"
+msgid "Rumble"
+msgstr "Dardara"
+
+msgctxt "UI_SET_RUMBLE_DESC"
+msgid "The Remote's rumble, on the gamepad"
+msgstr "Wii Remote-aren dardara, gamepad-ean"
+
+msgctxt "UI_SET_PAD_RUMBLE"
+msgid "Gamepad rumble"
+msgstr "Gamepad-aren dardara"
+
+#. the Wii Remote's pointer on the screen
+msgctxt "UI_SET_IR"
+msgid "Pointer sensitivity"
+msgstr "Erakusle-sentikortasuna"
+
+msgctxt "UI_SET_IR_DESC"
+msgid "The console's sensor bar sensitivity (1-5)"
+msgstr "Kontsolaren sentsore-barraren sentikortasuna (1-5)"
+
+#. the Wii's Sensor Bar, Nintendo's name in your language
+msgctxt "UI_SET_BAR"
+msgid "Sensor bar"
+msgstr "Sentsore-barra"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_BELOW"
+msgid "Below the screen"
+msgstr "Pantailaren azpian"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_ABOVE"
+msgid "Above the screen"
+msgstr "Pantailaren gainean"
+
+msgctxt "UI_SET_SPEAKER"
+msgid "Remote speaker volume"
+msgstr "Remote-aren bozgorailuaren bolumena"
+
+#. a heading
+msgctxt "UI_SET_REAL"
+msgid "Real Wii Remotes"
+msgstr "Benetako Wii Remote-ak"
+
+msgctxt "UI_SET_REAL_USE"
+msgid "Use real Wii Remotes"
+msgstr "Erabili benetako Wii Remote-ak"
+
+msgctxt "UI_SET_REAL_USE_DESC"
+msgid "Remotes paired over Bluetooth go to the game instead of the emulated one"
+msgstr "Bluetooth bidez parekatutako Remote-ak jokora doaz, emulatuaren ordez"
+
+msgctxt "UI_SET_PAIR"
+msgid "Look for Remotes to pair"
+msgstr "Bilatu parekatzeko Remote-ak"
+
+msgctxt "UI_SET_PAIR_DESC"
+msgid "While none is connected, press 1+2 or SYNC on a Remote to pair it"
+msgstr "Bat ere konektatuta ez dagoen bitartean, sakatu 1+2 edo SYNC Remote batean parekatzeko"
+
+msgctxt "UI_SET_LAUNCHER_LANG"
+msgid "Launcher language"
+msgstr "Abiarazlearen hizkuntza"
+
+msgctxt "UI_SET_LAUNCHER_LANG_DESC"
+msgid "The language of these menus"
+msgstr "Menu hauen hizkuntza"
+
+#. the language the computer uses; %s is that language's name
+msgctxt "UI_SET_LANG_SYSTEM"
+msgid "System (%s)"
+msgstr "Sistema (%s)"
+
+msgctxt "UI_SET_GAME_LANG"
+msgid "Game language"
+msgstr "Jokoaren hizkuntza"
+
+msgctxt "UI_SET_GAME_LANG_DESC"
+msgid "The language of the game's own texts: the disc has English, French and Spanish"
+msgstr "Jokoaren beraren testuen hizkuntza: diskoak ingelesa, frantsesa eta gaztelania ditu"
+
+#. the game in the launcher's language when the disc has it; %s is the language the game will use
+msgctxt "UI_SET_GAME_LANG_AUTO"
+msgid "As the launcher (%s)"
+msgstr "Abiarazlea bezala (%s)"
+
+msgctxt "UI_KEY_PLAY"
+msgid "Play with keyboard and mouse"
+msgstr "Jolastu teklatuarekin eta saguarekin"
+
+msgctxt "UI_KEY_PLAY_DESC"
+msgid ""
+"Player 1 on the keyboard, the mouse as the Remote's pointer; while on, a gamepad as player 1 is "
+"not read"
+msgstr ""
+"1. jokalaria teklatuarekin, eta sagua Remote-aren erakusle gisa; aktibatuta dagoen bitartean, ez "
+"da gamepad-ik 1. jokalari gisa irakurtzen"
+
+#. keys keep their English names (WASD, Space, Shift, C, Enter), as the keyboard shows them; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_SUMMARY"
+msgid ""
+"WASD to move, Space to jump, mouse to aim and left click for Star Bits, Shift to crouch, C for "
+"the camera, Enter to pause."
+msgstr ""
+"WASD mugitzeko, Space jauzi egiteko, sagua apuntatzeko eta ezkerreko klik izar-zatiak "
+"jaurtitzeko, Shift makurtzeko, C kamerarako, Enter pausatzeko."
+
+msgctxt "UI_KEY_SPIN"
+msgid "Spinning (shaking the Remote) is not on a key yet."
+msgstr "Biraketa (Remote-a astintzea) ez dago oraindik tekla batean."
+
+msgctxt "UI_KEY_RESET"
+msgid "Reset to the default keys"
+msgstr "Berrezarri tekla lehenetsiak"
+
+#. %s is a control, such as "A (jump)"
+msgctxt "UI_KEY_PRESS"
+msgid "Press a key or a mouse button for %s"
+msgstr "Sakatu tekla bat edo saguaren botoi bat hauetarako: %s"
+
+#. leave the control without a key
+msgctxt "UI_KEY_CLEAR"
+msgid "Clear"
+msgstr "Kendu"
+
+#. the mouse's left button
+msgctxt "UI_KEY_MOUSE_LEFT"
+msgid "Mouse left"
+msgstr "Saguaren ezkerra"
+
+msgctxt "UI_KEY_MOUSE_MIDDLE"
+msgid "Mouse middle"
+msgstr "Saguaren erdikoa"
+
+msgctxt "UI_KEY_MOUSE_RIGHT"
+msgid "Mouse right"
+msgstr "Saguaren eskuina"
+
+#. the mouse's first side button
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse side 1"
+msgstr "Saguaren alboko 1"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse side 2"
+msgstr "Saguaren alboko 2"
+
+#. a key with no name, by its number
+msgctxt "UI_KEY_KEY"
+msgid "Key %d"
+msgstr "%d. tekla"
+
+#. the Wii Remote's A button
+msgctxt "UI_KEY_A"
+msgid "A (jump)"
+msgstr "A (jauzi)"
+
+#. the Wii Remote's B button; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_B"
+msgid "B (Star Bits)"
+msgstr "B (izar-zatiak)"
+
+msgctxt "UI_KEY_PLUS"
+msgid "+ (pause)"
+msgstr "+ (pausa)"
+
+#. the Nunchuk's Z button
+msgctxt "UI_KEY_Z"
+msgid "Z (crouch)"
+msgstr "Z (makurtu)"
+
+#. the Nunchuk's C button
+msgctxt "UI_KEY_C"
+msgid "C (camera)"
+msgstr "C (kamera)"
+
+msgctxt "UI_KEY_DPAD_UP"
+msgid "D-pad up"
+msgstr "Gurutze-botoia gora"
+
+msgctxt "UI_KEY_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "Gurutze-botoia behera"
+
+msgctxt "UI_KEY_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "Gurutze-botoia ezkerrera"
+
+msgctxt "UI_KEY_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "Gurutze-botoia eskuinera"
+
+#. the Nunchuk's stick
+msgctxt "UI_KEY_STICK_RIGHT"
+msgid "Stick right"
+msgstr "Palanka eskuinera"
+
+msgctxt "UI_KEY_STICK_LEFT"
+msgid "Stick left"
+msgstr "Palanka ezkerrera"
+
+msgctxt "UI_KEY_STICK_UP"
+msgid "Stick up"
+msgstr "Palanka gora"
+
+msgctxt "UI_KEY_STICK_DOWN"
+msgid "Stick down"
+msgstr "Palanka behera"
+
+#. Riivolution is a program's name
+msgctxt "UI_MODS_RIIVOLUTION"
+msgid "Riivolution: files %d, options %d"
+msgstr "Riivolution: %d fitxategi, %d aukera"
+
+msgctxt "UI_MODS_TEXTURES"
+msgid "Texture pack: textures %d"
+msgstr "Testura-paketea: %d testura"
+
+#. Syati and Kamek are programs' names
+msgctxt "UI_MODS_CODE"
+msgid "Changes the game's code (Syati or Kamek): not compatible yet"
+msgstr "Jokoaren kodea aldatzen du (Syati edo Kamek): oraindik ez da bateragarria"
+
+msgctxt "UI_MODS_OTHER_GAME"
+msgid "Made for another game or region, not Super Mario Galaxy 2 (USA)"
+msgstr "Beste joko edo eskualde baterako egina, ez Super Mario Galaxy 2 (USA) jokorako"
+
+msgctxt "UI_MODS_UNKNOWN"
+msgid "Nothing the game reads: no riivolution folder and no textures"
+msgstr "Jokoak irakur dezakeen ezer ez: ez riivolution karpetarik ez testurarik"
+
+#. an option of a mod left off
+msgctxt "UI_MODS_DISABLED"
+msgid "Disabled"
+msgstr "Desaktibatuta"
+
+msgctxt "UI_MODS_NO_OPTIONS"
+msgid "This mod has no options: it is all or nothing."
+msgstr "Mod honek ez du aukerarik: dena edo ezer ez."
+
+#. %s is a file's path
+msgctxt "UI_MODS_INSTALLING"
+msgid "Installing %s"
+msgstr "%s instalatzen"
+
+msgctxt "UI_MODS_INSTALL_FILE"
+msgid "Install from a file"
+msgstr "Instalatu fitxategi batetik"
+
+msgctxt "UI_MODS_OPEN_FOLDER"
+msgid "Open the Mods folder"
+msgstr "Ireki mod-en karpeta"
+
+#. look for installed mods again
+msgctxt "UI_MODS_RESCAN"
+msgid "Look again"
+msgstr "Bilatu berriro"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_INSTALLED_OK"
+msgid "Installed %s: switch it on in the list."
+msgstr "%s instalatu da: aktibatu zerrendan."
+
+msgctxt "UI_MODS_VARIANTS"
+msgid "This archive holds several mods. Which one?"
+msgstr "Fitxategi honek hainbat mod ditu. Zein nahi duzu?"
+
+msgctxt "UI_MODS_ERR_LAYOUT"
+msgid "No Riivolution folder (riivolution/*.xml) and no Dolphin textures inside"
+msgstr "Ez dauka Riivolution karpetarik (riivolution/*.xml) ez Dolphin testurarik"
+
+msgctxt "UI_MODS_ERR_NAME"
+msgid "Already installed, or no usable name"
+msgstr "Instalatuta dago jada, edo ez du izen baliozkorik"
+
+msgctxt "UI_MODS_ERR_UNPACK"
+msgid "This archive cannot be opened here (a .rar or .7z needs bsdtar)"
+msgstr "Fitxategi hau ezin da hemen ireki (.rar edo .7z fitxategiek bsdtar behar dute)"
+
+msgctxt "UI_MODS_ERR_BIG"
+msgid "Too large for a mod"
+msgstr "Handiegia mod baterako"
+
+msgctxt "UI_MODS_ERR_FAILED"
+msgid "The install failed"
+msgstr "Instalazioak huts egin du"
+
+msgctxt "UI_MODS_ORDER"
+msgid "The first mod in the list wins where two change the same file."
+msgstr "Zerrendako lehen mod-ak irabazten du bik fitxategi bera aldatzen dutenean."
+
+#. a tab: the mods already installed
+msgctxt "UI_MODS_TAB_INSTALLED"
+msgid "Installed"
+msgstr "Instalatuta"
+
+msgctxt "UI_MODS_EMPTY"
+msgid "No mods yet: install one from GameBanana or from a file below."
+msgstr "Oraindik ez dago mod-ik: instalatu bat GameBananatik edo fitxategi batetik, behean."
+
+msgctxt "UI_MODS_OPTIONS"
+msgid "Options"
+msgstr "Aukerak"
+
+msgctxt "UI_MODS_DELETE"
+msgid "Delete"
+msgstr "Ezabatu"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_DELETE_ASK"
+msgid "Delete %s and its files?"
+msgstr "%s eta bere fitxategiak ezabatu nahi dituzu?"
+
+msgctxt "UI_MODS_INSTALL_FOLDER"
+msgid "Install from a folder"
+msgstr "Instalatu karpeta batetik"
+
+#. the kind of file in the system's file picker
+msgctxt "UI_MODS_ARCHIVE_FILTER"
+msgid "Mod archive (.zip, .rar, .7z)"
+msgstr "Mod-aren fitxategia (.zip, .rar, .7z)"
+
+#. %s is the system's reason
+msgctxt "UI_LAUNCH_START_FAILED"
+msgid "The game did not start: %s"
+msgstr "Jokoa ez da abiatu: %s"
+
+msgctxt "UI_LAUNCH_NO_WINDOW"
+msgid "The launcher's window cannot open."
+msgstr "Ezin da abiarazlearen leihoa ireki."

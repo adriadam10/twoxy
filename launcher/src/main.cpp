@@ -25,7 +25,7 @@
 #include "launcher_renderer.h"
 #include "menu_look.h"
 #include "shim/launcher_plat.h"
-#include "shim/launcher_text.h"
+#include "ui_text.h"
 #include "shim/rt_log.h"
 
 namespace {
@@ -77,7 +77,7 @@ void play() {
     L.note[0] = 0;
     L.running = proc_spawn(args, false);
     if (!L.running) {
-        snprintf(L.note, sizeof L.note, "The game did not start: %s", SDL_GetError());
+        snprintf(L.note, sizeof L.note, menu_text(UI_LAUNCH_START_FAILED), SDL_GetError());
         rt_log("launcher: %s", L.note);
         return;
     }
@@ -92,7 +92,7 @@ void watch_game() {
     SDL_DestroyProcess(L.running);
     L.running = nullptr;
     rt_log("launcher: game ended, code %d", code);
-    if (code != 0) snprintf(L.note, sizeof L.note, "The game closed with an error (code %d): see UserData/Logs.", code);
+    if (code != 0) snprintf(L.note, sizeof L.note, menu_text(UI_LAUNCH_GAME_ERROR), code);
     SDL_ShowWindow(L.win);
     SDL_RaiseWindow(L.win);
 }
@@ -189,7 +189,7 @@ int main(int, char **) {
     if (const char *e = getenv("TWOXY_LAUNCHER_PAGE"); e && !strcmp(e, "settings")) L.page = Launcher::PAGE_SETTINGS;
     if (const char *e = getenv("TWOXY_LAUNCHER_PAGE"); e && !strcmp(e, "mods")) L.page = Launcher::PAGE_MODS;
     if (!open_window()) {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "twoxy", "The launcher's window cannot open.", nullptr);
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "twoxy", menu_text(UI_LAUNCH_NO_WINDOW), nullptr);
         return 1;
     }
     ImGui::CreateContext();

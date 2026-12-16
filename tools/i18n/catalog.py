@@ -17,11 +17,15 @@ Usage:
                                             kept as "#| msgid") until a translator checks it
   python3 tools/i18n/catalog.py status      translated, fuzzy and empty entries per language
   python3 tools/i18n/catalog.py gen DIR     the C files the launcher compiles (ui_text_<lang>.c)
+  python3 tools/i18n/catalog.py seed DIR    empty entries filled from another project's .po files where the English
+                                            is the same (mkw-recomp's i18n/ui)
+  python3 tools/i18n/catalog.py fill LANG TSV   a translator's "UI_ID<TAB>text" lines into LANG's .po
 """
 
 import argparse
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -138,6 +142,50 @@ def update() -> None:
         write(path, header_for(lang), merged)
 
 
+def seed(other: Path) -> None:
+    """Empty entries filled from another project's catalogs (mkw-recomp's i18n/ui) where its English is the same,
+    the one it used most, marked fuzzy when the same English had two translations there (a translator picks)."""
+    for lang in LANGS:
+        src = other / f"{lang}.po"
+        if not src.exists():
+            continue
+        found: dict[str, Counter[str]] = {}
+        for e in parse(src)[1]:
+            if e.msgstr and not e.fuzzy:
+                found.setdefault(e.msgid, Counter())[e.msgstr] += 1
+        header, entries = parse(po_path(lang))
+        n = 0
+        for e in entries:
+            if not e.msgstr and e.msgid in found:
+                e.msgstr = found[e.msgid].most_common(1)[0][0]
+                e.fuzzy = len(found[e.msgid]) > 1
+                n += 1
+        write(po_path(lang), header or header_for(lang), entries)
+        print(f"{lang:8} {n:4} seeded")
+
+
+def fill(lang: str, tsv: Path) -> None:
+    """A translator's lines "UI_ID<TAB>text" (plain text, no C escapes) into <lang>.po: each sets that entry and
+    clears its fuzzy mark; an id the template lacks or a text without the English's printf conversions is refused."""
+    header, entries = parse(po_path(lang))
+    by_ctx = {e.ctx: e for e in entries}
+    bad = 0
+    for n, line in enumerate(tsv.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        ctx, _, text = line.partition("\t")
+        e = by_ctx.get(ctx.strip())
+        text = text.strip().replace("\\", "\\\\").replace('"', '\\"')
+        if not e or not text or not same_format(e.msgid, text):
+            print(f"{tsv}:{n}: {ctx}: {'no such id' if not e else 'empty' if not text else 'printf differs'}")
+            bad += 1
+            continue
+        e.msgstr, e.fuzzy, e.prev = text, False, None
+    write(po_path(lang), header or header_for(lang), entries)
+    if bad:
+        sys.exit(1)
+
+
 def status() -> None:
     _, pot = parse(POT)
     for lang in LANGS:
@@ -145,6 +193,15 @@ def status() -> None:
         done = sum(1 for t in pot if (e := entries.get(t.ctx)) and e.msgstr and not e.fuzzy)
         fuzzy = sum(1 for t in pot if (e := entries.get(t.ctx)) and e.msgstr and e.fuzzy)
         print(f"{lang:8} {done:4}/{len(pot)} translated, {fuzzy} fuzzy, {len(pot) - done - fuzzy} empty")
+
+
+FORMAT = re.compile(r"%[-+ #0]*\d*(?:\.\d+)?(?:hh|h|ll|l|z|j|t)?[diouxXeEfgGcspn%]")
+
+
+def same_format(english: str, text: str) -> bool:
+    """Whether a translation has the English's printf conversions in the same order: the launcher passes the
+    English's arguments to it, so another %d or a missing %s would read the wrong argument."""
+    return FORMAT.findall(english) == FORMAT.findall(text)
 
 
 def c_array(symbol: str, comment: str, texts: dict[str, str]) -> str:
@@ -168,6 +225,9 @@ def generate(out: Path) -> list[Path]:
     for lang in LANGS:
         entries = parse(po_path(lang))[1] if po_path(lang).exists() else []
         texts = {e.ctx: e.msgstr for e in entries if e.msgstr and not e.fuzzy and english.get(e.ctx) == e.msgid}
+        for ctx in [c for c, t in texts.items() if not same_format(english[c], t)]:
+            print(f"{lang}.po {ctx}: not the English's printf conversions, shown in English", file=sys.stderr)
+            del texts[ctx]
         if lang in RTL:
             texts = {k: arabic.shape(v) for k, v in texts.items()}
         if lang in SYLLABIC:
@@ -192,11 +252,19 @@ def main() -> None:
     sub.add_parser("update")
     sub.add_parser("status")
     sub.add_parser("gen").add_argument("dir", type=Path)
+    sub.add_parser("seed").add_argument("other", type=Path, help="another project's i18n/ui folder")
+    p = sub.add_parser("fill")
+    p.add_argument("lang")
+    p.add_argument("tsv", type=Path, help='lines "UI_ID<TAB>text"')
     args = ap.parse_args()
     if args.cmd == "update":
         update()
     elif args.cmd == "status":
         status()
+    elif args.cmd == "seed":
+        seed(args.other)
+    elif args.cmd == "fill":
+        fill(args.lang, args.tsv)
     else:
         for p in generate(args.dir):
             print(p)

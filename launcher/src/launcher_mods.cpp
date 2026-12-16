@@ -13,6 +13,7 @@
 #include "hle/riivolution_contract.h"
 #include "launcher_cfg.h"
 #include "shim/rt_log.h"
+#include "ui_text.h"
 
 namespace fs = std::filesystem;
 namespace RC = RiivolutionContract;
@@ -163,7 +164,7 @@ void write_choices(const Mod &m) {
         out << "  <option id=\"" << id << "\" default=\"" << c.selected << "\" />\n";
     }
     out << "</riivolution>\n";
-    if (!out) g_error = "Could not write " + utf8(dir / kConfigName);
+    if (!out) g_error = menu_format(UI_ERR_WRITE, utf8(dir / kConfigName).c_str());
 }
 
 }   // namespace
@@ -234,7 +235,7 @@ bool mods_delete(int index) {
     std::error_code ec;
     fs::remove_all(g_dir / m.dir, ec);
     if (ec) {
-        g_error = "Could not delete " + utf8(g_dir / m.dir) + ": " + ec.message();
+        g_error = menu_format(UI_ERR_DELETE, utf8(g_dir / m.dir).c_str(), ec.message().c_str());
         return false;
     }
     g_mods.erase(g_mods.begin() + index);

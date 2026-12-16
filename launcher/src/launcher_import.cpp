@@ -11,6 +11,7 @@
 #include "launcher_proc.h"
 #include "launcher_tool.h"
 #include "shim/rt_log.h"
+#include "ui_text.h"
 
 namespace {
 
@@ -81,7 +82,7 @@ void import_start(const std::string &path, bool is_archive, const std::string &v
     g_path = path, g_archive = is_archive;
     std::string python, script;
     if (!tool_find("mod/import.py", python, script)) {
-        g_state.finished = -1, g_state.code = "tools", g_state.detail = "Python or tools/mod/import.py is missing";
+        g_state.finished = -1, g_state.code = "tools", g_state.detail = menu_format(UI_ERR_TOOL, "tools/mod/import.py");
         return;
     }
     const std::string mods = RuntimeConfigFile::PathToUtf8(mods_dir());

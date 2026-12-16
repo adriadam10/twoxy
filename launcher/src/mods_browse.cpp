@@ -22,7 +22,7 @@
 #include "launcher_tool.h"
 #include "mods_browse.h"
 #include "shim/launcher_plat.h"
-#include "shim/launcher_text.h"
+#include "ui_text.h"
 #include "shim/rt_log.h"
 
 #define STB_IMAGE_IMPLEMENTATION
@@ -209,7 +209,7 @@ static void start(int job, const char *const *rest) {
     if (G.running) return;
     std::string python, script;
     if (!tool_find("mod/gamebanana.py", python, script)) {
-        snprintf(G.error, sizeof G.error, "Python or tools/mod/gamebanana.py is missing");
+        snprintf(G.error, sizeof G.error, menu_text(UI_ERR_TOOL), "tools/mod/gamebanana.py");
         G.finished = -1;
         return;
     }

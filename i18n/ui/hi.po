@@ -1,0 +1,619 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: twoxy\nLanguage: hi\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "खेलें"
+
+msgctxt "UI_LAUNCH_TITLE"
+msgid "Super Mario Galaxy 2"
+msgstr "Super Mario Galaxy 2"
+
+msgctxt "UI_LAUNCH_NO_GAME"
+msgid "The game is not set up yet."
+msgstr "गेम अभी सेट अप नहीं हुआ है।"
+
+msgctxt "UI_LAUNCH_SETTINGS"
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+msgctxt "UI_LAUNCH_BACK"
+msgid "Back"
+msgstr "वापस"
+
+msgctxt "UI_LAUNCH_MODS"
+msgid "Mods"
+msgstr "मॉड"
+
+msgctxt "UI_GB_BY"
+msgid "by %s"
+msgstr "%s द्वारा"
+
+msgctxt "UI_GB_CONFIRM"
+msgid "Download %s by %s from GameBanana and install it?"
+msgstr "%s (%s द्वारा) GameBanana से डाउनलोड करके इंस्टॉल करें?"
+
+msgctxt "UI_GB_ERROR"
+msgid "GameBanana did not answer: %s"
+msgstr "GameBanana ने जवाब नहीं दिया: %s"
+
+msgctxt "UI_GB_INSTALL"
+msgid "Install %s"
+msgstr "%s इंस्टॉल करें"
+
+msgctxt "UI_GB_LICENSE"
+msgid "License: %s"
+msgstr "लाइसेंस: %s"
+
+msgctxt "UI_GB_LOADING"
+msgid "Loading..."
+msgstr "लोड हो रहा है..."
+
+msgctxt "UI_GB_MATURE"
+msgid "NSFW mods"
+msgstr "NSFW मॉड"
+
+msgctxt "UI_GB_MATURE_OBFUSCATE"
+msgid "Obfuscate"
+msgstr "धुँधला करें"
+
+msgctxt "UI_GB_MATURE_SHOW"
+msgid "Show"
+msgstr "दिखाएँ"
+
+msgctxt "UI_GB_NONE"
+msgid "No mods found"
+msgstr "कोई मॉड नहीं मिला"
+
+msgctxt "UI_GB_NOTE"
+msgid ""
+"Mods are made by their authors and downloaded from GameBanana when you install them. This project "
+"is not affiliated with GameBanana or the mods' authors, and does not host, review or endorse "
+"mods. Each mod has its own license."
+msgstr ""
+"मॉड उनके लेखक बनाते हैं और इंस्टॉल करने पर GameBanana से डाउनलोड होते हैं। यह प्रोजेक्ट "
+"GameBanana या मॉड के लेखकों से जुड़ा नहीं है, और मॉड होस्ट, समीक्षा या समर्थन नहीं करता। हर मॉड "
+"का अपना लाइसेंस है।"
+
+msgctxt "UI_GB_OPEN"
+msgid "Open its GameBanana page"
+msgstr "इसका GameBanana पेज खोलें"
+
+msgctxt "UI_GB_PAGE"
+msgid "Page %d of %d"
+msgstr "पेज %d / %d"
+
+msgctxt "UI_GB_RATED"
+msgid "Content rating: %s"
+msgstr "कंटेंट रेटिंग: %s"
+
+msgctxt "UI_GB_SEARCH"
+msgid "Search"
+msgstr "खोजें"
+
+msgctxt "UI_GB_SORT_DOWNLOADS"
+msgid "Most downloaded"
+msgstr "सबसे ज़्यादा डाउनलोड"
+
+msgctxt "UI_GB_SORT_LIKES"
+msgid "Most liked"
+msgstr "सबसे ज़्यादा पसंद"
+
+msgctxt "UI_GB_SORT_NEW"
+msgid "Newest"
+msgstr "सबसे नए"
+
+msgctxt "UI_GB_UNSAFE"
+msgid "Not offered: GameBanana's virus scan has not marked this file clean"
+msgstr "उपलब्ध नहीं: GameBanana के वायरस स्कैन ने इस फ़ाइल को साफ़ नहीं माना"
+
+msgctxt "UI_MOD_OK"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "UI_CANCEL"
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgctxt "UI_LAUNCH_GAME_ERROR"
+msgid "The game closed with an error (code %d): see UserData/Logs."
+msgstr "गेम त्रुटि के साथ बंद हो गया (कोड %d): UserData/Logs देखें।"
+
+#. %s is a file's path
+msgctxt "UI_ERR_WRITE"
+msgid "Could not write %s"
+msgstr "%s में लिखा नहीं जा सका"
+
+#. a folder's path, then the system's reason
+msgctxt "UI_ERR_DELETE"
+msgid "Could not delete %s: %s"
+msgstr "%s हटाया नहीं जा सका: %s"
+
+#. %s is a script's path, such as tools/mod/import.py
+msgctxt "UI_ERR_TOOL"
+msgid "Python or %s is missing"
+msgstr "Python या %s नहीं मिला"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SCREEN"
+msgid "Screen and graphics"
+msgstr "स्क्रीन और ग्राफ़िक्स"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_SOUND"
+msgid "Sound"
+msgstr "साउंड"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_CONTROLS"
+msgid "Controls"
+msgstr "कंट्रोल"
+
+#. a tab of the Settings page
+msgctxt "UI_SET_TAB_LANGUAGE"
+msgid "Language"
+msgstr "भाषा"
+
+#. %s is the settings file's path
+msgctxt "UI_SET_SAVED_TO"
+msgid "Saved to %s; the game reads it when it starts."
+msgstr "%s में सहेजा गया; गेम इसे शुरू होते समय पढ़ता है।"
+
+#. a heading: the settings of the game's window
+msgctxt "UI_SET_WINDOW"
+msgid "Window"
+msgstr "विंडो"
+
+#. a display mode: the game in a normal window
+msgctxt "UI_SET_MODE_WINDOW"
+msgid "Window"
+msgstr "विंडो"
+
+#. a display mode: a window without frame that fills the screen
+msgctxt "UI_SET_MODE_BORDERLESS"
+msgid "Borderless"
+msgstr "बॉर्डरलेस"
+
+#. a display mode
+msgctxt "UI_SET_MODE_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "फ़ुलस्क्रीन"
+
+msgctxt "UI_SET_DISPLAY_MODE"
+msgid "Display mode"
+msgstr "डिस्प्ले मोड"
+
+msgctxt "UI_SET_WINDOW_SIZE"
+msgid "Window size"
+msgstr "विंडो का आकार"
+
+msgctxt "UI_SET_WINDOW_SIZE_DESC"
+msgid "The game's window when it opens in a window"
+msgstr "विंडो में खुलने पर गेम की विंडो का आकार"
+
+#. a heading: how the image is drawn
+msgctxt "UI_SET_PICTURE"
+msgid "Picture"
+msgstr "तस्वीर"
+
+msgctxt "UI_SET_ASPECT"
+msgid "Aspect ratio"
+msgstr "आस्पेक्ट रेशियो"
+
+msgctxt "UI_SET_ASPECT_DESC"
+msgid "The game's own widescreen setting, as on the console"
+msgstr "गेम की अपनी वाइडस्क्रीन सेटिंग, जैसी कंसोल पर होती है"
+
+msgctxt "UI_SET_RES_AUTO"
+msgid "Auto (the window's size)"
+msgstr "ऑटो (विंडो का आकार)"
+
+msgctxt "UI_SET_RES_NATIVE"
+msgid "1x (native, 640 x 528)"
+msgstr "1x (नेटिव, 640 x 528)"
+
+msgctxt "UI_SET_RESOLUTION"
+msgid "Internal resolution"
+msgstr "इंटरनल रिज़ॉल्यूशन"
+
+msgctxt "UI_SET_RESOLUTION_DESC"
+msgid "How sharp the 3D is drawn: higher asks more of the graphics card"
+msgstr "3D कितना साफ़ बनाया जाए: जितना ऊँचा, ग्राफ़िक्स कार्ड पर उतना ज़्यादा भार"
+
+msgctxt "UI_SET_VSYNC"
+msgid "Vertical sync"
+msgstr "वर्टिकल सिंक"
+
+msgctxt "UI_SET_VSYNC_DESC"
+msgid "Waits for the screen: no tearing, a little more latency"
+msgstr "स्क्रीन का इंतज़ार करता है: टियरिंग नहीं होती, लेकिन लेटेंसी थोड़ी बढ़ती है"
+
+msgctxt "UI_SET_OFF"
+msgid "Off"
+msgstr "बंद"
+
+msgctxt "UI_SET_INTERP"
+msgid "Frame interpolation"
+msgstr "फ़्रेम इंटरपोलेशन"
+
+msgctxt "UI_SET_INTERP_DESC"
+msgid "Frames drawn between the game's 60 for high refresh screens"
+msgstr "गेम के 60 फ़्रेम के बीच अतिरिक्त फ़्रेम, ऊँची रिफ़्रेश दर वाली स्क्रीन के लिए"
+
+msgctxt "UI_SET_SHOW_FPS"
+msgid "Show FPS"
+msgstr "FPS दिखाएँ"
+
+#. a heading
+msgctxt "UI_SET_VOLUME"
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+#. the overall volume
+msgctxt "UI_SET_MASTER"
+msgid "Master"
+msgstr "मास्टर"
+
+#. a volume
+msgctxt "UI_SET_MUSIC"
+msgid "Music"
+msgstr "संगीत"
+
+#. a volume
+msgctxt "UI_SET_SFX"
+msgid "Sound effects"
+msgstr "ध्वनि प्रभाव"
+
+#. a volume
+msgctxt "UI_SET_VOICES"
+msgid "Voices"
+msgstr "आवाज़ें"
+
+msgctxt "UI_SET_MUTE"
+msgid "Mute"
+msgstr "म्यूट"
+
+#. a heading
+msgctxt "UI_SET_KEYBOARD"
+msgid "Keyboard and mouse"
+msgstr "कीबोर्ड और माउस"
+
+#. a heading; Nintendo's name for the Wii's controller in your language
+msgctxt "UI_SET_WIIMOTE"
+msgid "Wii Remote"
+msgstr "Wii Remote"
+
+#. the Wii Remote's rumble
+msgctxt "UI_SET_RUMBLE"
+msgid "Rumble"
+msgstr "रंबल"
+
+msgctxt "UI_SET_RUMBLE_DESC"
+msgid "The Remote's rumble, on the gamepad"
+msgstr "Wii Remote का रंबल, गेमपैड पर"
+
+msgctxt "UI_SET_PAD_RUMBLE"
+msgid "Gamepad rumble"
+msgstr "गेमपैड रंबल"
+
+#. the Wii Remote's pointer on the screen
+msgctxt "UI_SET_IR"
+msgid "Pointer sensitivity"
+msgstr "पॉइंटर संवेदनशीलता"
+
+msgctxt "UI_SET_IR_DESC"
+msgid "The console's sensor bar sensitivity (1-5)"
+msgstr "कंसोल की सेंसर बार की संवेदनशीलता (1-5)"
+
+#. the Wii's Sensor Bar, Nintendo's name in your language
+msgctxt "UI_SET_BAR"
+msgid "Sensor bar"
+msgstr "सेंसर बार"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_BELOW"
+msgid "Below the screen"
+msgstr "स्क्रीन के नीचे"
+
+#. where the sensor bar is
+msgctxt "UI_SET_BAR_ABOVE"
+msgid "Above the screen"
+msgstr "स्क्रीन के ऊपर"
+
+msgctxt "UI_SET_SPEAKER"
+msgid "Remote speaker volume"
+msgstr "Remote स्पीकर की आवाज़"
+
+#. a heading
+msgctxt "UI_SET_REAL"
+msgid "Real Wii Remotes"
+msgstr "असली Wii Remote"
+
+msgctxt "UI_SET_REAL_USE"
+msgid "Use real Wii Remotes"
+msgstr "असली Wii Remote इस्तेमाल करें"
+
+msgctxt "UI_SET_REAL_USE_DESC"
+msgid "Remotes paired over Bluetooth go to the game instead of the emulated one"
+msgstr "ब्लूटूथ से जुड़े Remote इम्यूलेट किए गए Remote की जगह गेम को मिलते हैं"
+
+msgctxt "UI_SET_PAIR"
+msgid "Look for Remotes to pair"
+msgstr "पेयर करने के लिए Remote खोजें"
+
+msgctxt "UI_SET_PAIR_DESC"
+msgid "While none is connected, press 1+2 or SYNC on a Remote to pair it"
+msgstr "जब तक कोई कनेक्ट न हो, पेयर करने के लिए Remote पर 1+2 या SYNC दबाएँ"
+
+msgctxt "UI_SET_LAUNCHER_LANG"
+msgid "Launcher language"
+msgstr "लॉन्चर की भाषा"
+
+msgctxt "UI_SET_LAUNCHER_LANG_DESC"
+msgid "The language of these menus"
+msgstr "इन मेन्यू की भाषा"
+
+#. the language the computer uses; %s is that language's name
+msgctxt "UI_SET_LANG_SYSTEM"
+msgid "System (%s)"
+msgstr "सिस्टम (%s)"
+
+msgctxt "UI_SET_GAME_LANG"
+msgid "Game language"
+msgstr "गेम की भाषा"
+
+msgctxt "UI_SET_GAME_LANG_DESC"
+msgid "The language of the game's own texts: the disc has English, French and Spanish"
+msgstr "गेम के अपने टेक्स्ट की भाषा: डिस्क में अंग्रेज़ी, फ़्रेंच और स्पैनिश हैं"
+
+#. the game in the launcher's language when the disc has it; %s is the language the game will use
+msgctxt "UI_SET_GAME_LANG_AUTO"
+msgid "As the launcher (%s)"
+msgstr "लॉन्चर के अनुसार (%s)"
+
+msgctxt "UI_KEY_PLAY"
+msgid "Play with keyboard and mouse"
+msgstr "कीबोर्ड और माउस से खेलें"
+
+msgctxt "UI_KEY_PLAY_DESC"
+msgid ""
+"Player 1 on the keyboard, the mouse as the Remote's pointer; while on, a gamepad as player 1 is "
+"not read"
+msgstr ""
+"प्लेयर 1 कीबोर्ड पर, माउस Remote के पॉइंटर के रूप में; चालू रहने पर प्लेयर 1 के रूप में गेमपैड "
+"नहीं पढ़ा जाता"
+
+#. keys keep their English names (WASD, Space, Shift, C, Enter), as the keyboard shows them; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_SUMMARY"
+msgid ""
+"WASD to move, Space to jump, mouse to aim and left click for Star Bits, Shift to crouch, C for "
+"the camera, Enter to pause."
+msgstr ""
+"WASD से चलें, Space से कूदें, माउस से निशाना लगाकर बाएँ क्लिक से Star Bits लें, Shift से झुकें, C "
+"से कैमरा, Enter से रोकें।"
+
+msgctxt "UI_KEY_SPIN"
+msgid "Spinning (shaking the Remote) is not on a key yet."
+msgstr "स्पिन (Remote को हिलाना) अभी किसी कुंजी पर नहीं है।"
+
+msgctxt "UI_KEY_RESET"
+msgid "Reset to the default keys"
+msgstr "डिफ़ॉल्ट कुंजियाँ बहाल करें"
+
+#. %s is a control, such as "A (jump)"
+msgctxt "UI_KEY_PRESS"
+msgid "Press a key or a mouse button for %s"
+msgstr "%s के लिए कोई कुंजी या माउस बटन दबाएँ"
+
+#. leave the control without a key
+msgctxt "UI_KEY_CLEAR"
+msgid "Clear"
+msgstr "हटाएँ"
+
+#. the mouse's left button
+msgctxt "UI_KEY_MOUSE_LEFT"
+msgid "Mouse left"
+msgstr "माउस बायाँ"
+
+msgctxt "UI_KEY_MOUSE_MIDDLE"
+msgid "Mouse middle"
+msgstr "माउस बीच का"
+
+msgctxt "UI_KEY_MOUSE_RIGHT"
+msgid "Mouse right"
+msgstr "माउस दायाँ"
+
+#. the mouse's first side button
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse side 1"
+msgstr "माउस साइड 1"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse side 2"
+msgstr "माउस साइड 2"
+
+#. a key with no name, by its number
+msgctxt "UI_KEY_KEY"
+msgid "Key %d"
+msgstr "कुंजी %d"
+
+#. the Wii Remote's A button
+msgctxt "UI_KEY_A"
+msgid "A (jump)"
+msgstr "A (कूदना)"
+
+#. the Wii Remote's B button; Star Bits is the game's item, in its name in your language
+msgctxt "UI_KEY_B"
+msgid "B (Star Bits)"
+msgstr "B (Star Bits)"
+
+msgctxt "UI_KEY_PLUS"
+msgid "+ (pause)"
+msgstr "+ (रोकना)"
+
+#. the Nunchuk's Z button
+msgctxt "UI_KEY_Z"
+msgid "Z (crouch)"
+msgstr "Z (झुकना)"
+
+#. the Nunchuk's C button
+msgctxt "UI_KEY_C"
+msgid "C (camera)"
+msgstr "C (कैमरा)"
+
+msgctxt "UI_KEY_DPAD_UP"
+msgid "D-pad up"
+msgstr "D-पैड ऊपर"
+
+msgctxt "UI_KEY_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "D-पैड नीचे"
+
+msgctxt "UI_KEY_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "D-पैड बायाँ"
+
+msgctxt "UI_KEY_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "D-पैड दायाँ"
+
+#. the Nunchuk's stick
+msgctxt "UI_KEY_STICK_RIGHT"
+msgid "Stick right"
+msgstr "स्टिक दाएँ"
+
+msgctxt "UI_KEY_STICK_LEFT"
+msgid "Stick left"
+msgstr "स्टिक बाएँ"
+
+msgctxt "UI_KEY_STICK_UP"
+msgid "Stick up"
+msgstr "स्टिक ऊपर"
+
+msgctxt "UI_KEY_STICK_DOWN"
+msgid "Stick down"
+msgstr "स्टिक नीचे"
+
+#. Riivolution is a program's name
+msgctxt "UI_MODS_RIIVOLUTION"
+msgid "Riivolution: files %d, options %d"
+msgstr "Riivolution: फ़ाइलें %d, विकल्प %d"
+
+msgctxt "UI_MODS_TEXTURES"
+msgid "Texture pack: textures %d"
+msgstr "टेक्सचर पैक: टेक्सचर %d"
+
+#. Syati and Kamek are programs' names
+msgctxt "UI_MODS_CODE"
+msgid "Changes the game's code (Syati or Kamek): not compatible yet"
+msgstr "गेम का कोड बदलता है (Syati या Kamek): अभी संगत नहीं"
+
+msgctxt "UI_MODS_OTHER_GAME"
+msgid "Made for another game or region, not Super Mario Galaxy 2 (USA)"
+msgstr "किसी दूसरे गेम या क्षेत्र के लिए बना है, Super Mario Galaxy 2 (USA) के लिए नहीं"
+
+msgctxt "UI_MODS_UNKNOWN"
+msgid "Nothing the game reads: no riivolution folder and no textures"
+msgstr "गेम के पढ़ने लायक कुछ नहीं: न riivolution फ़ोल्डर है, न टेक्सचर"
+
+#. an option of a mod left off
+msgctxt "UI_MODS_DISABLED"
+msgid "Disabled"
+msgstr "बंद"
+
+msgctxt "UI_MODS_NO_OPTIONS"
+msgid "This mod has no options: it is all or nothing."
+msgstr "इस मॉड में कोई विकल्प नहीं है: या तो सब कुछ, या कुछ नहीं।"
+
+#. %s is a file's path
+msgctxt "UI_MODS_INSTALLING"
+msgid "Installing %s"
+msgstr "%s इंस्टॉल हो रहा है"
+
+msgctxt "UI_MODS_INSTALL_FILE"
+msgid "Install from a file"
+msgstr "फ़ाइल से इंस्टॉल करें"
+
+msgctxt "UI_MODS_OPEN_FOLDER"
+msgid "Open the Mods folder"
+msgstr "Mods फ़ोल्डर खोलें"
+
+#. look for installed mods again
+msgctxt "UI_MODS_RESCAN"
+msgid "Look again"
+msgstr "फिर से खोजें"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_INSTALLED_OK"
+msgid "Installed %s: switch it on in the list."
+msgstr "%s इंस्टॉल हो गया: सूची में इसे चालू करें।"
+
+msgctxt "UI_MODS_VARIANTS"
+msgid "This archive holds several mods. Which one?"
+msgstr "इस आर्काइव में कई मॉड हैं। कौन सा?"
+
+msgctxt "UI_MODS_ERR_LAYOUT"
+msgid "No Riivolution folder (riivolution/*.xml) and no Dolphin textures inside"
+msgstr "अंदर न Riivolution फ़ोल्डर (riivolution/*.xml) है, न Dolphin टेक्सचर"
+
+msgctxt "UI_MODS_ERR_NAME"
+msgid "Already installed, or no usable name"
+msgstr "पहले से इंस्टॉल है, या कोई उपयोग लायक नाम नहीं है"
+
+msgctxt "UI_MODS_ERR_UNPACK"
+msgid "This archive cannot be opened here (a .rar or .7z needs bsdtar)"
+msgstr "यह आर्काइव यहाँ नहीं खुल सकता (.rar या .7z के लिए bsdtar चाहिए)"
+
+msgctxt "UI_MODS_ERR_BIG"
+msgid "Too large for a mod"
+msgstr "मॉड के लिए बहुत बड़ा है"
+
+msgctxt "UI_MODS_ERR_FAILED"
+msgid "The install failed"
+msgstr "इंस्टॉल विफल रहा"
+
+msgctxt "UI_MODS_ORDER"
+msgid "The first mod in the list wins where two change the same file."
+msgstr "जब दो मॉड एक ही फ़ाइल बदलते हैं, तो सूची में ऊपर वाला मॉड लागू होता है।"
+
+#. a tab: the mods already installed
+msgctxt "UI_MODS_TAB_INSTALLED"
+msgid "Installed"
+msgstr "इंस्टॉल किए गए"
+
+msgctxt "UI_MODS_EMPTY"
+msgid "No mods yet: install one from GameBanana or from a file below."
+msgstr "अभी कोई मॉड नहीं: GameBanana से या नीचे दी गई फ़ाइल से इंस्टॉल करें।"
+
+msgctxt "UI_MODS_OPTIONS"
+msgid "Options"
+msgstr "विकल्प"
+
+msgctxt "UI_MODS_DELETE"
+msgid "Delete"
+msgstr "हटाएँ"
+
+#. %s is the mod's name
+msgctxt "UI_MODS_DELETE_ASK"
+msgid "Delete %s and its files?"
+msgstr "%s और उसकी फ़ाइलें हटाएँ?"
+
+msgctxt "UI_MODS_INSTALL_FOLDER"
+msgid "Install from a folder"
+msgstr "फ़ोल्डर से इंस्टॉल करें"
+
+#. the kind of file in the system's file picker
+msgctxt "UI_MODS_ARCHIVE_FILTER"
+msgid "Mod archive (.zip, .rar, .7z)"
+msgstr "मॉड आर्काइव (.zip, .rar, .7z)"
+
+#. %s is the system's reason
+msgctxt "UI_LAUNCH_START_FAILED"
+msgid "The game did not start: %s"
+msgstr "गेम शुरू नहीं हुआ: %s"
+
+msgctxt "UI_LAUNCH_NO_WINDOW"
+msgid "The launcher's window cannot open."
+msgstr "लॉन्चर की विंडो नहीं खुल सकती।"

@@ -11,3 +11,6 @@ bool plat_file_exists(const char *path);   // a file or a folder
 bool plat_exe_dir(char *out, size_t size);
 // The whole file in a malloc'd buffer the caller frees, its length in *size; nullptr when it cannot be read.
 uint8_t *plat_file_read(const char *path, uint64_t *size);
+// A system font with the glyphs of a CJK or Thai catalog language ("ja", "ko", "zh-Hans", "zh-Hant", "th") into out;
+// false when there is none (that language's text shows boxes).
+bool plat_font_path(const char *lang, char *out, size_t size);
