@@ -284,6 +284,15 @@ extern "C" void AIStartDMA_80124048()
 
 PPC_NATIVE_OVERRIDE_VOID(805DA470, AIStartDMA_80124048, (), ());
 
+// AIStopDMA clears the AI DMA control bit on hardware (JASDriver::stopDMA): the VI tick stops counting it down.
+extern "C" void AIStopDMA_805da490()
+{
+    std::lock_guard<std::mutex> lock(g_ai.mutex);
+    g_ai.enabled = false;
+}
+
+PPC_NATIVE_OVERRIDE_VOID(805DA490, AIStopDMA_805da490, (), ());
+
 extern "C" uint32_t AIGetDMABytesLeft_8012405c()
 {
     std::lock_guard<std::mutex> lock(g_ai.mutex);

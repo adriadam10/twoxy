@@ -295,6 +295,14 @@ PPC_NATIVE_OVERRIDE_VOID(805CE030, GX__InitTexObj_switch_80170938, (uint32_t oa,
 extern "C" void GX__InitTexObj_caseD_0_8017093c(uint32_t oa, uint32_t da, uint32_t w, uint32_t h, uint32_t f, uint32_t ws, uint32_t wt, uint32_t m) { GX__InitTexObj_801707f8(oa, da, w, h, f, ws, wt, m); }
 PPC_NATIVE_OVERRIDE_VOID(805CE034, GX__InitTexObj_caseD_0_8017093c, (uint32_t oa, uint32_t da, uint32_t w, uint32_t h, uint32_t f, uint32_t ws, uint32_t wt, uint32_t m), (oa, da, w, h, f, ws, wt, m));
 
+// Cylindrical wrap of a texture coordinate (the Mii head's texture: RFLLoadDrawSetting, RFLLoadVertexSetting).
+extern "C" void GX__SetTexCoordCylWrap_805ce900(uint32_t coord, uint32_t s, uint32_t t) {
+    GxWorker::Run([coord, s, t] {
+        GXSetTexCoordCylWrap(static_cast<GXTexCoordID>(coord), static_cast<GXBool>(s), static_cast<GXBool>(t));
+    });
+}
+PPC_NATIVE_OVERRIDE_VOID(805CE900, GX__SetTexCoordCylWrap_805ce900, (uint32_t coord, uint32_t s, uint32_t t), (coord, s, t));
+
 extern "C" void GX__InitTexObj_caseD_1_80170950(uint32_t oa, uint32_t da, uint32_t w, uint32_t h, uint32_t f, uint32_t ws, uint32_t wt, uint32_t m) { GX__InitTexObj_801707f8(oa, da, w, h, f, ws, wt, m); }
 PPC_NATIVE_OVERRIDE_VOID(805CE048, GX__InitTexObj_caseD_1_80170950, (uint32_t oa, uint32_t da, uint32_t w, uint32_t h, uint32_t f, uint32_t ws, uint32_t wt, uint32_t m), (oa, da, w, h, f, ws, wt, m));
 

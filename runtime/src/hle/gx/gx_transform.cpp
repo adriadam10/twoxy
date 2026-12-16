@@ -99,6 +99,16 @@ extern "C" void GX__SetScissor_80173430(uint32_t l, uint32_t t, uint32_t w, uint
 }
 PPC_NATIVE_OVERRIDE_VOID(805D08A0, GX__SetScissor_80173430, (uint32_t l, uint32_t t, uint32_t w, uint32_t h), (l, t, w, h));
 
+// The scissor GXSetScissor above last set (RFLiMakeIcon and RFLiMakeTexture save and restore it around the Mii
+// icon render).
+extern "C" void GX__GetScissor_805d0910(uint32_t left, uint32_t top, uint32_t width, uint32_t height) {
+    Memory::Write32(left, static_cast<uint32_t>(g_scissorLeft));
+    Memory::Write32(top, static_cast<uint32_t>(g_scissorTop));
+    Memory::Write32(width, static_cast<uint32_t>(g_scissorWidth));
+    Memory::Write32(height, static_cast<uint32_t>(g_scissorHeight));
+}
+PPC_NATIVE_OVERRIDE_VOID(805D0910, GX__GetScissor_805d0910, (uint32_t l, uint32_t t, uint32_t w, uint32_t h), (l, t, w, h));
+
 // ============================================================================
 // Projection
 // ============================================================================
