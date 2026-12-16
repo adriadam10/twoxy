@@ -200,6 +200,7 @@ struct ProcessTranscriptState {
     std::ofstream file;
     std::mutex fileMutex;
     std::atomic_bool initialized{false};
+    uint64_t bytes = 0;   // written by the pipes, under fileMutex; stops at kTranscriptCap
     int savedStdoutFd = -1;
     int savedStderrFd = -1;
     int stdoutPipeReadFd = -1;
@@ -269,13 +270,26 @@ ProcessTranscriptState& GetProcessTranscriptState() {
     return state;
 }
 
+// A player's console.log stops at 64 MiB (as mkw-recomp's mkw.log, runtime/core/boot/main.c): a trace setting or a
+// message repeated every frame would otherwise fill the disk, and a report cannot attach a file that large anyway.
+// The terminal mirror keeps receiving everything.
+constexpr uint64_t kTranscriptCap = 64ull << 20;
+
 void WriteProcessTranscriptChunk(ProcessTranscriptState& state, const char* data, size_t size) {
     if (!state.enabled || !state.file || size == 0) {
         return;
     }
 
     std::lock_guard<std::mutex> lock(state.fileMutex);
-    state.file.write(data, static_cast<std::streamsize>(size));
+    if (state.bytes > kTranscriptCap) {
+        return;
+    }
+    state.bytes += size;
+    if (state.bytes <= kTranscriptCap) {
+        state.file.write(data, static_cast<std::streamsize>(size));
+    } else {   // the first write past the cap says so, once
+        state.file << "\n[runtime] log: the file reached 64 MiB, the rest of this run goes to the terminal only\n";
+    }
     state.file.flush();
 }
 

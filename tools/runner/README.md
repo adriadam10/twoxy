@@ -14,8 +14,9 @@ shots in `NAME/` and, with `--wav`, the sound in `NAME.wav`.
 | `report.py` | `NAME.json`: binary and commit, `TWOXY_*` variables, outcome, milestones reached and missing, last frame, shots, the sound's summary | (from `launch.py`) |
 | `wavinfo.py` | A run's WAV (`launch.py --wav`, `TWOXY_AUDIO_WAV`) second by second: level of each channel, peak, clipped samples, biggest step, left/right likeness, or `--silences` each silent span at 0.1 s; adapted from [mpolizel/SMG2WiiRecomp](https://github.com/mpolizel/SMG2WiiRecomp)'s `tools/wavinfo.py` (MIT) | `python3 tools/runner/wavinfo.py build/run/NAME.wav [--every 5] [--silences]` |
 | `logread.py` | The log as data: boot milestones (OS, DVD, GX, first frame, HOME menu RSO, Mii library, emulated Wii Remote connected), last `GXCopyDisp`, fatal lines, the end in one word | (from `report.py`) |
+| `logrow.py` | A player's `console.log` as one row: build, OS, CPU, threads, RAM, graphics API, GPU, driver, the last boot milestone, the frame times (the `frametime: exit` summary, or the `frametime: 60 s` windows added up when the game did not close normally) and the first fatal line; for performance issues and a census of many logs; from mkw-recomp's `tools/github/logrow.py` (MIT, same author) | `python3 tools/runner/logrow.py [--json] LOG...` |
 | `paths.py` | Where each run's files live | |
-| `test_logread.py` | Tests of `logread.py` | `python3 -m unittest discover -s tools/runner` |
+| `test_logread.py`, `test_logrow.py` | Tests of `logread.py` and `logrow.py` | `python3 -m unittest discover -s tools/runner` |
 
 The outcome is one of: `exit`, `fatal`, `crashed`, `killed_timeout` (the normal end of a timed boot), `killed_oom`,
 `stopped`, `running`.
