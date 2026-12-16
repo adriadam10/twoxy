@@ -11,6 +11,7 @@
 #include "backends/imgui_impl_sdlrenderer3.h"
 #include "imgui.h"
 #include "launcher_backdrop.h"
+#include "launcher_brand.h"
 #include "launcher_logo.h"
 #include "launcher_look.h"
 #include "launcher_renderer.h"
@@ -123,6 +124,7 @@ int main(int, char **) {
     ImGui_ImplSDL3_InitForSDLRenderer(L.win, L.ren);
     ImGui_ImplSDLRenderer3_Init(L.ren);
     backdrop_load(L.ren, L.exe_dir);
+    launcher_logo_renderer(L.ren);
     rt_log("launcher: start screen");
     bool quit = false;
     for (long frame = 1; !quit; frame++) {
@@ -158,6 +160,7 @@ int main(int, char **) {
     ImGui_ImplSDLRenderer3_Shutdown();
     ImGui_ImplSDL3_Shutdown();
     ImGui::DestroyContext();
+    launcher_brand_free();
     backdrop_free();
     SDL_DestroyRenderer(L.ren);
     SDL_DestroyWindow(L.win);

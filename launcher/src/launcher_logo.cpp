@@ -3,30 +3,16 @@
 
 #include "launcher_logo.h"
 
-// The same shapes as the .svg: a chequered flag on a pole, on a blue rounded square; each check a quad strip whose edges
-// follow the wave.
+#include "launcher_brand.h"
+
+static SDL_Renderer *g_ren;
+
+void launcher_logo_renderer(SDL_Renderer *ren) { g_ren = ren; }
+
+// docs/images/logo.svg rasterised at the size it is drawn (launcher_brand), so it stays sharp at any scale.
 void launcher_logo(ImDrawList *dl, ImVec2 p, float size) {
-    auto at = [&](float x, float y) { return ImVec2(p.x + x * size, p.y + y * size); };
-    auto wave = [](float x) { return 0.045f * sinf(x * 2 * 3.14159265f * 1.1f); };
-    ImU32 top = IM_COL32(36, 84, 196, 255), bottom = IM_COL32(18, 38, 110, 255);
-    // the rounded square with its gradient: the gradient filled square, its corners cut by the background's colour
-    // would show on a picture; so a rounded fill, then the gradient clipped inside its straight middle band
-    float r = 0.18f;
-    dl->AddRectFilled(at(0, 0), at(1, 1), top, r * size);
-    dl->AddRectFilled(at(0, 0.5f), at(1, 1), bottom, r * size, ImDrawFlags_RoundCornersBottom);
-    dl->AddRectFilledMultiColor(at(0, r), at(1, 1 - r), top, top, bottom, bottom);
-    dl->AddRectFilled(at(0.24f, 0.16f), at(0.30f, 0.86f), IM_COL32(235, 235, 240, 255));
-    const int kSteps = 6;
-    for (int row = 0; row < 3; row++)
-        for (int col = 0; col < 4; col++) {
-            ImU32 c = (row + col) % 2 == 0 ? IM_COL32(250, 250, 250, 255) : IM_COL32(20, 20, 24, 255);
-            for (int i = 0; i < kSteps; i++) {
-                float f0 = (col + (float)i / kSteps) / 4, f1 = (col + (float)(i + 1) / kSteps) / 4;
-                float x0 = 0.30f + 0.52f * f0, x1 = 0.30f + 0.52f * f1, y0 = 0.20f + row * 0.14f, y1 = y0 + 0.14f;
-                dl->AddQuadFilled(at(x0, y0 + wave(x0)), at(x1 + 0.002f, y0 + wave(x1)), at(x1 + 0.002f, y1 + wave(x1)),
-                                  at(x0, y1 + wave(x0)), c);
-            }
-        }
+    ImTextureID tex = launcher_brand_icon(g_ren, BRAND_LOGO, (int)ceilf(size));
+    if (tex) dl->AddImage(tex, p, ImVec2(p.x + size, p.y + size));
 }
 
 float launcher_ease_out(float p) {

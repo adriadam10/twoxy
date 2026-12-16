@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/logo.svg" width="128" alt="twoxy logo"></p>
+
 <h1 align="center">twoxy</h1>
 
 <p align="center">

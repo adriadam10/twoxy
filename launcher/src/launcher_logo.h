@@ -1,9 +1,13 @@
 // The start screen's logo and its motion (ui/launcher/launcher_logo.cpp): the port's logo drawn with ImGui, the main
 // page's intro and the fade of a page coming in. All of it only looks: input works from the first frame. ImGui's thread.
 #pragma once
+#include <SDL3/SDL.h>
+
 #include "imgui.h"
 
-// The port's logo (tools/build/icon.py, docs/images/logo.svg) at size px with its top left at p.
+// The renderer the logo's texture is made for, before the first launcher_logo.
+void launcher_logo_renderer(SDL_Renderer *ren);
+// The port's logo (docs/images/logo.svg) at size px with its top left at p.
 void launcher_logo(ImDrawList *dl, ImVec2 p, float size);
 
 // The ease-out cube of progress p in 0..1: quick start, soft landing.

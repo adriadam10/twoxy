@@ -33,6 +33,14 @@ add_library(launcher_imgui STATIC
 target_include_directories(launcher_imgui PUBLIC ${imgui_SOURCE_DIR})
 target_link_libraries(launcher_imgui PUBLIC SDL3::SDL3)
 
+# Bubblegum Sans, the launcher's letters, fetched at a pinned commit of google/fonts and checked (no binaries in the
+# repository; its license is third_party/fonts/LICENSE-BubblegumSans.txt). menu_look.cpp embeds it (#embed).
+set(LAUNCHER_FONT "${CMAKE_BINARY_DIR}/fonts/BubblegumSans-Regular.ttf")
+file(DOWNLOAD
+    https://raw.githubusercontent.com/google/fonts/75e7dd8232e0f51768d8613d049d75812698d64e/ofl/bubblegumsans/BubblegumSans-Regular.ttf
+    "${LAUNCHER_FONT}"
+    EXPECTED_HASH SHA256=db8d1c71c398266ecabe9ae4923c4feb1323441a4f056a9339e41d8f847bd0c0)
+
 # The sources built so far; the others in src/ are mkw-recomp's copy, added as they are adapted (launcher/README.md).
 add_executable(twoxy-launcher
     src/main.cpp
@@ -49,6 +57,7 @@ add_executable(twoxy-launcher
 target_include_directories(twoxy-launcher PRIVATE src)
 target_include_directories(twoxy-launcher SYSTEM PRIVATE third_party)   # their warnings are not ours to fix
 target_link_libraries(twoxy-launcher PRIVATE launcher_imgui SDL3::SDL3)
+target_compile_definitions(twoxy-launcher PRIVATE LAUNCHER_FONT_TTF="${LAUNCHER_FONT}")
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     target_compile_options(twoxy-launcher PRIVATE -Wall -Wextra)
 endif()

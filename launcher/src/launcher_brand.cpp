@@ -38,13 +38,23 @@ static const char *const kSvg[BRAND_COUNT] = {
     "1.3332-.946 2.4189-2.1568 2.4189Z\"/></svg>",
 };
 
+// twoxy's logo, docs/images/logo.svg (our own drawing), embedded as text: the one source of the drawing.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wc23-extensions"   // #embed in C++
+static const char kLogo[] = {
+#embed "../../docs/images/logo.svg"
+    , 0};
+#pragma clang diagnostic pop
+
+static const char *svg_of(Brand b) { return b == BRAND_LOGO ? kLogo : kSvg[b]; }
+
 static struct {
     SDL_Texture *tex;
     int px;
 } g_icon[BRAND_COUNT];
 
 static SDL_Texture *make(SDL_Renderer *ren, Brand b, int px) {
-    char *text = strdup(kSvg[b]);   // nsvgParse writes into its input
+    char *text = strdup(svg_of(b));   // nsvgParse writes into its input
     NSVGimage *img = text ? nsvgParse(text, "px", 96) : nullptr;
     free(text);
     NSVGrasterizer *rast = img ? nsvgCreateRasterizer() : nullptr;

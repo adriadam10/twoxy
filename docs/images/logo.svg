@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- twoxy's logo: a star crossed by its orbit, on a night-blue rounded square. Our own drawing (no art of the game). -->
+<rect width="256" height="256" rx="56" fill="#16205c"/>
+<circle cx="48" cy="52" r="6" fill="#9fdcff"/><circle cx="212" cy="214" r="5" fill="#9fdcff"/><circle cx="214" cy="50" r="4" fill="#9fdcff"/>
+<g transform="translate(128 150) rotate(-12)"><path d="M -108 0 A 108 26 0 0 1 108 0" fill="none" stroke="#9fdcff" stroke-width="12" stroke-linecap="round"/></g>
+<path d="M 128.0 56.0 L 150.0 97.7 L 196.5 105.8 L 163.6 139.6 L 170.3 186.2 L 128.0 165.4 L 85.7 186.2 L 92.4 139.6 L 59.5 105.8 L 106.0 97.7 Z" fill="#16205c" stroke="#16205c" stroke-width="26" stroke-linejoin="round"/>
+<path d="M 128.0 56.0 L 150.0 97.7 L 196.5 105.8 L 163.6 139.6 L 170.3 186.2 L 128.0 165.4 L 85.7 186.2 L 92.4 139.6 L 59.5 105.8 L 106.0 97.7 Z" fill="#ffcc33" stroke="#ffcc33" stroke-width="14" stroke-linejoin="round"/>
+<g transform="translate(128 150) rotate(-12)"><path d="M 108 0 A 108 26 0 0 1 -108 0" fill="none" stroke="#16205c" stroke-width="24"/><path d="M 108 0 A 108 26 0 0 1 -108 0" fill="none" stroke="#9fdcff" stroke-width="12" stroke-linecap="round"/></g>
+</svg>
