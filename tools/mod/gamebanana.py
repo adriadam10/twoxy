@@ -117,7 +117,7 @@ def get_json(cache: Path, path: str, query: dict | None = None) -> dict:
     try:
         if time.time() - key.stat().st_mtime < TTL:
             return json.loads(key.read_text(encoding="utf-8"))
-    except OSError, ValueError:
+    except (OSError, ValueError):
         pass  # A missing or damaged entry is a cache miss.
     throttle(cache)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
