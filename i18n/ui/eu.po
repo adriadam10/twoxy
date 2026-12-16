@@ -27,6 +27,31 @@ msgctxt "UI_LAUNCH_MODS"
 msgid "Mods"
 msgstr "Mod-ak"
 
+msgctxt "UI_LAUNCH_QUIT"
+msgid "Quit"
+msgstr "Irten"
+
+#. %s: the controller's name
+msgctxt "UI_LAUNCH_PAD"
+msgid "Controller: %s"
+msgstr "Mandua: %s"
+
+msgctxt "UI_LAUNCH_PAD_NONE"
+msgid "No controller connected"
+msgstr "Ez dago mandurik konektatuta"
+
+msgctxt "UI_LAUNCH_CONFIGURE"
+msgid "Configure"
+msgstr "Konfiguratu"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "Jokoaren zure kopia propioa · Ez dago jokoaren daturik"
+
+msgctxt "UI_LAUNCH_KEYS"
+msgid "Enter or A: select · Esc: back"
+msgstr "Enter edo A: aukeratu · Esc: atzera"
+
 msgctxt "UI_GB_BY"
 msgid "by %s"
 msgstr "Egilea: %s"

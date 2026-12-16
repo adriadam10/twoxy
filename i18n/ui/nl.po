@@ -27,6 +27,31 @@ msgctxt "UI_LAUNCH_MODS"
 msgid "Mods"
 msgstr "Mods"
 
+msgctxt "UI_LAUNCH_QUIT"
+msgid "Quit"
+msgstr "Stoppen"
+
+#. %s: the controller's name
+msgctxt "UI_LAUNCH_PAD"
+msgid "Controller: %s"
+msgstr "Controller: %s"
+
+msgctxt "UI_LAUNCH_PAD_NONE"
+msgid "No controller connected"
+msgstr "Geen controller aangesloten"
+
+msgctxt "UI_LAUNCH_CONFIGURE"
+msgid "Configure"
+msgstr "Installeren"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "Je eigen kopie van het spel · Geen speldata inbegrepen"
+
+msgctxt "UI_LAUNCH_KEYS"
+msgid "Enter or A: select · Esc: back"
+msgstr "Enter of A: kiezen · Esc: terug"
+
 msgctxt "UI_GB_BY"
 msgid "by %s"
 msgstr "door %s"

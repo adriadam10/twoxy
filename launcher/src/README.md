@@ -1,6 +1,6 @@
 # launcher/src
 
-The launcher's sources. Built so far (`../CMakeLists.txt`): `main.cpp` (entry point, window, main page, Play),
+The launcher's sources. Built so far (`../CMakeLists.txt`): `main.cpp` (entry point, window, pages, Play), `launcher_home` (the main page: Play, connected controllers, menu rows, status line, GitHub link, intro; from mkw-recomp's page_main),
 `menu_look` (fonts and sizes), `ui_text` and `ui_text_cat.h` (the texts by id in the launcher's language; the
 catalogs are generated from `i18n/ui/`), `ui_bidi` (Arabic lines in visual order, through `../patches/imgui-bidi.patch`), `launcher_renderer` (SDL's renderer, Vulkan first on Linux), `launcher_look`
 (palette and ImGui style), `launcher_backdrop` (background: the logo's star and orbit in a night sky), `launcher_logo` (the logo, `docs/images/logo.svg`, and the page's motion),

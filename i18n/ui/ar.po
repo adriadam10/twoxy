@@ -27,6 +27,31 @@ msgctxt "UI_LAUNCH_MODS"
 msgid "Mods"
 msgstr "التعديلات"
 
+msgctxt "UI_LAUNCH_QUIT"
+msgid "Quit"
+msgstr "خروج"
+
+#. %s: the controller's name
+msgctxt "UI_LAUNCH_PAD"
+msgid "Controller: %s"
+msgstr "الذراع: %s"
+
+msgctxt "UI_LAUNCH_PAD_NONE"
+msgid "No controller connected"
+msgstr "لا يوجد ذراع متصل"
+
+msgctxt "UI_LAUNCH_CONFIGURE"
+msgid "Configure"
+msgstr "ضبط"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "نسختك الخاصة من اللعبة · بدون بيانات اللعبة"
+
+msgctxt "UI_LAUNCH_KEYS"
+msgid "Enter or A: select · Esc: back"
+msgstr "Enter أو A: اختيار · Esc: رجوع"
+
 msgctxt "UI_GB_BY"
 msgid "by %s"
 msgstr "بواسطة %s"

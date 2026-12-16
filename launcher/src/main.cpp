@@ -1,6 +1,7 @@
-// twoxy-launcher's entry point: the window, ImGui on SDL3's renderer, and the main page, whose Play starts the game
-// (WiiCompiled) as a child process: the launcher hides while it runs and comes back when it ends. launcher.cpp's own
-// pages come in step by step (launcher/README.md), and this file is where its launcher_run() lands.
+// twoxy-launcher's entry point: the window, ImGui on SDL3's renderer, and the pages: the main one (launcher_home.cpp),
+// whose Play starts the game (WiiCompiled) as a child process: the launcher hides while it runs and comes back when it
+// ends. launcher.cpp's own pages come in step by step (launcher/README.md), and this file is where its launcher_run()
+// lands.
 //
 // Test hooks: TWOXY_LAUNCHER_SHOT=<frame> saves that frame as TWOXY_LAUNCHER_SHOT_OUT (default launcher.png) and quits;
 // the user's input is ignored while it runs. TWOXY_LAUNCHER_PLAY=1 presses Play once; TWOXY_GAME_EXE picks the game;
@@ -16,6 +17,7 @@
 #include "launcher_backdrop.h"
 #include "launcher_brand.h"
 #include "launcher_cfg.h"
+#include "launcher_home.h"
 #include "launcher_mods_page.h"
 #include "launcher_tool.h"
 #include "launcher_settings.h"
@@ -42,6 +44,7 @@ struct Launcher {
     char game[PLAT_PATH_MAX] = "";   // WiiCompiled's path, empty when it is not found
     SDL_Process *running = nullptr;   // the game, while it runs
     char note[256] = "";              // the last game's end, when it was not a normal one
+    double intro_t0 = 0;              // when the main page was first shown (its intro)
     enum { PAGE_MAIN, PAGE_SETTINGS, PAGE_MODS } page = PAGE_MAIN;
     ImFont *head = nullptr;
 } L;
@@ -99,7 +102,8 @@ void watch_game() {
 
 bool open_window() {
     SDL_SetHint(SDL_HINT_APP_ID, "twoxy");
-    if (!SDL_Init(SDL_INIT_VIDEO)) {
+    // the gamepads: ImGui's navigation with a controller and the main page's row of connected ones
+    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
         rt_log("launcher: SDL video init failed: %s", SDL_GetError());
         return false;
     }
@@ -139,37 +143,24 @@ void restyle(float scale) {
     L.scale = scale;
 }
 
-// The main page: the logo, the game's name and Play, in the left column as launcher.cpp's page_main lays them out.
-void page_main(float w, float h) {
-    const float s = L.scale, pad = 64 * s;
-    launcher_logo(ImGui::GetForegroundDrawList(), ImVec2(pad, pad), 96 * s);
-    ImGui::SetNextWindowPos(ImVec2(pad, pad + 128 * s));
-    ImGui::SetNextWindowSize(ImVec2(w * 0.4f, h - pad * 2 - 128 * s));
-    ImGui::Begin("main", nullptr,
-                 ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoSavedSettings);
-    ImGui::PushFont(L.big);
-    ImGui::TextUnformatted(menu_text(UI_LAUNCH_TITLE));
-    ImGui::PopFont();
-    ImGui::Dummy(ImVec2(0, 24 * s));
-    ImGui::PushFont(L.item);
-    ImGui::PushStyleColor(ImGuiCol_Button, LOOK_ACCENT);
-    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, LOOK_ACCENT_HOT);
-    ImGui::PushStyleColor(ImGuiCol_ButtonActive, LOOK_ACCENT_DOWN);
-    ImGui::BeginDisabled(!L.game[0]);
+// The main page (launcher_home.cpp) and what it asks for: false when Quit was chosen.
+bool page_main(float w, float h) {
+    if (L.intro_t0 <= 0) L.intro_t0 = ImGui::GetTime();
+    static const bool intro_shot = getenv("TWOXY_LAUNCHER_SHOT_INTRO") != nullptr;   // (test) a shot mid-intro
+    const HomeView view{L.ren,        L.scale,    L.big,          L.head, L.item, L.shot_at != 0 && !intro_shot,
+                        L.intro_t0,   L.game[0] != 0, L.note};
     static bool play_test = getenv("TWOXY_LAUNCHER_PLAY") != nullptr;   // (test) once, as the button does
-    if (ImGui::Button(menu_text(UI_LAUNCH_PLAY), ImVec2(320 * s, 72 * s)) || (play_test && L.game[0])) {
-        play_test = false;
-        play();
+    HomeAction act = home_page(w, h, view);
+    if (play_test && L.game[0]) act = HOME_PLAY, play_test = false;
+    switch (act) {
+    case HOME_PLAY: play(); break;
+    case HOME_CONTROLS: settings_select_tab(2), L.page = Launcher::PAGE_SETTINGS; break;
+    case HOME_SETTINGS: L.page = Launcher::PAGE_SETTINGS; break;
+    case HOME_MODS: L.page = Launcher::PAGE_MODS; break;
+    case HOME_QUIT: return false;
+    case HOME_NONE: break;
     }
-    ImGui::EndDisabled();
-    ImGui::PopStyleColor(3);
-    ImGui::PopFont();
-    ImGui::Dummy(ImVec2(0, 8 * s));
-    if (ImGui::Button(menu_text(UI_LAUNCH_SETTINGS), ImVec2(320 * s, 56 * s))) L.page = Launcher::PAGE_SETTINGS;
-    if (ImGui::Button(menu_text(UI_LAUNCH_MODS), ImVec2(320 * s, 56 * s))) L.page = Launcher::PAGE_MODS;
-    if (!L.game[0]) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_WARN), "%s", menu_text(UI_LAUNCH_NO_GAME));
-    if (L.note[0]) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_BAD), "%s", L.note);
-    ImGui::End();
+    return true;
 }
 
 void save_shot() {
@@ -236,8 +227,8 @@ int main(int, char **) {
             if (settings_page((float)pw, (float)ph, L.scale, L.head)) L.page = Launcher::PAGE_MAIN;
         } else if (L.page == Launcher::PAGE_MODS) {
             if (mods_page((float)pw, (float)ph, L.scale, L.head, L.win, L.ren)) L.page = Launcher::PAGE_MAIN;
-        } else {
-            page_main((float)pw, (float)ph);
+        } else if (!page_main((float)pw, (float)ph)) {
+            quit = true;
         }
         ImGui::Render();
         SDL_SetRenderDrawColor(L.ren, 0, 0, 0, 255);

@@ -27,6 +27,31 @@ msgctxt "UI_LAUNCH_MODS"
 msgid "Mods"
 msgstr "ม็อด"
 
+msgctxt "UI_LAUNCH_QUIT"
+msgid "Quit"
+msgstr "ออก"
+
+#. %s: the controller's name
+msgctxt "UI_LAUNCH_PAD"
+msgid "Controller: %s"
+msgstr "จอย: %s"
+
+msgctxt "UI_LAUNCH_PAD_NONE"
+msgid "No controller connected"
+msgstr "ไม่ได้เสียบจอย"
+
+msgctxt "UI_LAUNCH_CONFIGURE"
+msgid "Configure"
+msgstr "ตั้งค่า"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "สำเนาเกมของคุณเอง · ไม่มีข้อมูลเกมแนบมา"
+
+msgctxt "UI_LAUNCH_KEYS"
+msgid "Enter or A: select · Esc: back"
+msgstr "Enter หรือ A: เลือก · Esc: กลับ"
+
 msgctxt "UI_GB_BY"
 msgid "by %s"
 msgstr "โดย %s"

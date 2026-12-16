@@ -17,6 +17,8 @@
 
 namespace {
 
+int g_want_tab = -1;   // the tab to select at the next draw (settings_select_tab), -1 none
+
 float g_scale = 1;
 
 ImVec4 col4(ImU32 c) { return ImGui::ColorConvertU32ToFloat4(c); }
@@ -248,6 +250,8 @@ const char *tab_name(UiTextId text, const char *id) {
 
 }   // namespace
 
+void settings_select_tab(int tab) { g_want_tab = tab; }
+
 bool settings_page(float w, float h, float scale, ImFont *head) {
     g_scale = scale;
     const float pad = 64 * scale;
@@ -265,9 +269,11 @@ bool settings_page(float w, float h, float scale, ImFont *head) {
     ImGui::Dummy(ImVec2(0, 8 * scale));
     const RuntimeUserConfig &c = cfg();
     // (test) TWOXY_LAUNCHER_TAB=<0..3> selects that tab once
-    static int want = getenv("TWOXY_LAUNCHER_TAB") ? atoi(getenv("TWOXY_LAUNCHER_TAB")) : -1;
+    static bool env_read = false;
+    if (!env_read && getenv("TWOXY_LAUNCHER_TAB")) g_want_tab = atoi(getenv("TWOXY_LAUNCHER_TAB"));
+    env_read = true;
     auto pick = [](int i) {
-        ImGuiTabItemFlags f = want == i ? ImGuiTabItemFlags_SetSelected : 0;
+        ImGuiTabItemFlags f = g_want_tab == i ? ImGuiTabItemFlags_SetSelected : 0;
         return f;
     };
     // Each tab's rows scroll above the line that says where they are saved.
@@ -286,7 +292,7 @@ bool settings_page(float w, float h, float scale, ImFont *head) {
         if (ImGui::BeginTabItem(tab_name(UI_SET_TAB_CONTROLS, "controls"), nullptr, pick(2))) tab(tab_controls);
         if (ImGui::BeginTabItem(tab_name(UI_SET_TAB_LANGUAGE, "language"), nullptr, pick(3))) tab(tab_language);
         ImGui::EndTabBar();
-        want = -1;
+        g_want_tab = -1;
     }
     ImGui::SetCursorPosY(ImGui::GetWindowHeight() - ImGui::GetTextLineHeightWithSpacing() - 16 * scale);
     ImGui::TextColored(col4(LOOK_DIM), menu_text(UI_SET_SAVED_TO),

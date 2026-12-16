@@ -27,6 +27,31 @@ msgctxt "UI_LAUNCH_MODS"
 msgid "Mods"
 msgstr "모드"
 
+msgctxt "UI_LAUNCH_QUIT"
+msgid "Quit"
+msgstr "종료"
+
+#. %s: the controller's name
+msgctxt "UI_LAUNCH_PAD"
+msgid "Controller: %s"
+msgstr "컨트롤러: %s"
+
+msgctxt "UI_LAUNCH_PAD_NONE"
+msgid "No controller connected"
+msgstr "연결된 컨트롤러가 없습니다"
+
+msgctxt "UI_LAUNCH_CONFIGURE"
+msgid "Configure"
+msgstr "설정"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "직접 소유한 게임 사본 · 게임 데이터는 포함되어 있지 않습니다"
+
+msgctxt "UI_LAUNCH_KEYS"
+msgid "Enter or A: select · Esc: back"
+msgstr "Enter 또는 A: 선택 · Esc: 뒤로"
+
 msgctxt "UI_GB_BY"
 msgid "by %s"
 msgstr "제작: %s"

@@ -7,6 +7,7 @@
 
 #include "imgui.h"
 #include "launcher_backdrop.h"
+#include "launcher_logo.h"
 #include "launcher_look.h"
 #include "shim/launcher_plat.h"
 
@@ -37,7 +38,8 @@ bool backdrop_has_picture(void) { return g_splash != nullptr; }
 static void sky(ImDrawList *dl, float w, float h) {
     // The orbit's phase goes on only while the window has the focus: in the background the picture holds still (no
     // motion the player is not looking at, and no work for it). A shot: the same picture every run.
-    static const bool still = getenv("TWOXY_LAUNCHER_SHOT") != nullptr;
+    // (test) TWOXY_LAUNCHER_SHOT_INTRO=1: a shot during the intro, which then plays as without a shot
+    static const bool still = getenv("TWOXY_LAUNCHER_SHOT") != nullptr && !getenv("TWOXY_LAUNCHER_SHOT_INTRO");
     static float phase = 0.8f;
     if (!still && !ImGui::GetIO().AppFocusLost) phase += ImGui::GetIO().DeltaTime * 0.25f;
     // the small stars: the same places every run (a fixed sequence), twinkling with the phase
@@ -48,7 +50,12 @@ static void sky(ImDrawList *dl, float w, float h) {
         float a = 0.35f + 0.35f * sinf(phase * 3.0f + i * 1.7f);
         dl->AddCircleFilled(ImVec2(x, y), r, ImGui::ColorConvertFloat4ToU32(ImVec4(0.62f, 0.86f, 1.0f, a * 0.55f)));
     }
-    // the star and its orbit, as in the logo: centre, size and the orbit's tilt
+    // the star and its orbit, as in the logo: centre, size and the orbit's tilt. They come in when the page is first
+    // shown: in 0.9 s, fading in and sliding from the right (launcher_ease_out); a shot, already in.
+    static double t0 = 0;
+    if (t0 <= 0) t0 = ImGui::GetTime();
+    const float k = still ? 1.0f : launcher_ease_out(fminf(1.0f, (float)(ImGui::GetTime() - t0) / 0.9f));
+    const int v0 = dl->VtxBuffer.Size;
     ImVec2 c(w * 0.80f, h * 0.50f);
     float R = h * 0.42f, tilt = -0.21f;
     ImVec2 pts[10];
@@ -77,6 +84,14 @@ static void sky(ImDrawList *dl, float w, float h) {
     if (sinf(a) > 0 || fabsf(x) > R * 0.6f)   // the dot hides behind the star
         dl->AddCircleFilled(ImVec2(ec.x + x * cosf(tilt) - y * sinf(tilt), ec.y + x * sinf(tilt) + y * cosf(tilt)),
                             thick * 0.9f, IM_COL32(159, 220, 255, 160));
+    if (k < 1.0f) {
+        for (int i = v0; i < dl->VtxBuffer.Size; i++) {
+            ImDrawVert &vx = dl->VtxBuffer[i];
+            vx.pos.x += (1.0f - k) * h * 0.12f;
+            const ImU32 alpha = (vx.col >> IM_COL32_A_SHIFT) & 0xFF;
+            vx.col = (vx.col & ~IM_COL32_A_MASK) | ((ImU32)(alpha * k) << IM_COL32_A_SHIFT);
+        }
+    }
     // the left of the window back to the page's colour, under the menu, through a long fade
     ImU32 bg = LOOK_BG, none = IM_COL32(18, 21, 27, 0);
     dl->AddRectFilled(ImVec2(0, 0), ImVec2(w * 0.30f, h), bg);

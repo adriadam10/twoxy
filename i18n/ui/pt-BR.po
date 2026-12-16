@@ -27,6 +27,31 @@ msgctxt "UI_LAUNCH_MODS"
 msgid "Mods"
 msgstr "Mods"
 
+msgctxt "UI_LAUNCH_QUIT"
+msgid "Quit"
+msgstr "Sair"
+
+#. %s: the controller's name
+msgctxt "UI_LAUNCH_PAD"
+msgid "Controller: %s"
+msgstr "Controle: %s"
+
+msgctxt "UI_LAUNCH_PAD_NONE"
+msgid "No controller connected"
+msgstr "Nenhum controle conectado"
+
+msgctxt "UI_LAUNCH_CONFIGURE"
+msgid "Configure"
+msgstr "Configurar"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "Sua própria cópia do jogo · Nenhum dado do jogo incluído"
+
+msgctxt "UI_LAUNCH_KEYS"
+msgid "Enter or A: select · Esc: back"
+msgstr "Enter ou A: selecionar · Esc: voltar"
+
 msgctxt "UI_GB_BY"
 msgid "by %s"
 msgstr "por %s"

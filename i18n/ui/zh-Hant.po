@@ -27,6 +27,31 @@ msgctxt "UI_LAUNCH_MODS"
 msgid "Mods"
 msgstr "模組"
 
+msgctxt "UI_LAUNCH_QUIT"
+msgid "Quit"
+msgstr "結束"
+
+#. %s: the controller's name
+msgctxt "UI_LAUNCH_PAD"
+msgid "Controller: %s"
+msgstr "控制器：%s"
+
+msgctxt "UI_LAUNCH_PAD_NONE"
+msgid "No controller connected"
+msgstr "未連接控制器"
+
+msgctxt "UI_LAUNCH_CONFIGURE"
+msgid "Configure"
+msgstr "設定"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "你自己的遊戲副本 · 不含任何遊戲資料"
+
+msgctxt "UI_LAUNCH_KEYS"
+msgid "Enter or A: select · Esc: back"
+msgstr "Enter 或 A：選擇 · Esc：返回"
+
 msgctxt "UI_GB_BY"
 msgid "by %s"
 msgstr "作者：%s"

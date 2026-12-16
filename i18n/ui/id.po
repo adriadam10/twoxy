@@ -27,6 +27,31 @@ msgctxt "UI_LAUNCH_MODS"
 msgid "Mods"
 msgstr "Mod"
 
+msgctxt "UI_LAUNCH_QUIT"
+msgid "Quit"
+msgstr "Keluar"
+
+#. %s: the controller's name
+msgctxt "UI_LAUNCH_PAD"
+msgid "Controller: %s"
+msgstr "Controller: %s"
+
+msgctxt "UI_LAUNCH_PAD_NONE"
+msgid "No controller connected"
+msgstr "Tidak ada controller terhubung"
+
+msgctxt "UI_LAUNCH_CONFIGURE"
+msgid "Configure"
+msgstr "Atur"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "Salinan game milikmu sendiri · Tanpa data game"
+
+msgctxt "UI_LAUNCH_KEYS"
+msgid "Enter or A: select · Esc: back"
+msgstr "Enter atau A: pilih · Esc: kembali"
+
 msgctxt "UI_GB_BY"
 msgid "by %s"
 msgstr "oleh %s"

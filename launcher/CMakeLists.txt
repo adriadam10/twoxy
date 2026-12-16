@@ -93,6 +93,7 @@ add_executable(twoxy-launcher
     src/launcher_tool.cpp
     src/mods_browse.cpp
     src/launcher_settings.cpp
+    src/launcher_home.cpp
     src/launcher_renderer.cpp
     src/ui_text.cpp
     src/ui_bidi.cpp
@@ -109,6 +110,14 @@ target_include_directories(twoxy-launcher SYSTEM PRIVATE third_party)   # their 
 target_include_directories(twoxy-launcher PRIVATE ../runtime/include)
 target_include_directories(twoxy-launcher SYSTEM PRIVATE ../runtime/third_party/toml11 ../runtime/third_party/pugixml)
 target_link_libraries(twoxy-launcher PRIVATE launcher_imgui SDL3::SDL3)
+# The build's commit on the main page's footer, only on that file so a new commit rebuilds nothing else
+# (tools/build/launcher.sh configures again each build).
+execute_process(COMMAND git rev-parse --short HEAD WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    OUTPUT_VARIABLE TWOXY_LAUNCHER_COMMIT OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+if(TWOXY_LAUNCHER_COMMIT)
+    set_source_files_properties(src/launcher_home.cpp PROPERTIES
+        COMPILE_DEFINITIONS "TWOXY_LAUNCHER_COMMIT=\"${TWOXY_LAUNCHER_COMMIT}\"")
+endif()
 target_compile_definitions(twoxy-launcher PRIVATE LAUNCHER_FONT_TTF="${LAUNCHER_FONT}"
     LAUNCHER_ROBOTO_TTF="${LAUNCHER_ROBOTO}" LAUNCHER_ARABIC_TTF="${LAUNCHER_ARABIC}"
     LAUNCHER_DEVANAGARI_TTF="${LAUNCHER_DEVANAGARI}")

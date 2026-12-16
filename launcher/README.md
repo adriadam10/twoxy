@@ -13,7 +13,7 @@ the launcher, or the build tree's `build/smg2/native/`, or `TWOXY_GAME_EXE`) and
 of `src/` is the copy as it was, added to `CMakeLists.txt` file by file as it is adapted. Test hooks:
 `TWOXY_LAUNCHER_SHOT=<frame>` saves that frame to `TWOXY_LAUNCHER_SHOT_OUT` and quits; `TWOXY_LAUNCHER_PLAY=1`
 presses Play once; `TWOXY_LAUNCHER_PAGE=settings` and `TWOXY_LAUNCHER_TAB=<n>` open the Settings page and a tab;
-`TWOXY_LAUNCHER_LANG=<lang>` shows it in that language without touching `Config.toml`.
+`TWOXY_LAUNCHER_LANG=<lang>` shows it in that language without touching `Config.toml`; `TWOXY_LAUNCHER_SHOT_INTRO=1` lets the main page's intro play during a shot (a frame mid-intro).
 Languages: mkw-recomp's 25, chosen on the Settings page's Language tab (`[launcher] language`, and the game's own
 `[game] language` among the disc's English, French and Spanish). The texts are `i18n/ui/` (gettext), turned into C
 by `tools/i18n/catalog.py` at build time; the fonts behind Bubblegum Sans (Roboto, Arabic, Hindi's syllables) are
