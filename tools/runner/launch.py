@@ -81,6 +81,8 @@ def main() -> int:
                     "with +x right and +y down (TWOXY_POINT; the file select screen needs it)")
     ap.add_argument("--stage", help="GALAXY[:SCENARIO]: the file picked on the file select screen enters it "
                     "(TWOXY_STAGE; without SCENARIO, its star select screen)")
+    ap.add_argument("--window", action="store_true", help="with its window, sound and dialogs (no --headless): the "
+                    "mouse as the pointer; on a spare X server, DISPLAY=:99 SDL_VIDEODRIVER=x11")
     ap.add_argument("--binary", default=str(NATIVE / "WiiCompiled"))
     ap.add_argument("--force", action="store_true", help="replace the files of a previous run with this name")
     a = ap.parse_args()
@@ -130,7 +132,8 @@ def main() -> int:
     print(f"launch: {a.name} for {a.seconds:g} s, log {run.log}", flush=True)
 
     with run.log.open("wb") as log:
-        proc = subprocess.Popen([a.binary, "--headless"], cwd=NATIVE, env=env, stdout=log, stderr=subprocess.STDOUT,
+        args = [a.binary] if a.window else [a.binary, "--headless"]
+        proc = subprocess.Popen(args, cwd=NATIVE, env=env, stdout=log, stderr=subprocess.STDOUT,
                                 stdin=subprocess.DEVNULL, start_new_session=True)
         timed_out = False
         presses = threading.Thread(target=press_at, args=(run, at_second, started, proc), daemon=True)

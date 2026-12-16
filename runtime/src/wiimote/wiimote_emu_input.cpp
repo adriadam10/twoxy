@@ -79,6 +79,7 @@ void SampleInput() {
         input.stickX = pad.stickX / 127.f;
         input.stickY = pad.stickY / 127.f;
     }
+    SampleMousePointer();
     std::lock_guard<std::mutex> lock(g_inputMutex);
     g_sampled = input;
 }

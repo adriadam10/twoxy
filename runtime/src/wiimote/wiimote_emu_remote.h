@@ -53,6 +53,8 @@ Input CurrentInput();
 // The IR bytes of a data report for where the Remote aims now (wiimote_emu_pointer.cpp): basic mode (10 bytes) or
 // extended (12); all 0xFF when it aims away.
 void WritePointerIr(uint8_t* out, size_t len);
+// Aims the Remote where the mouse is over the game's window, if it moved (wiimote_emu_pointer.cpp).
+void SampleMousePointer();
 
 enum class Error : uint8_t { Success = 0, Busy = 4, InvalidSpace = 6, Nack = 7, InvalidAddress = 8 };
 

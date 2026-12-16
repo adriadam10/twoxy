@@ -1,7 +1,11 @@
 // wiimote_emu_pointer.cpp - where the emulated Remote of slot 1 aims and what its IR camera sees: the sensor bar as
-// two dots where Point() aims (ctl point, TWOXY_POINT), without Dolphin's 3D camera model.
+// two dots where Point() aims (ctl point, TWOXY_POINT) or the mouse is over the game's window, without Dolphin's 3D
+// camera model.
 #include "wiimote_emu.h"
 #include "wiimote_emu_remote.h"
+
+#include <SDL3/SDL_mouse.h>
+#include <SDL3/SDL_video.h>
 
 #include <algorithm>
 #include <cstdio>
@@ -73,6 +77,22 @@ void WriteIr(uint8_t* out, size_t len, const IrDots& dots) {
 }
 
 } // namespace
+
+// The mouse aims the Remote while it moves over the game's window, as Dolphin's default IR binding (Cursor): its
+// place in the window as screen fractions. A still mouse leaves the pointer alone, so ctl point and TWOXY_POINT
+// hold until it moves; with no window (headless) nothing happens.
+void detail::SampleMousePointer() {
+    SDL_Window* window = SDL_GetMouseFocus();
+    int width = 0, height = 0;
+    if (!window || !SDL_GetWindowSize(window, &width, &height) || width <= 0 || height <= 0) return;
+    float x = 0, y = 0;
+    SDL_GetMouseState(&x, &y);
+    static float lastX = -1, lastY = -1;
+    if (x == lastX && y == lastY) return;
+    lastX = x;
+    lastY = y;
+    Point(true, x / static_cast<float>(width) * 2 - 1, y / static_cast<float>(height) * 2 - 1);
+}
 
 void detail::WritePointerIr(uint8_t* out, size_t len) {
     Pointer pointer;
