@@ -9,7 +9,7 @@ are what decides the next step (dev projects: herramientas-mkw). Reduced from mk
 Usage (heavy: under job, one run at a time):
   job run boot13 python3 tools/runner/launch.py boot13 --seconds 60 --why "what is expected and what each side means"
   python3 tools/runner/ctl.py boot13 shot build/run/boot13/now.png   # while it runs
-  ... launch.py boot14 --press 20:A --press 30:A   # emulated Remote buttons at 20 and 30 s
+  ... launch.py boot14 --press 3:A                # A at 3 s passes the strap screen: the title by 6 s
   ... launch.py boot19 --wav                       # the sound to build/run/boot19.wav, summed up in NAME.json
 """
 
