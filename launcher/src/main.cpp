@@ -3,16 +3,20 @@
 // pages come in step by step (launcher/README.md), and this file is where its launcher_run() lands.
 //
 // Test hooks: TWOXY_LAUNCHER_SHOT=<frame> saves that frame as TWOXY_LAUNCHER_SHOT_OUT (default launcher.png) and quits;
-// the user's input is ignored while it runs. TWOXY_LAUNCHER_PLAY=1 presses Play once; TWOXY_GAME_EXE picks the game.
+// the user's input is ignored while it runs. TWOXY_LAUNCHER_PLAY=1 presses Play once; TWOXY_GAME_EXE picks the game;
+// TWOXY_LAUNCHER_PAGE=settings opens that page, TWOXY_LAUNCHER_TAB=<n> its tab.
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "backends/imgui_impl_sdl3.h"
 #include "backends/imgui_impl_sdlrenderer3.h"
 #include "imgui.h"
 #include "launcher_backdrop.h"
 #include "launcher_brand.h"
+#include "launcher_cfg.h"
+#include "launcher_settings.h"
 #include "launcher_logo.h"
 #include "launcher_proc.h"
 #include "launcher_look.h"
@@ -36,6 +40,8 @@ struct Launcher {
     char game[PLAT_PATH_MAX] = "";   // WiiCompiled's path, empty when it is not found
     SDL_Process *running = nullptr;   // the game, while it runs
     char note[256] = "";              // the last game's end, when it was not a normal one
+    enum { PAGE_MAIN, PAGE_SETTINGS } page = PAGE_MAIN;
+    ImFont *head = nullptr;
 } L;
 
 #ifdef _WIN32
@@ -125,6 +131,7 @@ void restyle(float scale) {
     menu_look_fonts(scale);
     L.big = menu_look_font_at(60.0f * scale);
     L.item = menu_look_font_at(30.0f * scale);
+    L.head = menu_look_font_at(44.0f * scale);
     ImGui_ImplSDLRenderer3_DestroyFontsTexture();
     ImGui_ImplSDLRenderer3_CreateFontsTexture();
     L.scale = scale;
@@ -155,6 +162,8 @@ void page_main(float w, float h) {
     ImGui::EndDisabled();
     ImGui::PopStyleColor(3);
     ImGui::PopFont();
+    ImGui::Dummy(ImVec2(0, 8 * s));
+    if (ImGui::Button(menu_text(UI_LAUNCH_SETTINGS), ImVec2(320 * s, 56 * s))) L.page = Launcher::PAGE_SETTINGS;
     if (!L.game[0]) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_WARN), "%s", menu_text(UI_LAUNCH_NO_GAME));
     if (L.note[0]) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(LOOK_BAD), "%s", L.note);
     ImGui::End();
@@ -174,6 +183,7 @@ void save_shot() {
 int main(int, char **) {
     plat_exe_dir(L.exe_dir, sizeof L.exe_dir);
     if (const char *e = getenv("TWOXY_LAUNCHER_SHOT")) L.shot_at = atol(e);
+    if (const char *e = getenv("TWOXY_LAUNCHER_PAGE"); e && !strcmp(e, "settings")) L.page = Launcher::PAGE_SETTINGS;
     if (!open_window()) {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "twoxy", "The launcher's window cannot open.", nullptr);
         return 1;
@@ -188,6 +198,7 @@ int main(int, char **) {
     ImGui_ImplSDLRenderer3_Init(L.ren);
     backdrop_load(L.ren, L.exe_dir);
     find_game();
+    cfg_open(L.game);
     launcher_logo_renderer(L.ren);
     rt_log("launcher: start screen");
     bool quit = false;
@@ -215,8 +226,12 @@ int main(int, char **) {
         io.DisplaySize = ImVec2((float)pw, (float)ph);   // pixels: the style and fonts follow the height
         io.DisplayFramebufferScale = ImVec2(1, 1);
         ImGui::NewFrame();
-        backdrop_draw(ImGui::GetBackgroundDrawList(), (float)pw, (float)ph, true);
-        page_main((float)pw, (float)ph);
+        backdrop_draw(ImGui::GetBackgroundDrawList(), (float)pw, (float)ph, L.page == Launcher::PAGE_MAIN);
+        if (L.page == Launcher::PAGE_SETTINGS) {
+            if (settings_page((float)pw, (float)ph, L.scale, L.head)) L.page = Launcher::PAGE_MAIN;
+        } else {
+            page_main((float)pw, (float)ph);
+        }
         ImGui::Render();
         SDL_SetRenderDrawColor(L.ren, 0, 0, 0, 255);
         SDL_RenderClear(L.ren);

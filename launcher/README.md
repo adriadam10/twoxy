@@ -12,7 +12,9 @@ Status: builds (`tools/build/launcher.sh`) with its window and a main page whose
 the launcher, or the build tree's `build/smg2/native/`, or `TWOXY_GAME_EXE`) and comes back when it ends; the rest
 of `src/` is the copy as it was, added to `CMakeLists.txt` file by file as it is adapted. Test hooks:
 `TWOXY_LAUNCHER_SHOT=<frame>` saves that frame to `TWOXY_LAUNCHER_SHOT_OUT` and quits; `TWOXY_LAUNCHER_PLAY=1`
-presses Play once.
+presses Play once; `TWOXY_LAUNCHER_PAGE=settings` and `TWOXY_LAUNCHER_TAB=<n>` open the Settings page and a tab.
+Settings (screen and graphics, sound, controls) are the game's own `Config.toml`, in the `UserData` the game uses,
+read and written with `runtime/include/runtime_config.h`.
 
 | Path | What it is |
 |---|---|

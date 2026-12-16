@@ -50,6 +50,8 @@ add_executable(twoxy-launcher
     src/launcher_logo.cpp
     src/launcher_look.cpp
     src/launcher_proc.cpp
+    src/launcher_cfg.cpp
+    src/launcher_settings.cpp
     src/launcher_renderer.cpp
     src/shim/launcher_plat.cpp
     src/shim/launcher_text.cpp
@@ -57,6 +59,10 @@ add_executable(twoxy-launcher
 )
 target_include_directories(twoxy-launcher PRIVATE src)
 target_include_directories(twoxy-launcher SYSTEM PRIVATE third_party)   # their warnings are not ours to fix
+# The game's Config.toml is read and written with the runtime's own header (runtime_config.h, toml11), so the launcher
+# and the game agree on every key.
+target_include_directories(twoxy-launcher PRIVATE ../runtime/include)
+target_include_directories(twoxy-launcher SYSTEM PRIVATE ../runtime/third_party/toml11)
 target_link_libraries(twoxy-launcher PRIVATE launcher_imgui SDL3::SDL3)
 target_compile_definitions(twoxy-launcher PRIVATE LAUNCHER_FONT_TTF="${LAUNCHER_FONT}")
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
