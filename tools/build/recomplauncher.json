@@ -1,0 +1,24 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Super Mario Galaxy 2 Recompiled (twoxy)",
+  "repo": "adriadam10/twoxy",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your own Super Mario Galaxy 2 disc, USA (SB4E01) revision 0 (.rvz, .iso, .wbfs or .gcz)",
+      "formats": [{ "type": "file", "extensions": ["rvz", "iso", "wbfs", "gcz"] }],
+      "check": { "ids": ["SB4E01"] }
+    }
+  ],
+  "start": { "program": ["WiiCompiled"] },
+  "prepare": {
+    "program": ["setup/prepare"],
+    "args": ["--recomplauncher", "--source={input:game}", "--game", "{data}"],
+    "label": "Build the game from your disc",
+    "done": ["{data}/recomplauncher-ready", "{data}/WiiCompiled"],
+    "keeps_copy": true
+  },
+  "saves": ["{data}/UserData/NAND"],
+  "folders": { "logs": [{ "path": "{data}/UserData/Logs" }] }
+}
