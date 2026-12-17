@@ -6,6 +6,11 @@
   <b>Super Mario Galaxy 2 (Wii) statically recompiled to run natively on PC.</b>
 </p>
 
+> [!NOTE]
+> **twoxy is no longer developed (December 2026).** [FaceShip](https://github.com/tangerineturtle1/Faceship), a static
+> recompilation of the same game in Rust, already plays the whole game. Use it instead; our help goes there now.
+> Congratulations to its authors. This repository stays archived as it was.
+
 twoxy translates the game's PowerPC code into C++ ahead of time and runs it with a native runtime: no emulator, no
 interpreter and no JIT at runtime. Graphics go through [Aurora](https://github.com/encounter/aurora) (GX on WebGPU:
 Vulkan, D3D12, Metal).
